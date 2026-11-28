@@ -1,0 +1,43 @@
+submittal_id,model_number,status,datasheet_path,datasheet_source_url,ratings,allowed_suffixes,planted_category
+SUB-001,M3538,approved,,,voltage=230/460 V|power=0.5 HP|amps=2/1 A,,baseline
+SUB-002,FM 140156,approved_as_noted,,,voltage=115/230 V|power=1 HP|amps=13.6/6.8 A,A|E|F,approved_suffix
+SUB-003,EPT0754,approved,,,voltage=208–230/460 V|power=PLANTED-LOWER-RATING|amps=180/166/83 A,,wrong_rating
+SUB-004,HMC2-160L-4,pending,,,voltage=400/690 V|power=15 kW|amps=28/16.5 A,,unapproved
+SUB-005,1LE0001-1AB4,approved,,,voltage=220Δ/380Y V|power=2.2 kW|amps=8.7/5.0 A,,wrong_room
+SUB-006,T63KZDPA-1861,approved,,,voltage=115/208–230 V|power=1.5 HP|amps=10.8/5.4 A,,missing_sighting
+SUB-007,DP112B4/6,approved,,,voltage=230/400 V|power=2.6 kW|amps=11.8/6.8 A,,no_po_line
+SUB-008,GS 632-2 B34,approved,,,voltage=400Δ/690Y V|power=0.25 kW|amps=0.65/0.38 A,,short_delivery
+SUB-009,JSWm 2AX,approved,,,voltage=220–230 V|power=1.1 kW|amps=6.0 A,,over_delivery
+SUB-010,DS00600D6SPAH1483,approved,,,,,cant_match
+SUB-011,SAL602/220+001,approved,,,voltage=220–240/380–420 V|power=2.2 kW|amps=,,baseline
+SUB-012,CRN45-1,approved_as_noted,,,voltage=|power=7.50 kW|amps=,A|E|F,approved_suffix
+SUB-013,SR25,approved,,,voltage=230/400 V|power=PLANTED-LOWER-RATING|amps=32 A,,wrong_rating
+SUB-014,M2QA132S4A,pending,,,voltage=220–240/380–420 V|power=5.5 kW|amps=19.52/11.30 A,,unapproved
+SUB-015,3842518058-870,approved,,,voltage=230/400 V|power=0.55 kW|amps=2.8/1.6 A,,wrong_room
+SUB-016,NES400EM,approved,,,voltage=200/400 V|power=350 kVA|amps=1010/505 A,,missing_sighting
+SUB-017,SK71LA/4 BRE5,approved,,,voltage=230/400 V Δ/Y|power=0.55 kW|amps=2.84/1.64 A,,no_po_line
+SUB-018,3508,approved,,,voltage=|power=|amps=,,short_delivery
+SUB-019,RAS-107SAV-E3,approved,,,voltage=220–240 V|power=1.20 kW|amps=4.97 A,,over_delivery
+SUB-020,0.75LE-8SB,approved,,,,,cant_match
+SUB-021,1LE1001-0DB32-2FA4,approved,,,voltage=230Δ/400Y V|power=0.75 kW|amps=3.10/1.79 A,,baseline
+SUB-022,4509V-AC,approved_as_noted,,,voltage=460 V|power=54.9 kW|amps=,A|E|F,approved_suffix
+SUB-023,RTAC 3504,approved,,,voltage=460 V|power=PLANTED-LOWER-RATING|amps=3.0 A,,wrong_rating
+SUB-024,PLM112RB14S6/340 E3,pending,,,voltage=220–277/380–480 V|power=4.00 kW|amps=,,unapproved
+SUB-025,LSMV100LR,approved,,,voltage=230/400 V|power=2.2 kW|amps=7.80/4.50 A,,baseline
+SUB-026,K21R 250M,approved_as_noted,,,voltage=400/690 V Δ/Y|power=|amps=98.5/57.0 A,A|E|F,approved_suffix
+SUB-027,UATY09JYI,approved,,,voltage=380–415 V 3N~|power=PLANTED-LOWER-RATING|amps=21 A,,wrong_rating
+SUB-028,Aircenter SM 15,pending,,,voltage=208Y/120 V|power=15 HP|amps=43 A,,unapproved
+SUB-029,100LA-4,approved,,,voltage=230/400 V|power=2.2 kW|amps=,,wrong_room
+SUB-030,D2DL3-40X-AWM/D,approved,,,voltage=380–420 V Y|power=|amps=,,missing_sighting
+SUB-031,GA22+ FF,approved,,,voltage=460 V|power=22 kW|amps=,,no_po_line
+SUB-032,CRE5-5 A-A-A-E-HQQE,approved,,,voltage=|power=1.5 kW|amps=,,short_delivery
+SUB-033,SF-PR,approved,,,voltage=200 V|power=7.5 kW|amps=29.6 A,,over_delivery
+SUB-034,180M-02,approved,,,,,cant_match
+SUB-035,DQHAB-7194825,approved,,,voltage=120/208 V|power=300 kW|amps=1040.9 A,,baseline
+SUB-036,ETH132Sa-2,approved_as_noted,,,voltage=400 V|power=5.5 kW|amps=11 A,A|E|F,approved_suffix
+SUB-037,M2QA225M4A,approved,,,voltage=400Δ/690Y V|power=PLANTED-LOWER-RATING|amps=80.4/46.6 A,,wrong_rating
+SUB-038,M3538,approved,,,voltage=230/460 V|power=0.5 HP|amps=2/1 A,,wrong_room
+SUB-039,EPT0754,approved,,,voltage=208–230/460 V|power=75 HP|amps=180/166/83 A,,missing_sighting
+SUB-040,HMC2-160L-4,approved,,,voltage=400/690 V|power=15 kW|amps=28/16.5 A,,no_po_line
+SUB-041,UATY09JYI,pending,,,voltage=380–415 V 3N~|power=7.4 kW|amps=21 A,,unapproved
+SUB-042,Aircenter SM 15,approved,,,voltage=208Y/120 V|power=15 HP|amps=43 A,,wrong_room

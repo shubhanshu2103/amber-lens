@@ -10,7 +10,7 @@ from pathlib import Path
 from dotenv import dotenv_values
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_DATA_DIR = "../amber-lens-data/data"
+DEFAULT_DATA_DIR = "./data"
 DEFAULT_CACHE_DIR = ".cache/perception"
 DEFAULT_OLLAMA_HOST = "http://localhost:11434"
 # Chosen in the reader spike (#8); qwen2.5vl:3b is a dev setting only, never used for reported numbers.

@@ -6,9 +6,8 @@ $0.00 per photo), and the tables below the next section are from that local run.
 under "Model-agnostic: the same rule on two models".
 
 **Truth is not yet human-verified.** `labels.csv` was read off the photos by an AI model and
-`human_checked` is empty, so "correct" means agreement with AI-read labels. Labels come from the
-read-only worktree of `d/dataset-hf-40` (`AMBER_DATA_DIR=../amber-lens-data/data`); when the final
-`labels.csv` lands on `main`, switch `AMBER_DATA_DIR` to `./data` and rerun.
+`human_checked` is empty, so "correct" means agreement with AI-read labels. Labels come from
+`./data/labels.csv` (`AMBER_DATA_DIR=./data`).
 
 ## The rule
 

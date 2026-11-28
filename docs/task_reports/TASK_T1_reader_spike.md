@@ -69,8 +69,8 @@ Main findings: the format rule alone barely helps; every model invents a full pl
 Output: `ruff check .` -> `All checks passed!`; `pytest -q` -> `134 passed in 2.82s` (11 existing + 123
 new). A rerun from cache reproduces every count; only the live Tesseract latencies move by a few hundredths of a second.
 
-Data comes from the read-only worktree `../amber-lens-data` (detached at `d843d58`, `d/dataset-hf-40`).
-**When Vikas's final `labels.csv` lands on `main`, set `AMBER_DATA_DIR=./data` and rerun the spike.**
+Data comes from `./data/labels.csv` and `./data/photos`.
+**The perception eval uses `AMBER_DATA_DIR=./data`; rerun the spike after the human-checked labels land.**
 
 ## Labels to re-check (for Vikas)
 
@@ -111,7 +111,7 @@ The reader disagrees with the label and either reading could be right. These are
 
 - Koushik (#13): use the field keys above in `Submittal.ratings`; the normaliser should fold units, dash styles and decimal commas.
 - Shubhanshu (#15, #16): same keys. Reason codes and the reader contract arrive with T2.
-- Vikas (D): the re-check list above, the check sheet, and the `AMBER_DATA_DIR` switch once labels land on `main`.
+- Vikas (D): the re-check list above and the human check of `labels.csv`.
 - Everyone: `pip install -e ".[dev]"` now pulls Pillow.
 
 ## Draft comments (post on "post")

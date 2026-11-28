@@ -112,7 +112,15 @@ class GroqVision:
                           0, cached, int(entry.get("tokens", 0)), float(entry.get("cost_usd", 0.0)))
 
     def _generate(self, image_bytes: bytes, mime: str, prompt: VisionPrompt) -> dict:
-        image_url = f"data:{mime};base64,{base64.b64encode(image_bytes).decode('ascii')}"
+        with Image.open(io.BytesIO(image_bytes)) as image:
+            image.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+            if image.mode not in {"RGB", "L"}:
+                image = image.convert("RGB")
+            buffer = io.BytesIO()
+            image_format = "PNG" if mime == "image/png" else "JPEG"
+            image.save(buffer, format=image_format, optimize=True, quality=82)
+        mime = "image/png" if image_format == "PNG" else "image/jpeg"
+        image_url = f"data:{mime};base64,{base64.b64encode(buffer.getvalue()).decode('ascii')}"
         payload = {
             "model": self.model, "temperature": 0, "seed": 0, "max_completion_tokens": MAX_OUTPUT_TOKENS,
             "response_format": {"type": "json_object"},

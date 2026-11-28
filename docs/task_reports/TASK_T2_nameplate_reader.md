@@ -112,7 +112,7 @@ RapidOCR alone also READ `hf_072` current `0.62 A` (label blank; the plate print
 
 - Shubhanshu (#15, #16): sample files in `examples/`; reasons and rules in the `_reasons.json` files.
 - Koushik (#13) and Vikas: catalog_number note below.
-- Vikas: re-check list above; switch `AMBER_DATA_DIR` when labels land on `main`.
+- Vikas: re-check list above and human-check `labels.csv`.
 
 ## Draft texts (post on "post")
 
