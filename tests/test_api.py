@@ -54,5 +54,11 @@ def test_approve_and_reject(client):
 
 def test_only_a_reviewer_role_may_approve(client):
     r = client.post("/site-prs/sitepr-1/approve", json={"reviewer_role": "storekeeper"})
-    assert r.status_code == 409
+    assert r.status_code == 403
+    assert client.post("/site-prs/sitepr-1/reject", json={"reviewer_role": "storekeeper"}).status_code == 403
     assert client.get("/site-prs/sitepr-1").json()["status"] == "pending_review"
+
+
+def test_a_bad_transition_is_409(client):
+    client.post("/site-prs/sitepr-1/approve", json={"reviewer_role": "project manager"})
+    assert client.post("/site-prs/sitepr-1/approve", json={"reviewer_role": "project manager"}).status_code == 409

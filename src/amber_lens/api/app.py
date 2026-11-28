@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from amber_lens.schemas import SitePR, SitePRStatus
 from amber_lens.sitepr import SitePRService, TransitionError
+from amber_lens.sitepr.service import REVIEWER_ROLES
 
 
 class Review(BaseModel):
@@ -21,6 +22,10 @@ def create_app(service: SitePRService) -> FastAPI:
         if not service.ledger.events(site_pr_id):
             raise HTTPException(status_code=404, detail=f"unknown Site PR {site_pr_id!r}")
 
+    def _reviewer(role: str) -> None:
+        if role not in REVIEWER_ROLES:
+            raise HTTPException(status_code=403, detail=f"{role!r} is not a reviewer role; only a person may decide")
+
     @app.get("/site-prs", response_model=list[SitePR])
     def list_site_prs(status: SitePRStatus | None = None):
         return service.list(status)
@@ -33,6 +38,7 @@ def create_app(service: SitePRService) -> FastAPI:
     @app.post("/site-prs/{site_pr_id}/approve", response_model=SitePR)
     def approve_site_pr(site_pr_id: str, body: Review):
         _known(site_pr_id)
+        _reviewer(body.reviewer_role)
         try:
             return service.approve(site_pr_id, body.reviewer_role, body.note)
         except TransitionError as e:
@@ -41,6 +47,7 @@ def create_app(service: SitePRService) -> FastAPI:
     @app.post("/site-prs/{site_pr_id}/reject", response_model=SitePR)
     def reject_site_pr(site_pr_id: str, body: Review):
         _known(site_pr_id)
+        _reviewer(body.reviewer_role)
         try:
             return service.reject(site_pr_id, body.reviewer_role, body.note)
         except TransitionError as e:
