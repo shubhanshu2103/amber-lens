@@ -76,7 +76,7 @@ An injection flag on any field of the document caps confidence at 0.5. Below 0.8
 | D. Data, eval + demo | `data/`, `eval/`, `src/amber_lens/ui/` | Vikas (data) · Vrushali (demo) · Shubhanshu (eval support) | Nameplate datasets, hand-verified labels, team photos, planted problems, held-out set, baseline, metrics, review UI, video, deck |
 | Shared contracts | `src/amber_lens/schemas.py` | Everyone (changes need 2 approvals) | The frozen data shapes every module uses |
 
-Stack: Python 3.11+, Pydantic, FastAPI, Streamlit (review UI), official MCP Python SDK, SQLite (Postgres optional), Docker Compose.
+Stack: Python 3.11+, Pydantic, FastAPI, a static review page (plain HTML, CSS and JS), official MCP Python SDK, SQLite (Postgres optional), Docker Compose.
 
 ## MCP tools (for Amber)
 
