@@ -183,11 +183,15 @@ def main(argv: list[str] | None = None) -> int:
     if not labels:
         print("no tuning rows in labels.csv", file=sys.stderr)
         return 2
+    wanted = sorted(labels) if args.photos == "all" else SPIKE_PHOTOS
+    missing = [p for p in wanted if not (settings.data_dir / "photos" / "tuning" / labels[p].file_name).is_file()]
+    if missing:
+        print(f"{len(missing)} labelled tuning photos are not in data/photos/tuning and are skipped", file=sys.stderr)
     runs = {
         photo_id: run_nameplate(
             tuning_photo_path(settings.data_dir, labels[photo_id]), settings=settings, ocr=OCR_RUNNERS[args.ocr]
         )
-        for photo_id in (sorted(labels) if args.photos == "all" else SPIKE_PHOTOS)
+        for photo_id in wanted if photo_id not in missing
     }
     scores = [s for photo_id, run in runs.items() for s in score_photo(photo_id, run, labels[photo_id])]
     model = settings.groq_model if settings.vision_provider == "groq" else settings.vision_model

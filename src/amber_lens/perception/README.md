@@ -38,13 +38,7 @@ winget install --id UB-Mannheim.TesseractOCR -e          # or apt install tesser
 Put `GROQ_API_KEY` in `.env` (copy `.env.example`; never commit `.env`).
 
 RapidOCR's ONNX models ship inside the `rapidocr` package, so no download happens at runtime.
-`AMBER_DATA_DIR` defaults to `../amber-lens-data/data`, a read-only worktree of `d/dataset-hf-40`:
-
-```bash
-git worktree add --detach ../amber-lens-data origin/d/dataset-hf-40
-```
-
-Switch it to `./data` once the final `labels.csv` lands on `main`, then rerun the spike and the eval.
+`AMBER_DATA_DIR` defaults to `./data`, the labels and tuning photos on `main`.
 
 ## Vision provider: Groq
 

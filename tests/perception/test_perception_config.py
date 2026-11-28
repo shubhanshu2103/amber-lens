@@ -10,7 +10,7 @@ from amber_lens.perception.config import (
 
 def test_defaults_resolve_against_root(tmp_path: Path) -> None:
     settings = settings_from_mapping({}, root=tmp_path)
-    assert settings.data_dir == (tmp_path / "../amber-lens-data/data").resolve()
+    assert settings.data_dir == (tmp_path / "data").resolve()
     assert settings.cache_dir == (tmp_path / ".cache/perception").resolve()
     assert settings.ollama_host == DEFAULT_OLLAMA_HOST
     assert settings.vision_model == DEFAULT_VISION_MODEL == "qwen2.5vl:7b"
