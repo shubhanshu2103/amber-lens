@@ -8,6 +8,8 @@ Every tool returns JSON with `sources` and `confidence`. A tool never raises to 
 Settings (environment variables, all optional):
   AMBER_RECORDS_DIR   folder with the record CSVs        (default: data/records)
   AMBER_STATE_DIR     folder for the ledger and mock store (default: .amber_state)
+  AMBER_MCP_ALLOW_APPROVE  set to 1 to let approve_site_pr act. Off by default: the caller chooses the reviewer role, so an
+                      agent could otherwise approve its own draft. Approval belongs in the review UI or API.
 """
 
 from __future__ import annotations
@@ -27,6 +29,7 @@ from amber_lens.perception.reader import PerceptionError
 from amber_lens.records.store import RecordStore
 from amber_lens.schemas import Observation, PerceptionResult, SitePR, SitePRStatus, Verdict
 from amber_lens.sitepr import Ledger, MockRecordStore, SitePRService, TransitionError
+from amber_lens.sitepr.recurrence import report_finding
 from amber_lens.verdict.gate import check_gate, draft_gate_site_pr
 from amber_lens.verdict.preinstall import check_pre_install
 from amber_lens.verdict.substitution import check_substitution as run_substitution
@@ -149,7 +152,7 @@ def build_server(ctx: Context | None = None) -> FastMCP:
                 v = v.model_copy(update={"needs_human": True, "flags": [*v.flags, "po_number_mismatch"]})
             pr = None if mismatch else draft_gate_site_pr(v, f"sitepr-{v.verdict_id}")
             if pr is not None:
-                pr = c.service.draft(pr)
+                pr = report_finding(c.service, pr)
             results.append(_verdict_payload(c, v, pr))
         confidence = min((r["confidence"] for r in results), default=0.0)
         out = {
@@ -163,7 +166,7 @@ def build_server(ctx: Context | None = None) -> FastMCP:
 
     @mcp.tool()
     def list_site_prs(status: str | None = None) -> dict:
-        """List Site PRs, optionally filtered by status (for example 'submitted' or 'approved')."""
+        """List Site PRs, optionally filtered by status (for example 'pending_review' or 'approved')."""
         c = get_ctx()
         try:
             wanted = SitePRStatus(status) if status else None
@@ -178,8 +181,10 @@ def build_server(ctx: Context | None = None) -> FastMCP:
 
     @mcp.tool()
     def approve_site_pr(site_pr_id: str, reviewer_role: str, decision: str, note: str = "") -> dict:
-        """Approve or reject a Site PR. decision is 'approve' or 'reject'. Only a person's role may approve."""
+        """Approve or reject a Site PR. decision is 'approve' or 'reject'. Disabled unless AMBER_MCP_ALLOW_APPROVE=1."""
         c = get_ctx()
+        if os.environ.get("AMBER_MCP_ALLOW_APPROVE") != "1":
+            return _error("approving or rejecting is done by a person in the review UI, not through this tool")
         if decision not in ("approve", "reject"):
             return _error("decision must be 'approve' or 'reject'")
         if not c.service.ledger.events(site_pr_id):
