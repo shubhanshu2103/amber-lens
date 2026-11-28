@@ -100,3 +100,20 @@ def test_empty_state(tmp_path):
     c = TestClient(build_app(tmp_path))
     assert c.get("/site-prs").json() == [] and c.get("/ui/data/verdicts").json() == []
     assert "Nothing is waiting for you." in (Path(ui_router.__file__).parent / "static" / "app.js").read_text("utf-8")
+
+
+def test_all_ledger_events_in_order(client):
+    types = [(e["site_pr_id"], e["type"]) for e in client.get("/ui/data/events").json()]
+    assert types == [("sitepr-0001", "drafted"), ("sitepr-0001", "submitted"),
+                     ("sitepr-0002", "drafted"), ("sitepr-0002", "submitted")]
+
+
+@pytest.mark.parametrize("table", ["rooms", "schedule", "po_lines", "deliveries"])
+def test_project_alpha_tables_are_served_as_rows(client, table):
+    rows = client.get(f"/ui/data/records/{table}").json()
+    assert rows and all(isinstance(r, dict) for r in rows)
+
+
+@pytest.mark.parametrize("table", ["submittals", "..%2Flabels", "ledger"])
+def test_other_tables_are_not_served(client, table):
+    assert client.get(f"/ui/data/records/{table}").status_code == 404

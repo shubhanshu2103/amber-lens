@@ -5,7 +5,8 @@ export const URLS = {
   reject: (id) => `/site-prs/${id}/reject`,
   write: null, // POST /site-prs/{id}/write is not in the API yet; an approval then waits to be written
   verdicts: () => "/ui/data/verdicts",
-  events: (id) => `/ui/data/site-prs/${id}/events`,
+  events: () => "/ui/data/events",
+  records: (table) => `/ui/data/records/${table}`,
   photo: (observationId) => `/ui/data/photos/${observationId}`,
 };
 

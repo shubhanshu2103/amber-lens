@@ -1,7 +1,9 @@
 # Review dashboard (#29)
 
-The project manager's page: Site PRs waiting for a decision, and each Site PR with its evidence, what will change,
-the self-check, the decision and the history from the ledger. One static page (`static/`: plain HTML, CSS and JS,
+The project manager's page. Overview: Site PRs waiting, checks run, verified write-backs and checks sent to a person,
+the Site PR lifecycle, the Verdicts and Reader trust donuts, the decision table and recent activity. Each Site PR opens
+with its evidence, what will change, the self-check, the decision and the history from the ledger. Pages: Site PRs,
+Checks, Deliveries, Rooms and Ledger. Every number is counted from the loaded data; the date range filters it. One static page (`static/`: plain HTML, CSS and JS,
 no build step, no CDN) served at `/ui`.
 
 ## Run
@@ -20,7 +22,7 @@ self-check. Output goes to `.cache/review/` (gitignored); rerun the runner to re
 ## Data
 
 All URLs live in `static/api.js`. Approve and reject go through the API's Site PR endpoints (#52). The API has no
-verdict, ledger or photo reads yet, so `router.py` serves them under `/ui/data/*`: GET only, reading saved state. A
+verdict, ledger, record or photo reads yet, so `router.py` serves them under `/ui/data/*`: GET only, reading saved state. A
 photo is served by `observation_id` only, looked up in the saved verdicts, and only from the tuning photos or the
 capture folder. When the API gets these reads (#28), change the URLs in `api.js`.
 

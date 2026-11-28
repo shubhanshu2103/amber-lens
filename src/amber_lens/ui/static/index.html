@@ -10,8 +10,12 @@
 <aside class="sidebar">
   <div class="logo"><span class="dot" aria-hidden="true"></span>Amber Lens</div>
   <nav aria-label="Main">
-    <a href="#overview" aria-current="page">Overview</a>
-    <a href="#waiting">Site PRs</a>
+    <a href="#overview">Overview</a>
+    <a href="#site-prs">Site PRs</a>
+    <a href="#checks">Checks</a>
+    <a href="#deliveries">Deliveries</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#ledger">Ledger</a>
   </nav>
   <div class="role">
     <span class="chip-role">Project manager</span>
@@ -19,7 +23,7 @@
   </div>
 </aside>
 
-<main id="overview">
+<main>
   <header class="top">
     <div>
       <h1>Site checks &amp; Site PRs</h1>
@@ -34,19 +38,54 @@
     </label>
   </header>
 
-  <section class="kpis" aria-label="Key numbers">
-    <div class="kpi sage"><span class="num" id="kpi-waiting">0</span><span class="label">Site PRs waiting for you</span></div>
-  </section>
+  <div class="page" data-page="overview">
+    <section class="kpis" aria-label="Key numbers">
+      <div class="kpi sage"><span class="num" id="kpi-waiting">0</span><span class="label">Site PRs waiting for you</span></div>
+      <div class="kpi mint"><span class="num" id="kpi-checks">0</span><span class="label">Checks run</span></div>
+      <div class="kpi sky"><span class="num" id="kpi-verified">0</span><span class="label">Verified write-backs</span></div>
+      <div class="kpi lavender"><span class="num" id="kpi-person">0</span><span class="label">Sent to a person (CANT_MATCH)</span></div>
+    </section>
 
-  <section class="card" id="waiting" aria-labelledby="waiting-title">
-    <h2 id="waiting-title">Waiting for your decision</h2>
-    <div id="table"></div>
-  </section>
+    <section class="card" aria-labelledby="life-title">
+      <div class="card-head">
+        <h2 id="life-title">Site PR lifecycle</h2>
+        <label class="range">Site PR <select id="life-pick"></select></label>
+      </div>
+      <div id="timeline"></div>
+    </section>
 
-  <section class="card tagline">
-    <p class="big">Right thing. Right place.</p>
-    <p>Nothing changes until you approve.</p>
-  </section>
+    <section class="card" aria-labelledby="verdicts-title">
+      <h2 id="verdicts-title">Verdicts</h2>
+      <div id="donut-verdicts"></div>
+    </section>
+
+    <section class="card" aria-labelledby="waiting-title">
+      <h2 id="waiting-title">Waiting for your decision</h2>
+      <div id="table"></div>
+    </section>
+
+    <section class="card" aria-labelledby="trust-title">
+      <h2 id="trust-title">Reader trust</h2>
+      <div id="donut-trust"></div>
+      <p class="note">A field is READ only when OCR confirms it on the photo.</p>
+    </section>
+
+    <section class="card" aria-labelledby="activity-title">
+      <h2 id="activity-title">Recent activity</h2>
+      <div id="activity"></div>
+    </section>
+
+    <section class="card tagline">
+      <p class="big">Right thing. Right place.</p>
+      <p>Nothing changes until you approve.</p>
+    </section>
+  </div>
+
+  <section class="page card" data-page="site-prs" hidden aria-label="All Site PRs"><h2>Site PRs</h2><div id="page-site-prs"></div></section>
+  <section class="page card" data-page="checks" hidden aria-label="Checks"><h2>Checks</h2><div id="page-checks"></div></section>
+  <section class="page card" data-page="deliveries" hidden aria-label="Deliveries"><h2>Deliveries</h2><div id="page-deliveries"></div></section>
+  <section class="page card" data-page="rooms" hidden aria-label="Rooms"><h2>Rooms</h2><div id="page-rooms"></div></section>
+  <section class="page card" data-page="ledger" hidden aria-label="Ledger"><h2>Ledger</h2><div id="page-ledger"></div></section>
 </main>
 
 <div class="backdrop" id="backdrop" hidden></div>
