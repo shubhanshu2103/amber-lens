@@ -147,6 +147,10 @@ class RecordStore:
     def schedule_rows(self, model: str) -> list[Match[ScheduleItem]]:
         return self._match_model("schedule", model, self._sched)
 
+    def schedule_row(self, equipment_tag: str) -> ScheduleItem | None:
+        r = self.db.execute("SELECT * FROM schedule WHERE equipment_tag=?", (equipment_tag,)).fetchone()
+        return self._sched(r) if r else None
+
     def po_line(self, po_number: str, line: int) -> POLine | None:
         r = self.db.execute("SELECT * FROM po_lines WHERE po_number=? AND line=?",
                             (po_number, line)).fetchone()
