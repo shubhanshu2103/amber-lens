@@ -52,6 +52,9 @@ class FakeRecords:
                 out.append(Matched(row, m))
         return out
 
+    def schedule_row(self, equipment_tag):
+        return next((r for r in self.schedule if r.equipment_tag == equipment_tag), None)
+
     def po_lines(self, model_number):
         out = []
         for line in self.po:

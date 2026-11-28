@@ -26,6 +26,7 @@ except ModuleNotFoundError:  # mcp 2.x renamed it
 
 from amber_lens.perception.documents import read_observation
 from amber_lens.perception.reader import PerceptionError
+from amber_lens.records.impact import with_impact
 from amber_lens.records.store import RecordStore
 from amber_lens.schemas import Observation, PerceptionResult, SitePR, SitePRStatus, Verdict
 from amber_lens.sitepr import Ledger, MockRecordStore, SitePRService, TransitionError
@@ -76,6 +77,7 @@ def _observation(kind: str, photo_path: str, room_tag: str | None = None) -> Obs
 
 
 def _verdict_payload(ctx: Context, verdict: Verdict, site_pr: SitePR | None = None) -> dict:
+    verdict = with_impact(verdict, ctx.records)
     ctx.verdicts[verdict.verdict_id] = verdict
     out = {
         "verdict": _dump(verdict),
@@ -150,9 +152,10 @@ def build_server(ctx: Context | None = None) -> FastMCP:
         for v in verdicts:
             if mismatch:
                 v = v.model_copy(update={"needs_human": True, "flags": [*v.flags, "po_number_mismatch"]})
+            v = with_impact(v, c.records)
             pr = None if mismatch else draft_gate_site_pr(v, f"sitepr-{v.verdict_id}")
             if pr is not None:
-                pr = report_finding(c.service, pr)
+                pr = report_finding(c.service, pr.model_copy(update={"impact": v.impact}))
             results.append(_verdict_payload(c, v, pr))
         confidence = min((r["confidence"] for r in results), default=0.0)
         out = {
