@@ -55,6 +55,9 @@ class FakeRecords:
     def schedule_row(self, equipment_tag):
         return next((r for r in self.schedule if r.equipment_tag == equipment_tag), None)
 
+    def po_line(self, po_number, line):
+        return next((p for p in self.po if p.po_number == po_number and p.line == line), None)
+
     def po_lines(self, model_number):
         out = []
         for line in self.po:
