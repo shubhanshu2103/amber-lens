@@ -14,7 +14,7 @@ and, after #32, `docs/RESULTS.md`. Replace the tuning numbers with the held-out 
 - **Team (name, affiliation):**
   - Shubhanshu Dubey, TODO
   - Vrushali, TODO
-  - Koushik, TODO
+  - Koushik Mishra, BS in Data Science and Applications, IIT Madras
   - Vikas, TODO
 
 ## Tagline
@@ -40,8 +40,8 @@ six verdicts, each with its evidence:
 - **CANT_MATCH**: not enough evidence, so it goes to a person
 
 Every mismatch becomes a **Site PR**: a proposed change to the records with the photo crops, the PO line and the schedule
-impact ("Feeds schedule activity ACT-1020; 6 days float"). The system drafts it and self-checks it against recent
-sightings and open Site PRs, withdrawing duplicates. A project manager approves it. It is then written once, under an
+impact ("Feeds schedule activity ACT-1020; 6 days float"). The system drafts it and self-checks it against open Site PRs
+(and recent sightings, once the site memory is filled), withdrawing duplicates. A project manager approves it. It is then written once, under an
 idempotency key, and verified by reading it back. If the same problem comes back after approval, the Site PR reopens
 instead of trusting the old fix.
 
@@ -50,14 +50,13 @@ instead of trusting the old fix.
 - **Perception:** a vision model (Groq) reads the fields, and local OCR (RapidOCR + Tesseract) has to confirm the
   characters before a field counts as READ. Anything else is DISPUTED or UNREADABLE. Text that looks like an instruction
   is flagged and treated as data.
-- **Records:** Project Alpha POs, submittals, schedule, rooms and deliveries in SQLite. Every lookup reports how it
-  matched (exact, normalised, approved alias, fuzzy), and fuzzy never decides anything.
+- **Records:** Project Alpha, 37 equipment models with POs, approved submittals, the equipment schedule, rooms and deliveries, in SQLite. Every lookup reports how it matched (exact, normalised, approved alias, fuzzy), and fuzzy never decides anything. The schedule also gives each non-GO verdict its impact line.
 - **Verdicts:** deterministic rule code. The model only reads fields. Confidence comes from signals (reader agreement,
   match type, completeness, tag quality), never from the model's own number. Below 0.80 it goes to a person.
 - **Site PRs:** an append-only SQLite ledger is the source of truth. Allowed state transitions are enforced, and a write
   can't happen without a person's approval.
 - **Surfaces:** a capture page for the phone, a review dashboard for the project manager, a REST API, and an MCP server
-  with six tools so Amber can call it.
+  with six tools so Amber can call it. Approving through MCP is off by default; a person approves in the dashboard.
 
 ## Results
 
