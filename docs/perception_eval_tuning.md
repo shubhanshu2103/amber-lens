@@ -1,14 +1,30 @@
 # Nameplate reader on the tuning set (#11)
 
-All 35 tuning photos, prompt `nameplate-labelled-v1`, temperature 0, fixed seed. The default vision model is
-`qwen/qwen3.8-27b` on Groq; the rule was built and first measured with a local `qwen2.5vl:7b` (RTX 4050 laptop,
-$0.00 per photo), and the tables below the next section are from that local run. Both models are compared
-under "Model-agnostic: the same rule on two models".
+## Current labels (`main`, `AMBER_DATA_DIR=./data`), 2026-11-28
 
-**Truth is not yet human-verified.** `labels.csv` was read off the photos by an AI model and
-`human_checked` is empty, so "correct" means agreement with AI-read labels. Labels come from the
-read-only worktree of `d/dataset-hf-40` (`AMBER_DATA_DIR=../amber-lens-data/data`); when the final
-`labels.csv` lands on `main`, switch `AMBER_DATA_DIR` to `./data` and rerun.
+The earlier runs below read the labels of the old dataset branch (`../amber-lens-data/data`, 35 photos). This run
+uses the final `data/labels.csv` on `main`: 27 tuning rows, of which 11 photos are in `data/photos/tuning/` (the other
+16 are skipped until their photos are added). Groq `qwen/qwen3.8-27b`, RapidOCR + Tesseract, same strict rule.
+
+| | count |
+| --- | --- |
+| Photos read | 11 |
+| Key values (model, voltage, current) READ and correct | 13 of 33 labelled |
+| Key wrong READs | 0 |
+| Key values located on the photo | 15 of 33 (45%) |
+| Wrong READs, all fields | 2 |
+| Seconds per check | 4.5 mean, 7.5 max |
+| Cost per check | $0.0022 at list price |
+
+The 2 wrong READs, all outside the key fields: `greeny-power-gs-632-2-b34_01` manufacturer read `GRECNSKY POWER`
+(label `Greeny Power`), and `motor-fm-140156_01` frequency read `60 Hz` where the new labels have no frequency column
+(the label notes say the plate shows 60 Hz). Injection flags: 0. `multi_row_table` warnings: 4 photos.
+
+**Truth is not yet human-verified.** "Correct" means agreement with the labels in `labels.csv`.
+
+## Earlier run: old label file, 35 photos (2026-11-25)
+
+The sections below are from the old dataset branch and are kept for the rule and model comparison.
 
 ## The rule
 

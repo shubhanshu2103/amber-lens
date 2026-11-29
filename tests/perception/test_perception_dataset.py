@@ -74,3 +74,9 @@ def test_tuning_photo_path_refuses_other_splits(tmp_path: Path) -> None:
     heldout_row = parse_label_rows(FIXTURE.read_text(encoding="utf-8"))[2]
     with pytest.raises(DatasetError, match="not tuning"):
         tuning_photo_path(tmp_path, heldout_row)
+
+
+def test_current_label_layout_without_file_name_or_frequency_parses() -> None:
+    text = "photo_id,split,readable,model_number,voltage,amps,hp_or_kw,manufacturer\nm1.jpg,tuning,yes,M1,460 V,,,ABB\n"
+    [row] = parse_label_rows(text)
+    assert row.file_name == "m1.jpg" and row.truth["frequency"] is None and row.truth["voltage"] == "460 V"

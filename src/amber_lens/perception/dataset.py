@@ -23,6 +23,10 @@ LABEL_COLUMNS: dict[str, str] = {
     "manufacturer": "manufacturer",
 }
 
+# Columns older label files have and the current one may not: file_name falls back to photo_id, a missing
+# rating column is unlabelled.
+OPTIONAL_COLUMNS: frozenset[str] = frozenset({"file_name", "frequency"})
+
 # Label values that mean the plate does not print the field.
 NOT_PRINTED: frozenset[str] = frozenset({"", "unbranded", "not shown"})
 
@@ -50,17 +54,17 @@ def _truth_value(raw: str | None) -> str | None:
 def parse_label_rows(csv_text: str) -> list[LabelRow]:
     """Parse labels.csv text into rows; raises DatasetError if a needed column is missing."""
     reader = csv.DictReader(io.StringIO(csv_text))
-    needed = {"photo_id", "file_name", "split", "readable", *LABEL_COLUMNS}
+    needed = {"photo_id", "split", "readable", *LABEL_COLUMNS} - OPTIONAL_COLUMNS
     missing = needed - set(reader.fieldnames or [])
     if missing:
         raise DatasetError(f"labels.csv is missing columns: {sorted(missing)}")
     rows = []
     for raw in reader:
-        truth = {field: _truth_value(raw[column]) for column, field in LABEL_COLUMNS.items()}
+        truth = {field: _truth_value(raw.get(column)) for column, field in LABEL_COLUMNS.items()}
         rows.append(
             LabelRow(
                 photo_id=raw["photo_id"].strip(),
-                file_name=raw["file_name"].strip(),
+                file_name=(raw.get("file_name") or raw["photo_id"]).strip(),
                 split=raw["split"].strip(),
                 readable=raw["readable"].strip().casefold() == "yes",
                 truth={field: truth[field] for field in LABELLED_FIELDS},
