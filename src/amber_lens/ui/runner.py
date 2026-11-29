@@ -2,7 +2,8 @@
 
 Real: the tuning photos, the reader (answers come from the on-disk vision cache when present), the Project Alpha
 records in data/records, the verdict checks and the Site PR ledger. Planted and synthetic, labelled in the saved data
-and on screen: one photo scanned in the wrong room, and two delivery tickets drawn here, one of them scanned twice.
+and on screen: one photo scanned in the wrong room, one approved rating changed, and two delivery tickets drawn here
+(one over, one short), the over one scanned twice.
 Room scans are simulated (the photos have no room QR): each photo is scanned in its scheduled room.
 Run: python -m amber_lens.ui.runner
 """
@@ -10,6 +11,7 @@ Run: python -m amber_lens.ui.runner
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -35,9 +37,10 @@ OUT = ROOT / ".cache" / "review"
 DEVICE = "00000000-0000-4000-8000-000000000001"
 
 WRONG_ROOM = {"grower-select-t63kzdpa-1861_01.jpg.jpg": "R-201"}  # planted: scheduled for R-101
-TICKETS = {  # planted: each line ships more than the PO line still expects
+WRONG_RATING = {"EPT0754": {"voltage": "575 V"}}  # planted: the approved submittal says 575 V
+TICKETS = {  # planted: one line ships more than the PO line still expects, one ships less
     "DT-90117": ("PO-ALPHA-1001", [("4", "HMC2-160L-4", "Motor HMC2-160L-4", "2")]),
-    "DT-90118": ("PO-ALPHA-1002", [("3", "DP112B4/6", "Motor DP112B4/6", "3")]),
+    "DT-90118": ("PO-ALPHA-1005", [("4", "0.75LE-8SB", "Air Compressor 0.75LE-8SB", "1")]),
 }
 RESCANNED = "DT-90117"  # planted: the same ticket scanned twice, so the second claim is a duplicate
 
@@ -66,6 +69,21 @@ def _bundle(obs: Observation, perception: PerceptionResult, verdict: Verdict, pl
             "verdict": verdict.model_dump(mode="json"), "planted": planted}
 
 
+class PlantedRatings:
+    """The real records, with the approved ratings of WRONG_RATING models changed (synthetic, labelled)."""
+
+    def __init__(self, store: RecordStore):
+        self.store = store
+
+    def __getattr__(self, name):
+        return getattr(self.store, name)
+
+    def submittal_for_model(self, model_number: str):
+        match = self.store.submittal_for_model(model_number)
+        plant = WRONG_RATING.get(match.item.model_number) if match else None
+        return replace(match, item=match.item.model_copy(update={"ratings": {**match.item.ratings, **plant}})) if plant else match
+
+
 def nameplate_bundles(store: RecordStore) -> list[dict]:
     """A pre-install and a substitution check for every tuning photo that is in data/photos/tuning."""
     bundles = []
@@ -80,7 +98,10 @@ def nameplate_bundles(store: RecordStore) -> list[dict]:
         obs = _observation(f"obs-{i:02d}", "nameplate", "site engineer", room, photo)
         perception = read_nameplate(photo, obs.observation_id, tag_read_ok=True)
         bundles.append(_bundle(obs, perception, with_impact(check_pre_install(obs, perception, store), store), planted))
-        bundles.append(_bundle(obs, perception, with_impact(check_substitution(obs, perception, store), store), None))
+        model = row.truth["model_number"]
+        rating_plant = f"synthetic: approved {', '.join(f'{k} {v}' for k, v in WRONG_RATING[model].items())}"             if model in WRONG_RATING else None
+        substitution = check_substitution(obs, perception, PlantedRatings(store))
+        bundles.append(_bundle(obs, perception, with_impact(substitution, store), rating_plant))
     return bundles
 
 

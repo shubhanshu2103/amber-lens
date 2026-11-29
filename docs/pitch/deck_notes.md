@@ -1,5 +1,8 @@
 # Deck notes: reader speed, cost and privacy (for #35)
 
+**Superseded by `deck_outline.md`.** The numbers below are from the old label file (35 photos, before the final
+`data/labels.csv`); use `docs/perception_eval_tuning.md` and, after #32, `docs/RESULTS.md` for anything on a slide.
+
 Measured 2026-11-25 on the 35 tuning photos. Counts are agreement with AI-read labels until a person has
 checked them.
 
