@@ -121,6 +121,7 @@ function renderPanel() {
     <p>${bundle ? chip(bundle.verdict.verdict) : ""} <span class="mono">${esc(pr.site_pr_id)}</span></p>
     <h2 id="panel-title">${esc(pr.finding)}</h2>
     ${bundle && bundle.planted ? `<p class="planted">${esc(bundle.planted)}</p>` : ""}
+    ${pr.impact ? `<p class="impact"><strong>Schedule impact.</strong> ${esc(pr.impact)}</p>` : ""}
     ${timeline(pr, events)}
     <h3>Evidence</h3><div class="evidence">${evidence(pr, bundle)}</div>
     <h3>What will change</h3>

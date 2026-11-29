@@ -18,6 +18,7 @@ from amber_lens.perception.capture import CAPTURE_DIR
 from amber_lens.perception.dataset import ensure_not_heldout, load_tuning_labels
 from amber_lens.perception.documents import read_delivery_ticket
 from amber_lens.perception.reader import read_nameplate
+from amber_lens.records.impact import with_impact
 from amber_lens.records.store import RecordStore
 from amber_lens.schemas import Observation, PerceptionResult, Verdict
 from amber_lens.sitepr import Ledger, MockRecordStore, SitePRService
@@ -78,8 +79,8 @@ def nameplate_bundles(store: RecordStore) -> list[dict]:
         planted = "synthetic: scanned in the wrong room" if photo_id in WRONG_ROOM else None
         obs = _observation(f"obs-{i:02d}", "nameplate", "site engineer", room, photo)
         perception = read_nameplate(photo, obs.observation_id, tag_read_ok=True)
-        bundles.append(_bundle(obs, perception, check_pre_install(obs, perception, store), planted))
-        bundles.append(_bundle(obs, perception, check_substitution(obs, perception, store), None))
+        bundles.append(_bundle(obs, perception, with_impact(check_pre_install(obs, perception, store), store), planted))
+        bundles.append(_bundle(obs, perception, with_impact(check_substitution(obs, perception, store), store), None))
     return bundles
 
 
@@ -92,8 +93,10 @@ def ticket_bundles(store: RecordStore, service: SitePRService) -> list[dict]:
         obs = _observation(f"obs-ticket-{n}", "delivery_ticket", "storekeeper", None, photo)
         perception = read_delivery_ticket(photo, obs.observation_id).result
         for verdict in check_gate(obs, perception, store):
+            verdict = with_impact(verdict, store)
             bundles.append(_bundle(obs, perception, verdict, "synthetic: planted delivery ticket"))
             if pr := draft_gate_site_pr(verdict, f"sitepr-{len(service.list()) + 1:04d}"):
+                pr = pr.model_copy(update={"impact": verdict.impact})
                 model = next(c.expected for c in verdict.checks if c.name == "model_matches_po")
                 service.draft(pr)
                 checked = self_check_claim(service, pr.site_pr_id, ItemRef(model_number=model), store)

@@ -82,6 +82,7 @@ tr.muted .chip { opacity: .7; }
 .panel h2 { margin-top: 8px; }
 .close { position: absolute; top: 20px; right: 24px; }
 .close { font: 600 14px var(--text); border: 1px solid var(--line); background: #FFF; border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+.impact { margin: 10px 0 0; padding: 8px 12px; border-left: 4px solid #B45309; background: #FDF1E3; color: #5A2E06; font-size: 14px; }
 .planted { display: inline-block; margin: 8px 0 0; padding: 4px 10px; border-radius: 8px; background: #FFF4D6; color: #6B4A00; font-size: 13px; }
 .evidence { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
 .ev { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }

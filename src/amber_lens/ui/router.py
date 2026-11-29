@@ -20,8 +20,11 @@ from amber_lens.sitepr import SitePRService
 from amber_lens.ui.runner import DATA, OUT, ROOT, TUNING
 
 STATIC = Path(__file__).with_name("static")
-ASSETS = {**dict.fromkeys(("api.js", "app.js", "charts.js", "pages.js", "util.js"), "text/javascript"),
-          "styles.css": "text/css"}
+# name -> (fixed path, media type), built once here so no request value ever reaches a path
+ASSETS = {name: (STATIC / name, kind) for name, kind in {
+    **dict.fromkeys(("api.js", "app.js", "charts.js", "pages.js", "util.js"), "text/javascript"),
+    "styles.css": "text/css",
+}.items()}
 PHOTO_ROOTS = (TUNING.resolve(), CAPTURE_DIR.resolve())
 RECORD_TABLES = ("rooms", "schedule", "po_lines", "deliveries")
 
@@ -55,9 +58,11 @@ def create_ui_router(service: SitePRService, verdicts_path: Path = OUT / "verdic
 
     @router.get("/static/{name}")
     def asset(name: str) -> Response:
-        if name not in ASSETS:
+        found = ASSETS.get(name)
+        if found is None:
             raise HTTPException(status_code=404, detail="no such file")
-        return Response((STATIC / name).read_bytes(), media_type=ASSETS[name])
+        path, kind = found
+        return Response(path.read_bytes(), media_type=kind)
 
     @router.get("/data/verdicts")
     def verdicts() -> list[dict]:
