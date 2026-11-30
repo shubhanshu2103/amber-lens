@@ -204,3 +204,25 @@ def test_a_multi_value_rating_the_plate_only_partly_shows_is_undecided(approved,
 def test_a_real_multi_voltage_motor_can_be_a_go():
     records = sub_records(ratings={"voltage": "208–230/460 V", "power": "75 HP"})
     assert run(records=records, p=sub_perception(voltage="208-230/460", power="75 HP")).verdict == VerdictCode.GO
+
+
+def test_a_deviation_cites_the_po_line_so_the_impact_line_can_reach_the_schedule():
+    from fakes import good_records
+
+    from amber_lens.records.impact import with_impact
+
+    records = good_records()
+    records.schedule[0] = records.schedule[0].model_copy(update={"activity_id": "ACT-9", "float_days": 3})
+    v = check_substitution(obs(), sub_perception(voltage="208 V"), records)
+    assert v.verdict == VerdictCode.DEVIATES
+    assert any(s.kind == "po_line" and s.ref_id == "PO-7:1" for s in v.sources)
+    assert with_impact(v, records).impact == "Feeds schedule activity ACT-9; 3 days float."
+
+
+def test_a_po_line_for_another_submittal_is_not_cited():
+    from fakes import good_records
+
+    records = good_records()
+    records.po[0] = records.po[0].model_copy(update={"submittal_id": "SUB-OTHER"})
+    v = check_substitution(obs(), sub_perception(voltage="208 V"), records)
+    assert not any(s.kind == "po_line" for s in v.sources)
