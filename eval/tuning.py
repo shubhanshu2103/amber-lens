@@ -12,14 +12,19 @@ assuming there are none:
     unapproved       the submittal is still pending                                      -> pre-install must HOLD
     not_on_schedule  the model is missing from the schedule                              -> pre-install must not GO
 
+A photo on disk whose model is not in the records at all is scored once, as "not_in_records": neither check may GO.
+
 Room scans are simulated (the public photos have no room QR): the scan is the scheduled room, or the wrong one.
-A photo not labelled fully readable may also come out CANT_MATCH without counting as a miss. Held-out photos are never opened.
+A photo not labelled fully readable that comes out CANT_MATCH is "abstained, acceptable": not a miss, and never counted
+as a GO or as a catch. A label with `true_verdict` set is refused until the eval supports it. Held-out photos are never
+opened: a row that points into them raises.
 """
 
 from __future__ import annotations
 
+import subprocess
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -42,27 +47,26 @@ EXPECTED: dict[str, dict[str, frozenset[VerdictCode]]] = {
     "wrong_rating": {"substitution": frozenset({DEV})},
     "unapproved": {"pre_install": frozenset({HOLD}), "substitution": NOT_GO},
     "not_on_schedule": {"pre_install": NOT_GO},
+    "not_in_records": {"pre_install": NOT_GO, "substitution": NOT_GO},
 }
-OUTCOMES = ("correct", "wrong_go", "abstained", "wrong_call")
+PLANTED = ("wrong_room", "wrong_rating", "unapproved", "not_on_schedule")
 PLANTED_VOLTAGE = "600 V"
 
 
-def expected(scenario: str, check: str, readable: bool) -> frozenset[VerdictCode] | None:
-    want = EXPECTED[scenario].get(check)
-    if want is None:
-        return None
-    return want | {CANT} if not readable else want  # a hard-to-read plate may fairly go to a person
+def expected(scenario: str, check: str) -> frozenset[VerdictCode] | None:
+    return EXPECTED[scenario].get(check)
 
 
-def outcome(got: VerdictCode, want: frozenset[VerdictCode]) -> str:
-    """correct; wrong_go (a GO that should not be: the one that matters); abstained (CANT_MATCH where a decision was
-    expected: safe, but a miss); wrong_call (any other wrong verdict, e.g. a HOLD on a good item)."""
+def outcome(got: VerdictCode, want: frozenset[VerdictCode], readable: bool = True) -> str:
+    """correct; wrong_go (a GO that should not be: the one that matters); abstained_ok (CANT_MATCH on a photo not labelled
+    readable: fair, but not a decision); abstained (CANT_MATCH where a decision was expected: safe, but a miss);
+    wrong_call (any other wrong verdict, e.g. a HOLD on a good item)."""
     if got in want:
         return "correct"
     if got == GO:
         return "wrong_go"
     if got == CANT:
-        return "abstained"
+        return "abstained" if readable else "abstained_ok"
     return "wrong_call"
 
 
@@ -73,10 +77,11 @@ class Case:
     check: str
     want: frozenset[VerdictCode]
     verdict: Verdict
+    readable: bool = True
 
     @property
     def outcome(self) -> str:
-        return outcome(self.verdict.verdict, self.want)
+        return outcome(self.verdict.verdict, self.want, self.readable)
 
     @property
     def why(self) -> str:
@@ -93,14 +98,22 @@ class Case:
 class Report:
     cases: list[Case] = field(default_factory=list)
     photos: int = 0
-    skipped: list[str] = field(default_factory=list)
+    skipped: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))  # reason -> photo ids
     reads: Counter = field(default_factory=Counter)  # model identifier: read_right / read_wrong / not_read
     seconds: float = 0.0
     cost_usd: float = 0.0
+    cache_entries: int | None = None  # files in the vision cache when the run started
+    models: set[str] = field(default_factory=set)
+
+    def _pick(self, scenario: str | None, check: str | None) -> list[Case]:
+        return [c for c in self.cases
+                if (scenario is None or c.scenario == scenario) and (check is None or c.check == check)]
 
     def counts(self, scenario: str | None = None, check: str | None = None) -> Counter:
-        return Counter(c.outcome for c in self.cases
-                       if (scenario is None or c.scenario == scenario) and (check is None or c.check == check))
+        return Counter(c.outcome for c in self._pick(scenario, check))
+
+    def verdicts(self, scenario: str | None = None, check: str | None = None) -> Counter:
+        return Counter(c.verdict.verdict for c in self._pick(scenario, check))
 
 
 # --------------------------------------------------------------------------- records with one thing planted
@@ -115,17 +128,20 @@ class Planted:
     def __getattr__(self, name):
         return getattr(self.records, name)
 
-    def _mine(self, model_number: str) -> bool:
-        return model_number == self.model
+    def _mine(self, record_model: str) -> bool:
+        """Decided on the record the lookup found, not on the text read off the plate, so a reformatted read
+        (`M-3538`) that finds this model's record still gets the planted change."""
+        return _norm(record_model) == _norm(self.model)
 
     def schedule_rows(self, model_number):
-        if self.scenario == "not_on_schedule" and self._mine(model_number):
-            return []
-        return self.records.schedule_rows(model_number)
+        rows = self.records.schedule_rows(model_number)
+        if self.scenario == "not_on_schedule":
+            return [m for m in rows if not self._mine(m.item.model_number)]
+        return rows
 
     def submittal_for_model(self, model_number):
         m = self.records.submittal_for_model(model_number)
-        if m is None or not self._mine(model_number):
+        if m is None or not self._mine(m.item.model_number):
             return m
         if self.scenario == "unapproved":
             return type(m)(m.item.model_copy(update={"status": "pending"}), m.match_type)
@@ -162,19 +178,37 @@ def run(records, read=None, data: Path = DATA) -> Report:
 
     report = Report()
     started = time.perf_counter()
-    for photo_id, row in sorted(load_tuning_labels(data).items()):
+    cache = data.parent / ".cache" / "perception" / "vision"
+    report.cache_entries = sum(1 for f in cache.rglob("*") if f.is_file()) if cache.is_dir() else None
+    labels = load_tuning_labels(data)
+    verdicts = _true_verdicts(data, labels)
+    if verdicts:
+        raise ValueError(f"true_verdict is set for {sorted(verdicts)}; the eval does not score it yet, so it refuses "
+                         "rather than silently expecting GO")
+    for photo_id, row in sorted(labels.items()):
         photo = data / "photos" / "tuning" / row.file_name
-        ensure_not_heldout(photo)
+        ensure_not_heldout(photo)  # raises: a row pointing into the held-out set stops the run
         model = row.truth.get("model_number") or ""
-        scheduled = records.schedule_rows(model) if model else []
-        if not photo.is_file() or not scheduled:
-            report.skipped.append(photo_id)
+        if not photo.is_file():
+            report.skipped["photo not on disk"].append(photo_id)
+            continue
+        if not model:
+            report.skipped["no model in the label"].append(photo_id)
             continue
         report.photos += 1
         perception = read(photo, photo_id)
         report.cost_usd += perception.cost_usd
+        report.models.add(perception.model_name)
         got = {_norm(v) for v in _identifiers(perception)}
         report.reads["not_read" if not got else "read_right" if _norm(model) in got else "read_wrong"] += 1
+
+        scheduled = records.schedule_rows(model)
+        if not scheduled:  # on disk, but the model is not in the records: nothing may GO
+            obs = _obs(photo_id, "not_in_records", None, photo, data)
+            for check, fn in (("pre_install", check_pre_install), ("substitution", check_substitution)):
+                report.cases.append(Case(photo_id, "not_in_records", check, expected("not_in_records", check),
+                                         fn(obs, perception, records), row.readable))
+            continue
 
         room = scheduled[0].item.room_tag
         record_model = scheduled[0].item.model_number
@@ -185,14 +219,27 @@ def run(records, read=None, data: Path = DATA) -> Report:
                 if sub is None or "voltage" not in sub.item.ratings:
                     continue  # nothing to plant
             scan = other_room(records, room) if scenario == "wrong_room" else room
-            obs = Observation(observation_id=f"{photo_id}:{scenario}", kind="nameplate", device_id="eval",
-                              role="site engineer", room_tag=scan, photo_path=str(photo.relative_to(data.parent)))
+            obs = _obs(photo_id, scenario, scan, photo, data)
             for check, fn in (("pre_install", check_pre_install), ("substitution", check_substitution)):
-                want = expected(scenario, check, row.readable)
+                want = expected(scenario, check)
                 if want is not None:
-                    report.cases.append(Case(photo_id, scenario, check, want, fn(obs, perception, recs)))
+                    report.cases.append(Case(photo_id, scenario, check, want, fn(obs, perception, recs), row.readable))
     report.seconds = time.perf_counter() - started
     return report
+
+
+def _obs(photo_id: str, scenario: str, room: str | None, photo: Path, data: Path) -> Observation:
+    return Observation(observation_id=f"{photo_id}:{scenario}", kind="nameplate", device_id="eval",
+                       role="site engineer", room_tag=room, photo_path=str(photo.relative_to(data.parent)))
+
+
+def _true_verdicts(data: Path, labels) -> set[str]:
+    """Tuning rows whose labels.csv `true_verdict` is filled in. Held-out rows are not read."""
+    import csv
+
+    with open(data / "labels.csv", newline="", encoding="utf-8") as f:
+        return {r["photo_id"].strip() for r in csv.DictReader(f)
+                if r["photo_id"].strip() in labels and (r.get("true_verdict") or "").strip()}
 
 
 # --------------------------------------------------------------------------- the table
@@ -200,15 +247,50 @@ def run(records, read=None, data: Path = DATA) -> Report:
 
 def _row(label: str, c: Counter) -> str:
     n = sum(c.values())
-    return f"| {label} | {n} | {c['correct']} | **{c['wrong_go']}** | {c['abstained']} | {c['wrong_call']} |"
+    return (f"| {label} | {n} | {c['correct']} | **{c['wrong_go']}** | {c['abstained']} | {c['abstained_ok']} "
+            f"| {c['wrong_call']} |")
 
 
-def to_markdown(r: Report) -> str:
-    head = "| Scenario / check | Cases | Correct | Wrong GO | Abstained (CANT_MATCH) | Other wrong call |\n|---|---|---|---|---|---|"
-    rows = [_row(f"{s} / {k}", r.counts(s, k)) for s in SCENARIOS for k in ("pre_install", "substitution")
-            if any(c.scenario == s and c.check == k for c in r.cases)]
-    clean_pre, clean_sub = r.counts("clean", "pre_install"), r.counts("clean", "substitution")
-    caught = r.counts("wrong_rating", "substitution")
+def _commit() -> str:
+    try:
+        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True)
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True,
+                               text=True, check=True).stdout.strip()
+        return out.stdout.strip() + (" + uncommitted changes" if dirty else "")
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def _cause(c: Case) -> str:
+    bad = next((k for k in c.verdict.checks if k.passed is not True), None)
+    if bad is None:
+        return "every check passed"
+    return f"{bad.name}: {'failed' if bad.passed is False else 'no data'}"
+
+
+# Notes a person wrote after reading the misses. They are not regenerated: re-check them after any rerun.
+NOTES = [
+    "- **#60** readers agree but the field is marked DISPUTED (identical values, or only spacing or a unit apart).",
+    "  Behind the clean pre-install misses on Siemens and DP112, and the FM substitution miss.",
+    "- **#61** plates with two rating sets (50/60 Hz, delta/wye) don't read voltage. Behind most substitution misses.",
+    "- **#62** `ReadField.reason` is never set, so the output can't say why a field wasn't read.",
+]
+
+
+def to_markdown(r: Report, when: str | None = None, commit: str | None = None) -> str:
+    head = ("| Scenario / check | Cases | Correct | Wrong GO | Abstained (miss) | Abstained, acceptable (unreadable) "
+            "| Other wrong call |\n|---|---|---|---|---|---|---|")
+    pairs = [(s, k) for s in SCENARIOS + ("not_in_records",) for k in ("pre_install", "substitution")
+             if r._pick(s, k)]
+    rows = [_row(f"{s} / {k}", r.counts(s, k)) for s, k in pairs]
+    n_pre, n_sub = len(r._pick("clean", "pre_install")), len(r._pick("clean", "substitution"))
+    readable_clean = sum(1 for c in r._pick("clean", "pre_install") if c.readable)
+    go_pre, go_sub = r.verdicts("clean", "pre_install")[GO], r.verdicts("clean", "substitution")[GO]
+    planted = r._pick("wrong_rating", "substitution")
+    caught = r.verdicts("wrong_rating", "substitution")[DEV]
+    planted_ok = r.counts("wrong_rating", "substitution")["abstained_ok"]
+    causes = Counter(_cause(c) for c in r.cases if c.outcome not in ("correct", "abstained_ok"))
+    skipped = "; ".join(f"{why}: {len(ids)}" for why, ids in sorted(r.skipped.items())) or "none"
     lines = [
         "# Tuning-set eval: our pipeline",
         "",
@@ -216,8 +298,11 @@ def to_markdown(r: Report) -> str:
         "`eval/tuning.py`). Room scans are simulated. Labels are not yet human-checked (#4), so these numbers measure",
         "agreement with the labels. Counts, not rates: the set is small.",
         "",
-        (f"Photos scored: **{r.photos}**. Labelled tuning photos skipped (not on disk, or model not in the records): "
-        f"{len(r.skipped)}."),
+        f"- Run: {when or time.strftime('%Y-%m-%d %H:%M %Z')}, commit `{commit or _commit()}`.",
+        (f"- Vision model: {', '.join(sorted(r.models)) or '-'}. Vision cache at start: "
+         f"{'none' if r.cache_entries is None else f'{r.cache_entries} entries'}. A cached read reports the cost of "
+         f"its original call, so the cost here is not what this run spent: ${r.cost_usd:.4f}. Time: {r.seconds:.1f} s."),
+        f"- Photos scored: **{r.photos}** ({readable_clean} labelled fully readable). Skipped: {skipped}.",
         "",
         head,
         *rows,
@@ -226,34 +311,35 @@ def to_markdown(r: Report) -> str:
         "## Headline",
         "",
         f"- **Wrong GOs: {r.counts()['wrong_go']}** of {len(r.cases)} scored verdicts.",
-        (f"- GO coverage on clean photos: pre-install {clean_pre['correct']} of {sum(clean_pre.values())}, "
-        f"substitution {clean_sub['correct']} of {sum(clean_sub.values())}."),
-        (f"- Planted wrong ratings caught: {caught['correct']} of {sum(caught.values())} "
-        f"(the rest abstained: {caught['abstained']})."),
+        (f"- GO on clean photos: pre-install **{go_pre} of {n_pre}**, substitution **{go_sub} of {n_sub}** "
+        f"({readable_clean} of the {n_pre} are labelled fully readable)."),
+        (f"- Planted wrong ratings caught (DEVIATES): **{caught} of {len(planted)}**; "
+        f"{planted_ok} more went to a person on photos labelled hard to read."),
         (f"- Model identifier read from the photo (model or catalog number): matches the label {r.reads['read_right']}, "
         f"read but no match {r.reads['read_wrong']}, not read {r.reads['not_read']}."),
-        (f"- Time: {r.seconds:.1f} s for {r.photos} photos (reads mostly from the vision cache). "
-        f"Cost recorded: ${r.cost_usd:.4f}."),
         "",
-        "## Failure review",
+        "## Misses by cause (generated)",
         "",
-        "Every miss is a safe abstention (CANT_MATCH), never a wrong GO or a wrong HOLD. The patterns, each filed:",
+        "The first check that failed or lacked data, for every miss (acceptable abstentions left out).",
         "",
-        "- **#60** readers agree but the field is marked DISPUTED (identical values, or only spacing or a unit apart).",
-        "  Causes both clean pre-install misses (Siemens, DP112) and the FM substitution miss.",
-        "- **#61** plates with two rating sets (50/60 Hz, delta/wye) don't read voltage. Causes most substitution misses.",
-        "- **#62** `ReadField.reason` is never set, so the output can't say why a field wasn't read.",
-        "- Blurred copies (3) come out CANT_MATCH, which is the right answer for them.",
+        "| Cause | Misses |",
+        "|---|---|",
+        *[f"| {cause} | {n} |" for cause, n in causes.most_common()],
         "",
-        "## Every miss",
+        "## Notes from the failure review (hand-written, not regenerated: re-check after a rerun)",
         "",
-        "| Photo | Scenario | Check | Expected | Got | Why |",
-        "|---|---|---|---|---|---|",
+        *NOTES,
+        "",
+        "## Every miss and acceptable abstention",
+        "",
+        "| Photo | Scenario | Check | Expected | Got | Outcome | Why |",
+        "|---|---|---|---|---|---|---|",
     ]
     for c in r.cases:
         if c.outcome != "correct":
             want = "/".join(sorted(v.value for v in c.want)) if len(c.want) < 3 else "not GO"
-            lines.append(f"| {c.photo_id} | {c.scenario} | {c.check} | {want} | {c.verdict.verdict.value} | {c.why} |")
+            lines.append(f"| {c.photo_id} | {c.scenario} | {c.check} | {want} | {c.verdict.verdict.value} "
+                         f"| {c.outcome} | {c.why} |")
     return "\n".join(lines) + "\n"
 
 
