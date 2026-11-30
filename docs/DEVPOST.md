@@ -63,13 +63,14 @@ instead of trusting the old fix.
 
 ## Results
 
-Tuning set, our pipeline (`docs/EVAL_TUNING.md`): 11 real nameplate photos, each checked clean and with four planted
-record problems (wrong room, wrong approved rating, unapproved submittal, model off the schedule).
+Tuning set, our pipeline (`docs/EVAL_TUNING.md`): 30 real nameplate photos with human-checked labels. Each is checked
+clean and with four planted record problems: wrong room, wrong approved rating, unapproved submittal, and model off the
+schedule.
 
-- **0 wrong GOs** in 77 scored verdicts. Every miss was a safe "send to a person".
-- GO on clean photos: pre-install 6 of 11, substitution 0 of 11. 3 of the 11 are deliberately blurred copies, which
-  correctly go to a person.
-- Planted wrong ratings caught: 2 of 11. None slipped through as a GO; the rest went to a person.
+- **0 wrong GOs** in 189 scored verdicts. Every miss was a safe "send to a person".
+- GO on clean photos: pre-install 10 of 26, substitution 1 of 26. Most misses come from one reader bug we found and
+  filed (#60). Four photos are deliberately blurred or hard to read, and they correctly go to a person.
+- Planted wrong ratings caught: 4 of 25. None slipped through as a GO; the rest went to a person.
 
 TODO after #32: the held-out table, ours vs the baseline (#30), copied from `docs/RESULTS.md` unchanged.
 
@@ -102,5 +103,5 @@ TODO (team)
 ## Honest limits
 
 - The records are synthetic (Project Alpha), and the room scans in the eval are simulated.
-- Labels were read off the photos by a model first. Human checking is in progress (#4).
+- Labels were read off the photos by a model first, then checked by a person (#67).
 - A GO means "this model, in this room, approved", not "this exact serial-numbered unit".
