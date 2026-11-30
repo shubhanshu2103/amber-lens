@@ -1,6 +1,6 @@
 # Devpost submission (draft, #36)
 
-Paste-ready text for the Devpost form. Fill the `TODO` lines before submitting. Numbers come from `docs/EVAL_TUNING.md`
+Paste-ready text for the Devpost form. Fill the `TODO` lines before submitting. Numbers come from `docs/EVAL_TUNING.md` (as corrected in #63)
 and, after #32, `docs/RESULTS.md`. Replace the tuning numbers with the held-out ones then, exactly as they come out.
 
 ## Form fields
@@ -55,6 +55,9 @@ instead of trusting the old fix.
   match type, completeness, tag quality), never from the model's own number. Below 0.80 it goes to a person.
 - **Site PRs:** an append-only SQLite ledger is the source of truth. Allowed state transitions are enforced, and a write
   can't happen without a person's approval.
+- **Privacy:** no GPS and no names. Every photo is rebuilt from its pixels, so no EXIF or GPS metadata is kept.
+  Captures carry only a device ID and a role. A face check (YuNet, best-effort) runs before any photo is saved or sent
+  to the vision model, and a photo with a face is rejected.
 - **Surfaces:** a capture page for the phone, a review dashboard for the project manager, a REST API, and an MCP server
   with six tools so Amber can call it. Approving through MCP is off by default; a person approves in the dashboard.
 
@@ -64,8 +67,9 @@ Tuning set, our pipeline (`docs/EVAL_TUNING.md`): 11 real nameplate photos, each
 record problems (wrong room, wrong approved rating, unapproved submittal, model off the schedule).
 
 - **0 wrong GOs** in 77 scored verdicts. Every miss was a safe "send to a person".
-- GO on clean photos: pre-install 9 of 11, substitution 3 of 11.
-- Planted wrong ratings caught: 5 of 11. The rest went to a person, none slipped through.
+- GO on clean photos: pre-install 6 of 11, substitution 0 of 11. 3 of the 11 are deliberately blurred copies, which
+  correctly go to a person.
+- Planted wrong ratings caught: 2 of 11. None slipped through as a GO; the rest went to a person.
 
 TODO after #32: the held-out table, ours vs the baseline (#30), copied from `docs/RESULTS.md` unchanged.
 
@@ -81,7 +85,8 @@ We report counts, not rates. On this many photos, "0 wrong GOs" says the true ra
 ## Accomplishments we're proud of
 
 - Zero wrong GOs on the tuning set, including against planted problems.
-- The full loop, from photo to verdict to Site PR to approval to verified write, is clickable in the dashboard.
+- The loop from photo to verdict to Site PR to approval is clickable in the dashboard. The write and the read-back
+  check run in the Site PR service.
 
 ## What we learned
 
@@ -90,7 +95,7 @@ TODO (team)
 ## What's next
 
 - Read the plates that print two rating sets (#61), and fix the cases where both readers agree but the field is still
-  disputed (#60). That alone should bring clean pre-install GO to 11 of 11.
+  disputed (#60). That should raise clean pre-install GO.
 - Real room QR scans on site instead of simulated ones.
 - Write approved Site PRs through Amber's own API instead of the mock record store.
 
