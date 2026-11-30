@@ -163,7 +163,8 @@ All optional, set in `.env` or the shell.
 ## Models, cost and speed
 
 A vision model on Groq (`qwen/qwen3.8-27b`) reads each field, and a field only counts as read when RapidOCR and Tesseract
-find the same characters on the photo. The YuNet face detector runs on the device before any photo leaves it.
+find the same characters on the photo. The YuNet face detector (best-effort) runs on the laptop serving the capture page, before any photo is saved or
+sent to the vision model.
 A check takes about 5.3 s and costs about $0.0025 at Groq's list price (the free tier charges nothing), from the
 perception tuning eval. Details in `src/amber_lens/perception/README.md` and `docs/EVAL_TUNING.md` once #63 is merged.
 
