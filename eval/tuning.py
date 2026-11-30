@@ -270,10 +270,13 @@ def _cause(c: Case) -> str:
 
 # Notes a person wrote after reading the misses. They are not regenerated: re-check them after any rerun.
 NOTES = [
-    "- **#60** readers agree but the field is marked DISPUTED (identical values, or only spacing or a unit apart).",
-    "  Behind the clean pre-install misses on Siemens and DP112, and the FM substitution miss.",
+    "- **#60** readers agree but the field is marked DISPUTED. On the 30-photo run this is the largest cause: the model",
+    "  number is DISPUTED with vision and OCR reading exactly the same text on Linde, Lowara, Nord, Pedrollo, both",
+    "  Siemens and Toshiba, and only spacing apart on DP112 and Saro.",
     "- **#61** plates with two rating sets (50/60 Hz, delta/wye) don't read voltage. Behind most substitution misses.",
     "- **#62** `ReadField.reason` is never set, so the output can't say why a field wasn't read.",
+    "- Three plates (Bosch, Carrier, Nissha) read another number off the plate as the identifier. None is in the records,",
+    "  so each came out CANT_MATCH, not GO. The four models not in the records are scored as must-not-GO, and none went.",
 ]
 
 
@@ -295,8 +298,8 @@ def to_markdown(r: Report, when: str | None = None, commit: str | None = None) -
         "# Tuning-set eval: our pipeline",
         "",
         "Real reader, real Project Alpha records, real checks. Only the scenario mutations are synthetic (see",
-        "`eval/tuning.py`). Room scans are simulated. Labels are not yet human-checked (#4), so these numbers measure",
-        "agreement with the labels. Counts, not rates: the set is small.",
+        "`eval/tuning.py`). Room scans are simulated. Labels are marked `human_checked` (#67). Counts, not rates: the",
+        "set is small.",
         "",
         f"- Run: {when or time.strftime('%Y-%m-%d %H:%M %Z')}, commit `{commit or _commit()}`.",
         (f"- Vision model: {', '.join(sorted(r.models)) or '-'}. Vision cache at start: "
