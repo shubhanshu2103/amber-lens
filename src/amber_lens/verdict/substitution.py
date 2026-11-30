@@ -24,6 +24,7 @@ from amber_lens.schemas import (
     CheckResult,
     Observation,
     PerceptionResult,
+    POLine,
     ReadField,
     ReadStatus,
     SourceRef,
@@ -42,6 +43,8 @@ RATING_FIELDS = {
 
 class SubstitutionRecords(Protocol):
     def submittal_for_model(self, model_number: str) -> Matched[Submittal] | None: ...
+
+    def po_lines(self, model_number: str) -> list[Matched[POLine]]: ...
 
 
 UNIT_WORDS = {"V": "V", "VAC": "V", "VDC": "V", "A": "A", "AMP": "A", "AMPS": "A", "HP": "HP", "KW": "KW", "W": "W",
@@ -144,9 +147,13 @@ def check_substitution(observation: Observation, perception: PerceptionResult, r
     else:
         s = sub.item
         sub_src = SourceRef(kind="submittal", ref_id=s.submittal_id)
+        # the PO lines bought under this submittal, so the impact line can reach the schedule through them
+        po_srcs = [SourceRef(kind="po_line", ref_id=f"{m.item.po_number}:{m.item.line}")
+                   for m in records.po_lines(field.value)
+                   if m.match_type != "fuzzy" and m.item.submittal_id == s.submittal_id]
         checks = [
             CheckResult(name="model_matches_submittal", passed=_decided(sub.match_type, True), expected=s.model_number,
-                        found=field.value, match_type=sub.match_type, sources=[field.source, sub_src]),
+                        found=field.value, match_type=sub.match_type, sources=[field.source, sub_src, *po_srcs]),
             CheckResult(name="submittal_approved", passed=True if s.status in APPROVED else None, expected="approved",
                         found=s.status, match_type="exact", sources=[sub_src]),
         ]
