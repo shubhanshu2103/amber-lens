@@ -4,8 +4,8 @@ Real reader, real Project Alpha records, real checks. Only the scenario mutation
 `eval/tuning.py`). Room scans are simulated. Labels are not yet human-checked (#4), so these numbers measure
 agreement with the labels. Counts, not rates: the set is small.
 
-- Run: 2026-11-30 17:33 IST, commit `07ad936`.
-- Vision model: qwen/qwen3.8-27b. Vision cache at start: 11 entries. A cached read reports the cost of its original call, so the cost here is not what this run spent: $0.0245. Time: 33.2 s.
+- Run: 2026-11-30 17:34 IST, commit `d051a6d`.
+- Vision model: qwen/qwen3.8-27b. Vision cache at start: 11 entries. A cached read reports the cost of its original call, so the cost here is not what this run spent: $0.0245. Time: 33.8 s.
 - Photos scored: **11** (8 labelled fully readable). Skipped: photo not on disk: 16.
 
 | Scenario / check | Cases | Correct | Wrong GO | Abstained (miss) | Abstained, acceptable (unreadable) | Other wrong call |
