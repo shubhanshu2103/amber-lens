@@ -117,3 +117,13 @@ def test_project_alpha_tables_are_served_as_rows(client, table):
 @pytest.mark.parametrize("table", ["submittals", "..%2Flabels", "ledger"])
 def test_other_tables_are_not_served(client, table):
     assert client.get(f"/ui/data/records/{table}").status_code == 404
+
+
+@pytest.mark.parametrize("model,voltage", [("EPT0754", "575 V"), ("M3538", "230/460 V")])
+def test_only_the_planted_model_gets_a_changed_rating(model, voltage):
+    from amber_lens.records.store import RecordStore
+    from amber_lens.ui.runner import DATA, PlantedRatings
+
+    planted = PlantedRatings(RecordStore.from_csv_dir(DATA / "records"))
+    assert planted.submittal_for_model(model).item.ratings["voltage"] == voltage
+    assert planted.po_line("PO-ALPHA-1001", 1) is not None  # every other lookup is the real store
