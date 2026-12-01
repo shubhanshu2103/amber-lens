@@ -127,3 +127,31 @@ def test_only_the_planted_model_gets_a_changed_rating(model, voltage):
     planted = PlantedRatings(RecordStore.from_csv_dir(DATA / "records"))
     assert planted.submittal_for_model(model).item.ratings["voltage"] == voltage
     assert planted.po_line("PO-ALPHA-1001", 1) is not None  # every other lookup is the real store
+
+
+# #55: the API-mode gaps of the Streamlit UI, checked on the dashboard that replaced it
+
+
+def test_the_dashboard_starts_on_a_folder_that_does_not_exist_yet(tmp_path):
+    c = TestClient(build_app(tmp_path / "never" / "created"))
+    assert c.get("/ui").status_code == 200 and c.get("/site-prs").json() == []
+    assert c.get("/ui/data/verdicts").json() == [] and c.get("/ui/data/events").json() == []
+
+
+def test_a_refusal_reaches_the_page_with_its_reason(client):
+    r = client.post("/site-prs/sitepr-0001/approve", json={"reviewer_role": "storekeeper"})
+    assert r.status_code == 403 and "reviewer role" in r.json()["detail"]
+    api_js = (Path(ui_router.__file__).parent / "static" / "api.js").read_text("utf-8")
+    assert "data.detail" in api_js  # the page shows the API's reason, not just the status
+
+
+def test_no_write_is_faked_until_the_api_has_one():
+    static = Path(ui_router.__file__).parent / "static"
+    assert "write: null" in (static / "api.js").read_text("utf-8")
+    assert "Approved, waiting to be written." in (static / "app.js").read_text("utf-8")
+
+
+def test_history_comes_from_the_ledger_the_api_writes(client):
+    client.post("/site-prs/sitepr-0002/reject", json={"reviewer_role": "project manager", "note": "recounted"})
+    [*_, last] = client.get("/ui/data/site-prs/sitepr-0002/events").json()
+    assert (last["type"], last["actor"], last["payload"]["note"]) == ("rejected", "project manager", "recounted")

@@ -2,6 +2,458 @@
  "model": "qwen2.5vl:7b",
  "ocr": "both",
  "runs": {
+  "MTU-DS00600-CSDG-4509-10.jpg": {
+   "result": {
+    "observation_id": "MTU-DS00600-CSDG-4509-10",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": "DS00600D6SPAH1483",
+      "vision_value": "DS00600D6SPAH1483",
+      "ocr_value": "DS00600D6SPAH1483",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "MTU-DS00600-CSDG-4509-10.jpg",
+       "detail": "field=model_number; label=MODEL:; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 1716,
+        "y": 540,
+        "w": 944,
+        "h": 121
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": "120/208",
+      "vision_value": "120/208",
+      "ocr_value": "120/208",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "MTU-DS00600-CSDG-4509-10.jpg",
+       "detail": "field=voltage; label=VOLTS; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 1275,
+        "y": 1489,
+        "w": 330,
+        "h": 104
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "rated_current",
+      "value": "2081 A",
+      "vision_value": "2081 A",
+      "ocr_value": "2081",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "MTU-DS00600-CSDG-4509-10.jpg",
+       "detail": "field=rated_current; label=AMPS; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 1898,
+        "y": 1479,
+        "w": 206,
+        "h": 104
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "750 kVA",
+      "ocr_value": "750",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "60 Hz",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "manufacturer",
+      "value": null,
+      "vision_value": "MTU onsite energy",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 14211,
+    "cost_usd": 0.0025976000000000003
+   },
+   "reasons": {
+    "model_number": null,
+    "catalog_number": "model_missing",
+    "voltage": null,
+    "rated_current": null,
+    "power": "not_located",
+    "frequency": "not_located",
+    "manufacturer": "not_located"
+   },
+   "rules": {
+    "model_number": null,
+    "catalog_number": "no_value",
+    "voltage": null,
+    "rated_current": null,
+    "power": "unit_not_adjacent",
+    "frequency": "not_found",
+    "manufacturer": "not_found"
+   },
+   "located_by": {
+    "model_number": "rapidocr",
+    "catalog_number": null,
+    "voltage": "rapidocr",
+    "rated_current": "rapidocr",
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   }
+  },
+  "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4.png": {
+   "result": {
+    "observation_id": "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "SAL602/220+001",
+      "ocr_value": "SAL602/220",
+      "format_rule_passed": false,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "format_fail"
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": "1105015854-",
+      "ocr_value": "1105015854-",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "220-240 V / 380-420 V",
+      "ocr_value": "220-240",
+      "format_rule_passed": false,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "format_fail"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "9.2 A / 5.3 A",
+      "ocr_value": "9.2",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4.png",
+       "detail": "field=rated_current; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 821,
+        "y": 555,
+        "w": 113,
+        "h": 166
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "power",
+      "value": "2.2 kW",
+      "vision_value": "2.2 kW",
+      "ocr_value": "2.2kW",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4.png",
+       "detail": "field=power; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 509,
+        "y": 473,
+        "w": 154,
+        "h": 82
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "frequency",
+      "value": "50 Hz",
+      "vision_value": "50 Hz",
+      "ocr_value": "50",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4.png",
+       "detail": "field=frequency; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 841,
+        "y": 472,
+        "w": 56,
+        "h": 83
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "manufacturer",
+      "value": null,
+      "vision_value": "BRINKMANN PUMPS",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 6084,
+    "cost_usd": 0.0018504
+   },
+   "reasons": {
+    "model_number": "format_fail",
+    "catalog_number": "not_located",
+    "voltage": "format_fail",
+    "rated_current": "readers_disagree",
+    "power": null,
+    "frequency": null,
+    "manufacturer": "not_located"
+   },
+   "rules": {
+    "model_number": "format_rule",
+    "catalog_number": "label_anchor_missing",
+    "voltage": "format_rule",
+    "rated_current": "ocr_label_value_differs",
+    "power": null,
+    "frequency": null,
+    "manufacturer": "not_found"
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": "rapidocr",
+    "power": "rapidocr",
+    "frequency": "rapidocr",
+    "manufacturer": null
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   }
+  },
+  "abb-m2qa132s4a_01.jpg": {
+   "result": {
+    "observation_id": "abb-m2qa132s4a_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "M2QA132102-HSA",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": "29072102A27",
+      "ocr_value": "29072102A27",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "220-240Δ / 380-420Y / 440-480Y V",
+      "ocr_value": null,
+      "format_rule_passed": false,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "format_fail"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "19.52 / 11.30 / 11.57 A",
+      "ocr_value": "4",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "abb-m2qa132s4a_01.jpg",
+       "detail": "field=rated_current; label=A; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 539,
+        "y": 178,
+        "w": 65,
+        "h": 74
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "5.5 / 5.5 / 6.6 kW",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "50 / 50 / 60 Hz",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "manufacturer",
+      "value": "ABB Motors",
+      "vision_value": "ABB Motors",
+      "ocr_value": "ABB Motors",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "abb-m2qa132s4a_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 189,
+        "y": 37,
+        "w": 229,
+        "h": 42
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 7500,
+    "cost_usd": 0.0028416000000000005
+   },
+   "reasons": {
+    "model_number": "not_located",
+    "catalog_number": "not_located",
+    "voltage": "format_fail",
+    "rated_current": "readers_disagree",
+    "power": "not_located",
+    "frequency": "not_located",
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": "not_found",
+    "catalog_number": "label_anchor_missing",
+    "voltage": "format_rule",
+    "rated_current": "ocr_label_value_differs",
+    "power": "not_found",
+    "frequency": "not_found",
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": "rapidocr",
+    "power": null,
+    "frequency": null,
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   }
+  },
   "baldor-m3538_01.jpg.jpg": {
    "result": {
     "observation_id": "baldor-m3538_01.jpg",
@@ -15,7 +467,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "catalog_number",
@@ -57,7 +509,7 @@
        }
       },
       "injection_flag": false,
-      "reason": null
+      "reason": "readers_disagree"
      },
      {
       "name": "rated_current",
@@ -68,7 +520,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "power",
@@ -79,7 +531,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "frequency",
@@ -90,7 +542,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "manufacturer",
@@ -101,12 +553,12 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      }
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 7477,
+    "latency_ms": 9678,
     "cost_usd": 0.002152
    },
    "reasons": {
@@ -159,7 +611,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "catalog_number",
@@ -170,7 +622,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "voltage",
@@ -181,7 +633,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "rated_current",
@@ -192,7 +644,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "power",
@@ -203,7 +655,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "frequency",
@@ -214,7 +666,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "manufacturer",
@@ -225,12 +677,12 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      }
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 2859,
+    "latency_ms": 7983,
     "cost_usd": 0.001984
    },
    "reasons": {
@@ -259,6 +711,478 @@
     "power": null,
     "frequency": null,
     "manufacturer": null
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   }
+  },
+  "bosch-was32742-01_01.jpg": {
+   "result": {
+    "observation_id": "bosch-was32742-01_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": "WNM52",
+      "vision_value": "WNM52",
+      "ocr_value": "WNM52",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "bosch-was32742-01_01.jpg",
+       "detail": "field=model_number; label=Type; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 269,
+        "y": 270,
+        "w": 93,
+        "h": 33
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": "WAS32742 /01 FD 9001",
+      "ocr_value": "WAS32742 /01 FD 9001",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "220-240 V ~",
+      "ocr_value": "220-240",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "bosch-was32742-01_01.jpg",
+       "detail": "field=voltage; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 139,
+        "y": 194,
+        "w": 118,
+        "h": 29
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "rated_current",
+      "value": "10 A",
+      "vision_value": "10 A",
+      "ocr_value": "10",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "bosch-was32742-01_01.jpg",
+       "detail": "field=rated_current; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 510,
+        "y": 194,
+        "w": 21,
+        "h": 31
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "1900 - 2100 W",
+      "ocr_value": "1900-2100W",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "frequency",
+      "value": "50 Hz",
+      "vision_value": "50 Hz",
+      "ocr_value": "50",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "bosch-was32742-01_01.jpg",
+       "detail": "field=frequency; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 269,
+        "y": 194,
+        "w": 22,
+        "h": 29
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "manufacturer",
+      "value": "BOSCH",
+      "vision_value": "BOSCH",
+      "ocr_value": "BOSCH",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "bosch-was32742-01_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 141,
+        "y": 91,
+        "w": 121,
+        "h": 39
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 13893,
+    "cost_usd": 0.0017944
+   },
+   "reasons": {
+    "model_number": null,
+    "catalog_number": "not_located",
+    "voltage": "readers_disagree",
+    "rated_current": null,
+    "power": "not_located",
+    "frequency": null,
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": null,
+    "catalog_number": "label_anchor_missing",
+    "voltage": "ocr_label_value_differs",
+    "rated_current": null,
+    "power": "unit_not_adjacent",
+    "frequency": null,
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": "rapidocr",
+    "catalog_number": null,
+    "voltage": "rapidocr",
+    "rated_current": "rapidocr",
+    "power": null,
+    "frequency": "rapidocr",
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
+  },
+  "carrier-19xrv8p82e53mdb52_01.jpg": {
+   "result": {
+    "observation_id": "carrier-19xrv8p82e53mdb52_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": "19XR-72704V2DJS66-",
+      "vision_value": "19XR-72704V2DJS66-",
+      "ocr_value": "19XR-72704V2DJS66-",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "carrier-19xrv8p82e53mdb52_01.jpg",
+       "detail": "field=model_number; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 159,
+        "y": 130,
+        "w": 138,
+        "h": 22
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "2400/3/60",
+      "ocr_value": null,
+      "format_rule_passed": false,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "format_fail"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "138 A",
+      "ocr_value": "134",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "60 Hz",
+      "ocr_value": "240",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "manufacturer",
+      "value": "Carrier",
+      "vision_value": "Carrier",
+      "ocr_value": "Carrier",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "carrier-19xrv8p82e53mdb52_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 190,
+        "y": 15,
+        "w": 75,
+        "h": 32
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 22617,
+    "cost_usd": 0.0026216000000000004
+   },
+   "reasons": {
+    "model_number": null,
+    "catalog_number": "model_missing",
+    "voltage": "format_fail",
+    "rated_current": "not_located",
+    "power": "model_missing",
+    "frequency": "not_located",
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": null,
+    "catalog_number": "no_value",
+    "voltage": "format_rule",
+    "rated_current": "not_found",
+    "power": "no_value",
+    "frequency": "not_found",
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": "rapidocr",
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   }
+  },
+  "cat-3508_01.jpg": {
+   "result": {
+    "observation_id": "cat-3508_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": "3508",
+      "vision_value": "3508",
+      "ocr_value": "3508",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "cat-3508_01.jpg",
+       "detail": "field=model_number; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 479,
+        "y": 120,
+        "w": 31,
+        "h": 18
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "power",
+      "value": "682 kW",
+      "vision_value": "682 kW",
+      "ocr_value": "682",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "cat-3508_01.jpg",
+       "detail": "field=power; label=POWER; located_by=full_ocr; pass=psm6-gray",
+       "bbox": {
+        "x": 210,
+        "y": 275,
+        "w": 24,
+        "h": 13
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "manufacturer",
+      "value": "CAT",
+      "vision_value": "CAT",
+      "ocr_value": "CAT",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "cat-3508_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 130,
+        "y": 146,
+        "w": 48,
+        "h": 37
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 17229,
+    "cost_usd": 0.0024496000000000006
+   },
+   "reasons": {
+    "model_number": null,
+    "catalog_number": "model_missing",
+    "voltage": "model_missing",
+    "rated_current": "model_missing",
+    "power": null,
+    "frequency": "model_missing",
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": null,
+    "catalog_number": "no_value",
+    "voltage": "no_value",
+    "rated_current": "no_value",
+    "power": null,
+    "frequency": "no_value",
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": "rapidocr",
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": "full_ocr",
+    "frequency": null,
+    "manufacturer": "rapidocr"
    },
    "warnings": {
     "model_number": null,
@@ -304,7 +1228,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "voltage",
@@ -315,7 +1239,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "format_fail"
      },
      {
       "name": "rated_current",
@@ -326,7 +1250,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "power",
@@ -337,7 +1261,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "format_fail"
      },
      {
       "name": "frequency",
@@ -348,7 +1272,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "manufacturer",
@@ -374,7 +1298,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 4559,
+    "latency_ms": 13548,
     "cost_usd": 0.0027976000000000003
    },
    "reasons": {
@@ -511,7 +1435,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "frequency",
@@ -522,7 +1446,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "manufacturer",
@@ -548,7 +1472,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 4019,
+    "latency_ms": 12660,
     "cost_usd": 0.0026656
    },
    "reasons": {
@@ -575,6 +1499,304 @@
     "voltage": "rapidocr",
     "rated_current": "rapidocr",
     "power": null,
+    "frequency": null,
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   }
+  },
+  "grundfos-crn45-1_01.jpg": {
+   "result": {
+    "observation_id": "grundfos-crn45-1_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "B98439945P11436",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": "45-1",
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "7,50 kW",
+      "ocr_value": "7,50",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "60 Hz",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "manufacturer",
+      "value": "GRUNDFOS",
+      "vision_value": "GRUNDFOS",
+      "ocr_value": "GR UN DF OS",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "grundfos-crn45-1_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 971,
+        "y": 1065,
+        "w": 334,
+        "h": 63
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 20608,
+    "cost_usd": 0.0025296000000000003
+   },
+   "reasons": {
+    "model_number": "not_located",
+    "catalog_number": "model_missing",
+    "voltage": "model_missing",
+    "rated_current": "model_missing",
+    "power": "not_located",
+    "frequency": "not_located",
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": "not_found",
+    "catalog_number": "no_value",
+    "voltage": "no_value",
+    "rated_current": "no_value",
+    "power": "unit_not_adjacent",
+    "frequency": "not_found",
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
+  },
+  "hitachi-075le-8sb_01.jpg": {
+   "result": {
+    "observation_id": "hitachi-075le-8sb_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "0.75LE-8SB",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "100V",
+      "ocr_value": "100 | 190",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "hitachi-075le-8sb_01.jpg",
+       "detail": "field=voltage; label=VOLTS; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 331,
+        "y": 366,
+        "w": 78,
+        "h": 32
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "12.0A / 12.2A",
+      "ocr_value": "12.0",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "hitachi-075le-8sb_01.jpg",
+       "detail": "field=rated_current; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 358,
+        "y": 611,
+        "w": 244,
+        "h": 29
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "power",
+      "value": "1020W",
+      "vision_value": "1020W",
+      "ocr_value": "1020W",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "hitachi-075le-8sb_01.jpg",
+       "detail": "field=power; label=none; located_by=full_ocr; pass=psm11-gray",
+       "bbox": {
+        "x": 315,
+        "y": 396,
+        "w": 94,
+        "h": 20
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "50Hz / 60Hz",
+      "ocr_value": "50",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "manufacturer",
+      "value": "HITACHI",
+      "vision_value": "HITACHI",
+      "ocr_value": "HITACHI",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "hitachi-075le-8sb_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 344,
+        "y": 335,
+        "w": 190,
+        "h": 44
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 16900,
+    "cost_usd": 0.0022
+   },
+   "reasons": {
+    "model_number": "not_located",
+    "catalog_number": "model_missing",
+    "voltage": "readers_disagree",
+    "rated_current": "readers_disagree",
+    "power": null,
+    "frequency": "not_located",
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": "not_found",
+    "catalog_number": "no_value",
+    "voltage": "multi_rating",
+    "rated_current": "ocr_label_value_differs",
+    "power": null,
+    "frequency": "not_found",
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "rapidocr",
+    "rated_current": "rapidocr",
+    "power": "full_ocr",
     "frequency": null,
     "manufacturer": "rapidocr"
    },
@@ -622,7 +1844,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "voltage",
@@ -633,7 +1855,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "format_fail"
      },
      {
       "name": "rated_current",
@@ -665,7 +1887,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "frequency",
@@ -676,7 +1898,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "manufacturer",
@@ -702,7 +1924,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 4874,
+    "latency_ms": 14926,
     "cost_usd": 0.0018464
    },
    "reasons": {
@@ -755,7 +1977,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "catalog_number",
@@ -766,7 +1988,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "voltage",
@@ -777,7 +1999,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "rated_current",
@@ -788,7 +2010,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "power",
@@ -799,7 +2021,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "frequency",
@@ -810,7 +2032,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "manufacturer",
@@ -821,12 +2043,12 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      }
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 2141,
+    "latency_ms": 6492,
     "cost_usd": 0.0015744
    },
    "reasons": {
@@ -866,6 +2088,438 @@
     "manufacturer": null
    }
   },
+  "lafert-3842518058-870_01.jpg": {
+   "result": {
+    "observation_id": "lafert-3842518058-870_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": "3842518058-870",
+      "vision_value": "3842518058-870",
+      "ocr_value": "3842518058-870",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "lafert-3842518058-870_01.jpg",
+       "detail": "field=model_number; label=TYPE; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 369,
+        "y": 505,
+        "w": 942,
+        "h": 128
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "230 / 400 / 254 / 460",
+      "ocr_value": null,
+      "format_rule_passed": false,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "format_fail"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "2.8 / 1.6 / 2.8 / 1.6 A",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "power",
+      "value": "0.55 kW",
+      "vision_value": "0.55 kW",
+      "ocr_value": "kw0.55",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "lafert-3842518058-870_01.jpg",
+       "detail": "field=power; label=kW; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 41,
+        "y": 649,
+        "w": 414,
+        "h": 147
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "50 / 60 Hz",
+      "ocr_value": "50",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "manufacturer",
+      "value": "LAFERT",
+      "vision_value": "LAFERT",
+      "ocr_value": "LAFERT",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "lafert-3842518058-870_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 382,
+        "y": 109,
+        "w": 935,
+        "h": 293
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 27492,
+    "cost_usd": 0.002288
+   },
+   "reasons": {
+    "model_number": null,
+    "catalog_number": "model_missing",
+    "voltage": "format_fail",
+    "rated_current": "not_located",
+    "power": null,
+    "frequency": "not_located",
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": null,
+    "catalog_number": "no_value",
+    "voltage": "format_rule",
+    "rated_current": "not_found",
+    "power": null,
+    "frequency": "not_found",
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": "rapidocr",
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": "rapidocr",
+    "frequency": null,
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
+  },
+  "linde-e18ph-02_01.jpg": {
+   "result": {
+    "observation_id": "linde-e18ph-02_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "E18PH-02",
+      "ocr_value": "E18PH-02",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "48 V",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "2 X 5 kW",
+      "ocr_value": null,
+      "format_rule_passed": false,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "format_fail"
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "manufacturer",
+      "value": "Linde",
+      "vision_value": "Linde",
+      "ocr_value": "Linde",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "linde-e18ph-02_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 448,
+        "y": 43,
+        "w": 32,
+        "h": 23
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 13839,
+    "cost_usd": 0.0025136000000000004
+   },
+   "reasons": {
+    "model_number": "not_located",
+    "catalog_number": "model_missing",
+    "voltage": "not_located",
+    "rated_current": "model_missing",
+    "power": "format_fail",
+    "frequency": "model_missing",
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": "label_anchor_missing",
+    "catalog_number": "no_value",
+    "voltage": "not_found",
+    "rated_current": "no_value",
+    "power": "format_rule",
+    "frequency": "no_value",
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   }
+  },
+  "lowara-plm112rb14s6-340_01.jpg": {
+   "result": {
+    "observation_id": "lowara-plm112rb14s6-340_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "PLM112RB14S6/340 E3",
+      "ocr_value": "PLM112RB14S6/340 E3",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "catalog_number",
+      "value": "53A08RL00",
+      "vision_value": "53A08RL00",
+      "ocr_value": "53A08RL00",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "lowara-plm112rb14s6-340_01.jpg",
+       "detail": "field=catalog_number; label=Code; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 216,
+        "y": 198,
+        "w": 90,
+        "h": 30
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "220/230/240/255/277",
+      "ocr_value": null,
+      "format_rule_passed": false,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "format_fail"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "13,6/13,4/13,4/11,7/11,6",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "4,00 kW",
+      "ocr_value": "2 4,00 KW",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "lowara-plm112rb14s6-340_01.jpg",
+       "detail": "field=power; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 492,
+        "y": 187,
+        "w": 47,
+        "h": 34
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "50/60",
+      "ocr_value": "50",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "manufacturer",
+      "value": null,
+      "vision_value": "LOWARA",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 20587,
+    "cost_usd": 0.002372
+   },
+   "reasons": {
+    "model_number": "not_located",
+    "catalog_number": null,
+    "voltage": "format_fail",
+    "rated_current": "not_located",
+    "power": "readers_disagree",
+    "frequency": "not_located",
+    "manufacturer": "not_located"
+   },
+   "rules": {
+    "model_number": "label_anchor_missing",
+    "catalog_number": null,
+    "voltage": "format_rule",
+    "rated_current": "not_found",
+    "power": "ocr_label_value_differs",
+    "frequency": "not_found",
+    "manufacturer": "not_found"
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": "rapidocr",
+    "voltage": null,
+    "rated_current": null,
+    "power": "rapidocr",
+    "frequency": null,
+    "manufacturer": null
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
+  },
   "mdi-ept0754_01.jpg.jpg": {
    "result": {
     "observation_id": "mdi-ept0754_01.jpg",
@@ -900,7 +2554,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "voltage",
@@ -942,7 +2596,7 @@
        }
       },
       "injection_flag": false,
-      "reason": null
+      "reason": "readers_disagree"
      },
      {
       "name": "power",
@@ -974,7 +2628,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "manufacturer",
@@ -1000,7 +2654,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 5444,
+    "latency_ms": 16469,
     "cost_usd": 0.0026136
    },
    "reasons": {
@@ -1053,7 +2707,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "catalog_number",
@@ -1064,7 +2718,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "voltage",
@@ -1075,7 +2729,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "rated_current",
@@ -1086,7 +2740,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "power",
@@ -1097,7 +2751,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "frequency",
@@ -1108,7 +2762,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "manufacturer",
@@ -1119,12 +2773,12 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      }
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 2520,
+    "latency_ms": 7296,
     "cost_usd": 0.0023936000000000005
    },
    "reasons": {
@@ -1177,7 +2831,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "catalog_number",
@@ -1188,7 +2842,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "voltage",
@@ -1241,7 +2895,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "frequency",
@@ -1252,7 +2906,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "manufacturer",
@@ -1263,12 +2917,12 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      }
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 5146,
+    "latency_ms": 14938,
     "cost_usd": 0.0017424
    },
    "reasons": {
@@ -1342,27 +2996,47 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "voltage",
       "value": null,
       "vision_value": "115/230V",
-      "ocr_value": "115/230",
+      "ocr_value": "115/230 | 115 | 230",
       "format_rule_passed": true,
       "status": "disputed",
-      "source": null,
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "motor-fm-140156_01.jpg.jpg",
+       "detail": "field=voltage; label=VOLT; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 109,
+        "y": 239,
+        "w": 133,
+        "h": 27
+       }
+      },
       "injection_flag": false,
-      "reason": null
+      "reason": "readers_disagree"
      },
      {
       "name": "rated_current",
-      "value": null,
+      "value": "13.6/6.8A",
       "vision_value": "13.6/6.8A",
-      "ocr_value": "13.6/6.8",
+      "ocr_value": "FLA-13.6/6.8A",
       "format_rule_passed": true,
-      "status": "disputed",
-      "source": null,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "motor-fm-140156_01.jpg.jpg",
+       "detail": "field=rated_current; label=FLA; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 220,
+        "y": 279,
+        "w": 118,
+        "h": 25
+       }
+      },
       "injection_flag": false,
       "reason": null
      },
@@ -1417,19 +3091,19 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      }
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6121,
+    "latency_ms": 18735,
     "cost_usd": 0.002152
    },
    "reasons": {
     "model_number": null,
     "catalog_number": "model_missing",
-    "voltage": "not_located",
-    "rated_current": "not_located",
+    "voltage": "readers_disagree",
+    "rated_current": null,
     "power": null,
     "frequency": null,
     "manufacturer": "model_missing"
@@ -1437,8 +3111,8 @@
    "rules": {
     "model_number": null,
     "catalog_number": "no_value",
-    "voltage": "not_found",
-    "rated_current": "not_found",
+    "voltage": "multi_rating",
+    "rated_current": null,
     "power": null,
     "frequency": null,
     "manufacturer": "no_value"
@@ -1446,9 +3120,625 @@
    "located_by": {
     "model_number": "full_ocr",
     "catalog_number": null,
+    "voltage": "rapidocr",
+    "rated_current": "rapidocr",
+    "power": "rapidocr",
+    "frequency": "rapidocr",
+    "manufacturer": null
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
     "voltage": null,
     "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   }
+  },
+  "nissha-nes400em_01.jpg": {
+   "result": {
+    "observation_id": "nissha-nes400em_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": "NEA-3514",
+      "vision_value": "NEA-3514",
+      "ocr_value": "NEA-3514",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "nissha-nes400em_01.jpg",
+       "detail": "field=model_number; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 204,
+        "y": 148,
+        "w": 87,
+        "h": 20
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "200.400/220.440 V",
+      "ocr_value": null,
+      "format_rule_passed": false,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "format_fail"
+     },
+     {
+      "name": "rated_current",
+      "value": "1010.505/1050.525 A",
+      "vision_value": "1010.505/1050.525 A",
+      "ocr_value": "1010,505/1050.525",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "nissha-nes400em_01.jpg",
+       "detail": "field=rated_current; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 165,
+        "y": 296,
+        "w": 158,
+        "h": 18
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "350/400 kVA",
+      "ocr_value": "350/400",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "frequency",
+      "value": "50/60 Hz",
+      "vision_value": "50/60 Hz",
+      "ocr_value": "50/60",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "nissha-nes400em_01.jpg",
+       "detail": "field=frequency; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 215,
+        "y": 233,
+        "w": 58,
+        "h": 24
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "manufacturer",
+      "value": null,
+      "vision_value": "NIPPON SHARYO, LTD.",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 16785,
+    "cost_usd": 0.0027696000000000005
+   },
+   "reasons": {
+    "model_number": null,
+    "catalog_number": "model_missing",
+    "voltage": "format_fail",
+    "rated_current": null,
+    "power": "not_located",
+    "frequency": null,
+    "manufacturer": "not_located"
+   },
+   "rules": {
+    "model_number": null,
+    "catalog_number": "no_value",
+    "voltage": "format_rule",
+    "rated_current": null,
+    "power": "unit_not_adjacent",
+    "frequency": null,
+    "manufacturer": "not_found"
+   },
+   "located_by": {
+    "model_number": "rapidocr",
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": "rapidocr",
+    "power": null,
+    "frequency": "rapidocr",
+    "manufacturer": null
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
+  },
+  "nord-sk71la-4-bre5_01.jpg": {
+   "result": {
+    "observation_id": "nord-sk71la-4-bre5_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "SK71LA/4 BRE5",
+      "ocr_value": "SK71LA/4 BRE5",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": "203062205-200",
+      "ocr_value": "203062205-200",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "voltage",
+      "value": "230/400 V",
+      "vision_value": "230/400 V",
+      "ocr_value": "230/400",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "nord-sk71la-4-bre5_01.jpg",
+       "detail": "field=voltage; label=V; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 112,
+        "y": 289,
+        "w": 117,
+        "h": 50
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "rated_current",
+      "value": "2,84/1,64 A",
+      "vision_value": "2,84/1,64 A",
+      "ocr_value": "2,84/1,64",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "nord-sk71la-4-bre5_01.jpg",
+       "detail": "field=rated_current; label=A; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 63,
+        "y": 336,
+        "w": 111,
+        "h": 46
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "power",
+      "value": "0,55 kW",
+      "vision_value": "0,55 kW",
+      "ocr_value": "0,55kW",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "nord-sk71la-4-bre5_01.jpg",
+       "detail": "field=power; label=kW; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 286,
+        "y": 340,
+        "w": 86,
+        "h": 43
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "50 Hz",
+      "ocr_value": "230/400",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "nord-sk71la-4-bre5_01.jpg",
+       "detail": "field=frequency; label=Hz; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 4,
+        "y": 289,
+        "w": 33,
+        "h": 50
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "manufacturer",
+      "value": null,
+      "vision_value": "NORD",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 17383,
+    "cost_usd": 0.00222
+   },
+   "reasons": {
+    "model_number": "not_located",
+    "catalog_number": "not_located",
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": "readers_disagree",
+    "manufacturer": "not_located"
+   },
+   "rules": {
+    "model_number": "label_anchor_missing",
+    "catalog_number": "label_anchor_missing",
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": "ocr_label_value_differs",
+    "manufacturer": "not_found"
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "rapidocr",
+    "rated_current": "rapidocr",
     "power": "rapidocr",
+    "frequency": "rapidocr",
+    "manufacturer": null
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
+  },
+  "pedrollo-jswm-2ax_01.webp": {
+   "result": {
+    "observation_id": "pedrollo-jswm-2ax_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "JSWm 2AX",
+      "ocr_value": "JSWm 2AX",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": "220-230 V",
+      "vision_value": "220-230 V",
+      "ocr_value": "220-230",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "pedrollo-jswm-2ax_01.webp",
+       "detail": "field=voltage; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 240,
+        "y": 257,
+        "w": 68,
+        "h": 24
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "6.0 A",
+      "ocr_value": "6.0 | 2407 | 407",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "pedrollo-jswm-2ax_01.webp",
+       "detail": "field=rated_current; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 392,
+        "y": 281,
+        "w": 24,
+        "h": 24
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "1.5 HP",
+      "ocr_value": "1.1 KW",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "pedrollo-jswm-2ax_01.webp",
+       "detail": "field=power; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 299,
+        "y": 282,
+        "w": 46,
+        "h": 22
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "50 Hz",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "manufacturer",
+      "value": null,
+      "vision_value": "PEDROLLO",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 15521,
+    "cost_usd": 0.002132
+   },
+   "reasons": {
+    "model_number": "not_located",
+    "catalog_number": "model_missing",
+    "voltage": null,
+    "rated_current": "readers_disagree",
+    "power": "readers_disagree",
+    "frequency": "not_located",
+    "manufacturer": "not_located"
+   },
+   "rules": {
+    "model_number": "label_anchor_missing",
+    "catalog_number": "no_value",
+    "voltage": null,
+    "rated_current": "multi_rating",
+    "power": "ocr_label_value_differs",
+    "frequency": "not_found",
+    "manufacturer": "not_found"
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "rapidocr",
+    "rated_current": "rapidocr",
+    "power": "rapidocr",
+    "frequency": null,
+    "manufacturer": null
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
+  },
+  "saro-sr25-generator_01.jpg": {
+   "result": {
+    "observation_id": "saro-sr25-generator_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "SR 25",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": "220338",
+      "ocr_value": "220338",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "voltage",
+      "value": "230/400",
+      "vision_value": "230/400",
+      "ocr_value": "230/400",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "saro-sr25-generator_01.jpg",
+       "detail": "field=voltage; label=VOLTS; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 263,
+        "y": 305,
+        "w": 98,
+        "h": 39
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "32",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "22 KVA",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "frequency",
+      "value": "50 Hz",
+      "vision_value": "50 Hz",
+      "ocr_value": "50",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "saro-sr25-generator_01.jpg",
+       "detail": "field=frequency; label=FREQ.; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 754,
+        "y": 315,
+        "w": 30,
+        "h": 40
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "manufacturer",
+      "value": null,
+      "vision_value": "SARO",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 13132,
+    "cost_usd": 0.0025736000000000005
+   },
+   "reasons": {
+    "model_number": "not_located",
+    "catalog_number": "not_located",
+    "voltage": null,
+    "rated_current": "not_located",
+    "power": "not_located",
+    "frequency": null,
+    "manufacturer": "not_located"
+   },
+   "rules": {
+    "model_number": "not_found",
+    "catalog_number": "label_anchor_missing",
+    "voltage": null,
+    "rated_current": "not_found",
+    "power": "not_found",
+    "frequency": null,
+    "manufacturer": "not_found"
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "rapidocr",
+    "rated_current": null,
+    "power": null,
     "frequency": "rapidocr",
     "manufacturer": null
    },
@@ -1468,12 +3758,22 @@
     "fields": [
      {
       "name": "model_number",
-      "value": null,
+      "value": "1LE0001-1AB4",
       "vision_value": "1LE0001-1AB4",
       "ocr_value": "1LE0001-1AB4",
       "format_rule_passed": true,
-      "status": "disputed",
-      "source": null,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg",
+       "detail": "field=model_number; label=3~Mot.; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 103,
+        "y": 94,
+        "w": 78,
+        "h": 24
+       }
+      },
       "injection_flag": false,
       "reason": null
      },
@@ -1486,7 +3786,7 @@
       "status": "unreadable",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "model_missing"
      },
      {
       "name": "voltage",
@@ -1497,7 +3797,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "rated_current",
@@ -1529,7 +3829,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "frequency",
@@ -1540,7 +3840,7 @@
       "status": "disputed",
       "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "manufacturer",
@@ -1566,11 +3866,11 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 4782,
+    "latency_ms": 13989,
     "cost_usd": 0.0026216000000000004
    },
    "reasons": {
-    "model_number": "not_located",
+    "model_number": null,
     "catalog_number": "model_missing",
     "voltage": "not_located",
     "rated_current": null,
@@ -1579,7 +3879,7 @@
     "manufacturer": null
    },
    "rules": {
-    "model_number": "label_anchor_missing",
+    "model_number": null,
     "catalog_number": "no_value",
     "voltage": "not_found",
     "rated_current": null,
@@ -1588,7 +3888,7 @@
     "manufacturer": null
    },
    "located_by": {
-    "model_number": null,
+    "model_number": "rapidocr",
     "catalog_number": null,
     "voltage": null,
     "rated_current": "full_ocr",
@@ -1605,9 +3905,797 @@
     "frequency": "multi_row_table",
     "manufacturer": null
    }
+  },
+  "siemens-1le1001db322fa4_01.jpg": {
+   "result": {
+    "observation_id": "siemens-1le1001db322fa4_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": "1LE10010DB322FA4",
+      "vision_value": "1LE10010DB322FA4",
+      "ocr_value": "1LE10010DB322FA4",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "siemens-1le1001db322fa4_01.jpg",
+       "detail": "field=model_number; label=3~MOT; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 183,
+        "y": 255,
+        "w": 140,
+        "h": 23
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "230/400/460 V",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "3.10/1.79/1.72 A",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "0.75/0.75/0.86 kW",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "50/50/60 Hz",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "manufacturer",
+      "value": "SIEMENS",
+      "vision_value": "SIEMENS",
+      "ocr_value": "SIEM ENS",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "siemens-1le1001db322fa4_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 24,
+        "y": 211,
+        "w": 222,
+        "h": 44
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 16555,
+    "cost_usd": 0.002304
+   },
+   "reasons": {
+    "model_number": null,
+    "catalog_number": "model_missing",
+    "voltage": "not_located",
+    "rated_current": "not_located",
+    "power": "not_located",
+    "frequency": "not_located",
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": null,
+    "catalog_number": "no_value",
+    "voltage": "not_found",
+    "rated_current": "not_found",
+    "power": "not_found",
+    "frequency": "not_found",
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": "rapidocr",
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
+  },
+  "sullair-4509v-ac_01.jpg": {
+   "result": {
+    "observation_id": "sullair-4509v-ac_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": "4509V AC",
+      "vision_value": "4509V AC",
+      "ocr_value": "4509V AC",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "sullair-4509v-ac_01.jpg",
+       "detail": "field=model_number; label=MODEL NO.; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 406,
+        "y": 497,
+        "w": 186,
+        "h": 53
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": "P12/174028A",
+      "ocr_value": "P12/174028A",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "voltage",
+      "value": "460 VOLTS",
+      "vision_value": "460 VOLTS",
+      "ocr_value": "460",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "sullair-4509v-ac_01.jpg",
+       "detail": "field=voltage; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 392,
+        "y": 785,
+        "w": 73,
+        "h": 57
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": "12/174028",
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "power",
+      "value": "54.9 KW",
+      "vision_value": "54.9 KW",
+      "ocr_value": "54.9",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "sullair-4509v-ac_01.jpg",
+       "detail": "field=power; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 1184,
+        "y": 767,
+        "w": 89,
+        "h": 57
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "frequency",
+      "value": "60 Hz",
+      "vision_value": "60 Hz",
+      "ocr_value": "60",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "sullair-4509v-ac_01.jpg",
+       "detail": "field=frequency; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 659,
+        "y": 780,
+        "w": 45,
+        "h": 56
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "manufacturer",
+      "value": "SULLAIR",
+      "vision_value": "SULLAIR",
+      "ocr_value": "SULLAIR.",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "sullair-4509v-ac_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 744,
+        "y": 210,
+        "w": 423,
+        "h": 106
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 24687,
+    "cost_usd": 0.0025616000000000002
+   },
+   "reasons": {
+    "model_number": null,
+    "catalog_number": "not_located",
+    "voltage": null,
+    "rated_current": "model_missing",
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": null,
+    "catalog_number": "label_anchor_missing",
+    "voltage": null,
+    "rated_current": "no_value",
+    "power": null,
+    "frequency": null,
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": "rapidocr",
+    "catalog_number": null,
+    "voltage": "rapidocr",
+    "rated_current": null,
+    "power": "rapidocr",
+    "frequency": "rapidocr",
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
+  },
+  "toshiba-ras-107sav-e3_01.jpg": {
+   "result": {
+    "observation_id": "toshiba-ras-107sav-e3_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "RAS-107SAV-E3",
+      "ocr_value": "RAS-107SAV-E3",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "220-240 V / 220-230 V",
+      "ocr_value": "220-240",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "toshiba-ras-107sav-e3_01.jpg",
+       "detail": "field=voltage; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 224,
+        "y": 247,
+        "w": 83,
+        "h": 60
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "4.97 A",
+      "ocr_value": "4.97 | 410",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "toshiba-ras-107sav-e3_01.jpg",
+       "detail": "field=rated_current; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 345,
+        "y": 335,
+        "w": 37,
+        "h": 28
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "power",
+      "value": "1.20 kW",
+      "vision_value": "1.20 kW",
+      "ocr_value": "1.20",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "toshiba-ras-107sav-e3_01.jpg",
+       "detail": "field=power; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 330,
+        "y": 303,
+        "w": 35,
+        "h": 29
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "50 Hz / 60 Hz",
+      "ocr_value": "50",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "toshiba-ras-107sav-e3_01.jpg",
+       "detail": "field=frequency; label=none; located_by=full_ocr; pass=psm11-gray",
+       "bbox": {
+        "x": 346,
+        "y": 250,
+        "w": 28,
+        "h": 53
+       }
+      },
+      "injection_flag": false,
+      "reason": "readers_disagree"
+     },
+     {
+      "name": "manufacturer",
+      "value": "TOSHIBA",
+      "vision_value": "TOSHIBA",
+      "ocr_value": "TOSHIBA",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "toshiba-ras-107sav-e3_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 98,
+        "y": 184,
+        "w": 96,
+        "h": 31
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 13816,
+    "cost_usd": 0.0025856000000000004
+   },
+   "reasons": {
+    "model_number": "not_located",
+    "catalog_number": "model_missing",
+    "voltage": "readers_disagree",
+    "rated_current": "readers_disagree",
+    "power": null,
+    "frequency": "readers_disagree",
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": "label_anchor_missing",
+    "catalog_number": "no_value",
+    "voltage": "ocr_label_value_differs",
+    "rated_current": "multi_rating",
+    "power": null,
+    "frequency": "ocr_label_value_differs",
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "rapidocr",
+    "rated_current": "rapidocr",
+    "power": "rapidocr",
+    "frequency": "full_ocr",
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
+  },
+  "trane-rtac-3504_01.jpg": {
+   "result": {
+    "observation_id": "trane-rtac-3504_01",
+    "fields": [
+     {
+      "name": "model_number",
+      "value": null,
+      "vision_value": "RTAC 3504 100KN 1MFX 1CDI MADE 811C REFX N",
+      "ocr_value": "NUMBER",
+      "format_rule_passed": false,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "format_fail"
+     },
+     {
+      "name": "catalog_number",
+      "value": null,
+      "vision_value": null,
+      "ocr_value": null,
+      "format_rule_passed": null,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "model_missing"
+     },
+     {
+      "name": "voltage",
+      "value": null,
+      "vision_value": "460/60/3",
+      "ocr_value": null,
+      "format_rule_passed": false,
+      "status": "unreadable",
+      "source": null,
+      "injection_flag": false,
+      "reason": "format_fail"
+     },
+     {
+      "name": "rated_current",
+      "value": null,
+      "vision_value": "133 A",
+      "ocr_value": "1",
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "power",
+      "value": null,
+      "vision_value": "1.25 HP",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "frequency",
+      "value": null,
+      "vision_value": "60 Hz",
+      "ocr_value": null,
+      "format_rule_passed": true,
+      "status": "disputed",
+      "source": null,
+      "injection_flag": false,
+      "reason": "not_located"
+     },
+     {
+      "name": "manufacturer",
+      "value": "TRANE",
+      "vision_value": "TRANE",
+      "ocr_value": "TRANE",
+      "format_rule_passed": true,
+      "status": "read",
+      "source": {
+       "kind": "photo_crop",
+       "ref_id": "trane-rtac-3504_01.jpg",
+       "detail": "field=manufacturer; label=none; located_by=rapidocr; pass=rapidocr",
+       "bbox": {
+        "x": 159,
+        "y": 44,
+        "w": 103,
+        "h": 38
+       }
+      },
+      "injection_flag": false,
+      "reason": null
+     }
+    ],
+    "tag_read_ok": false,
+    "model_name": "qwen/qwen3.8-27b",
+    "latency_ms": 27706,
+    "cost_usd": 0.0026816000000000006
+   },
+   "reasons": {
+    "model_number": "format_fail",
+    "catalog_number": "model_missing",
+    "voltage": "format_fail",
+    "rated_current": "not_located",
+    "power": "not_located",
+    "frequency": "not_located",
+    "manufacturer": null
+   },
+   "rules": {
+    "model_number": "format_rule",
+    "catalog_number": "no_value",
+    "voltage": "format_rule",
+    "rated_current": "not_found",
+    "power": "not_found",
+    "frequency": "not_found",
+    "manufacturer": null
+   },
+   "located_by": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": null,
+    "rated_current": null,
+    "power": null,
+    "frequency": null,
+    "manufacturer": "rapidocr"
+   },
+   "warnings": {
+    "model_number": null,
+    "catalog_number": null,
+    "voltage": "multi_row_table",
+    "rated_current": "multi_row_table",
+    "power": null,
+    "frequency": "multi_row_table",
+    "manufacturer": null
+   }
   }
  },
  "scores": [
+  {
+   "photo_id": "MTU-DS00600-CSDG-4509-10.jpg",
+   "field": "model_number",
+   "outcome": "correct",
+   "read_value": "DS00600D6SPAH1483",
+   "truth": "DS00600D6SPAH1483",
+   "matched_via": "model_number",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "MTU-DS00600-CSDG-4509-10.jpg",
+   "field": "voltage",
+   "outcome": "correct",
+   "read_value": "120/208",
+   "truth": "120/208 V",
+   "matched_via": "voltage",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "MTU-DS00600-CSDG-4509-10.jpg",
+   "field": "rated_current",
+   "outcome": "correct",
+   "read_value": "2081 A",
+   "truth": "2081 A",
+   "matched_via": "rated_current",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "MTU-DS00600-CSDG-4509-10.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "600 kW",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "MTU-DS00600-CSDG-4509-10.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "MTU-DS00600-CSDG-4509-10.jpg",
+   "field": "manufacturer",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "MTU Onsite Energy",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4.png",
+   "field": "model_number",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "SAL602/220+001",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4.png",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "220–240 V Δ / 380–420 V Y",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4.png",
+   "field": "rated_current",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4.png",
+   "field": "power",
+   "outcome": "correct",
+   "read_value": "2.2 kW",
+   "truth": "2.2 kW",
+   "matched_via": "power",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4.png",
+   "field": "frequency",
+   "outcome": "extra",
+   "read_value": "50 Hz",
+   "truth": null,
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "NEW-BRINKMANN-PUMPS-SAL602220001-PUMP-22KW-220-240V-380-420V-SAL602220001-175494050603-4.png",
+   "field": "manufacturer",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "Brinkmann Pumps",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "abb-m2qa132s4a_01.jpg",
+   "field": "model_number",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "M2QA132S4A",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "abb-m2qa132s4a_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "220–240 V Δ / 380–420 V Y",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "abb-m2qa132s4a_01.jpg",
+   "field": "rated_current",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "19.52 A Δ / 11.30 A Y",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "abb-m2qa132s4a_01.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "5.5 kW",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "abb-m2qa132s4a_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "abb-m2qa132s4a_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "ABB Motors",
+   "truth": "ABB",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
   {
    "photo_id": "baldor-m3538_01.jpg.jpg",
    "field": "model_number",
@@ -1715,6 +4803,168 @@
    "truth": "Baldor-Reliance",
    "matched_via": null,
    "located_by": null
+  },
+  {
+   "photo_id": "bosch-was32742-01_01.jpg",
+   "field": "model_number",
+   "outcome": "wrong",
+   "read_value": "WNM52",
+   "truth": "WAS32742/01",
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "bosch-was32742-01_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "220–240 V",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "bosch-was32742-01_01.jpg",
+   "field": "rated_current",
+   "outcome": "correct",
+   "read_value": "10 A",
+   "truth": "10 A",
+   "matched_via": "rated_current",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "bosch-was32742-01_01.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "1900–2100 W input",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "bosch-was32742-01_01.jpg",
+   "field": "frequency",
+   "outcome": "extra",
+   "read_value": "50 Hz",
+   "truth": null,
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "bosch-was32742-01_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "BOSCH",
+   "truth": "Bosch",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "carrier-19xrv8p82e53mdb52_01.jpg",
+   "field": "model_number",
+   "outcome": "wrong",
+   "read_value": "19XR-72704V2DJS66-",
+   "truth": "19XRV8P82E53MDB52",
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "carrier-19xrv8p82e53mdb52_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "380 V (unit rated line); 480 V (motor nameplate)",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "carrier-19xrv8p82e53mdb52_01.jpg",
+   "field": "rated_current",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "875 A (rated line); 1211 A (motor nameplate)",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "carrier-19xrv8p82e53mdb52_01.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "556 kW (rated line); 738 kW (motor nameplate)",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "carrier-19xrv8p82e53mdb52_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "carrier-19xrv8p82e53mdb52_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "Carrier",
+   "truth": "Carrier",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "cat-3508_01.jpg",
+   "field": "model_number",
+   "outcome": "correct",
+   "read_value": "3508",
+   "truth": "3508",
+   "matched_via": "model_number",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "cat-3508_01.jpg",
+   "field": "voltage",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "cat-3508_01.jpg",
+   "field": "rated_current",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "cat-3508_01.jpg",
+   "field": "power",
+   "outcome": "extra",
+   "read_value": "682 kW",
+   "truth": null,
+   "matched_via": null,
+   "located_by": "full_ocr"
+  },
+  {
+   "photo_id": "cat-3508_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "cat-3508_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "CAT",
+   "truth": "Caterpillar (CAT)",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
   },
   {
    "photo_id": "greeny-power-gs-632-2-b34_01.jpg.jpg",
@@ -1825,6 +5075,114 @@
    "located_by": "rapidocr"
   },
   {
+   "photo_id": "grundfos-crn45-1_01.jpg",
+   "field": "model_number",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "B98439945P11435",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "grundfos-crn45-1_01.jpg",
+   "field": "voltage",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "grundfos-crn45-1_01.jpg",
+   "field": "rated_current",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "grundfos-crn45-1_01.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "7.50 kW",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "grundfos-crn45-1_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "grundfos-crn45-1_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "GRUNDFOS",
+   "truth": "Grundfos",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "hitachi-075le-8sb_01.jpg",
+   "field": "model_number",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "0.75LE-8SB",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "hitachi-075le-8sb_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "100 V",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "hitachi-075le-8sb_01.jpg",
+   "field": "rated_current",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "12.0 A",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "hitachi-075le-8sb_01.jpg",
+   "field": "power",
+   "outcome": "correct",
+   "read_value": "1020W",
+   "truth": "1020 W",
+   "matched_via": "power",
+   "located_by": "full_ocr"
+  },
+  {
+   "photo_id": "hitachi-075le-8sb_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "hitachi-075le-8sb_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "HITACHI",
+   "truth": "Hitachi",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
+  {
    "photo_id": "hoyer-hmc2-160l-4_01.jpg.jpg",
    "field": "model_number",
    "outcome": "correct",
@@ -1929,6 +5287,168 @@
    "outcome": "missed",
    "read_value": null,
    "truth": "Hoyer",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "lafert-3842518058-870_01.jpg",
+   "field": "model_number",
+   "outcome": "correct",
+   "read_value": "3842518058-870",
+   "truth": "3842518058-870",
+   "matched_via": "model_number",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "lafert-3842518058-870_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "230 V Δ / 400 V Y",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "lafert-3842518058-870_01.jpg",
+   "field": "rated_current",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "2.8 A Δ / 1.6 A Y",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "lafert-3842518058-870_01.jpg",
+   "field": "power",
+   "outcome": "correct",
+   "read_value": "0.55 kW",
+   "truth": "0.55 kW",
+   "matched_via": "power",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "lafert-3842518058-870_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "lafert-3842518058-870_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "LAFERT",
+   "truth": "Lafert",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "linde-e18ph-02_01.jpg",
+   "field": "model_number",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "E18PH-02",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "linde-e18ph-02_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "48 V battery",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "linde-e18ph-02_01.jpg",
+   "field": "rated_current",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "linde-e18ph-02_01.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "2 × 5 kW drive power",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "linde-e18ph-02_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "linde-e18ph-02_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "Linde",
+   "truth": "Linde",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "lowara-plm112rb14s6-340_01.jpg",
+   "field": "model_number",
+   "outcome": "wrong",
+   "read_value": "53A08RL00",
+   "truth": "PLM112RB14S6/340 E3",
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "lowara-plm112rb14s6-340_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "220–277 V Δ / 380–480 V Y",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "lowara-plm112rb14s6-340_01.jpg",
+   "field": "rated_current",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "6.71–13.6 A (plate table varies by voltage/frequency)",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "lowara-plm112rb14s6-340_01.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "4.00 kW (P2)",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "lowara-plm112rb14s6-340_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "lowara-plm112rb14s6-340_01.jpg",
+   "field": "manufacturer",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "Lowara / Xylem",
    "matched_via": null,
    "located_by": null
   },
@@ -2115,11 +5635,11 @@
   {
    "photo_id": "motor-fm-140156_01.jpg.jpg",
    "field": "rated_current",
-   "outcome": "missed",
-   "read_value": null,
+   "outcome": "correct",
+   "read_value": "13.6/6.8A",
    "truth": "13.6/6.8 A",
-   "matched_via": null,
-   "located_by": null
+   "matched_via": "rated_current",
+   "located_by": "rapidocr"
   },
   {
    "photo_id": "motor-fm-140156_01.jpg.jpg",
@@ -2149,13 +5669,229 @@
    "located_by": null
   },
   {
-   "photo_id": "siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg",
+   "photo_id": "nissha-nes400em_01.jpg",
+   "field": "model_number",
+   "outcome": "wrong",
+   "read_value": "NEA-3514",
+   "truth": "NES400EM",
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "nissha-nes400em_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "200/400 V",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "nissha-nes400em_01.jpg",
+   "field": "rated_current",
+   "outcome": "wrong",
+   "read_value": "1010.505/1050.525 A",
+   "truth": "1010/505 A",
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "nissha-nes400em_01.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "350 kVA",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "nissha-nes400em_01.jpg",
+   "field": "frequency",
+   "outcome": "extra",
+   "read_value": "50/60 Hz",
+   "truth": null,
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "nissha-nes400em_01.jpg",
+   "field": "manufacturer",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "Nippon Sharyo / Nissha",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "nord-sk71la-4-bre5_01.jpg",
    "field": "model_number",
    "outcome": "missed",
    "read_value": null,
-   "truth": "1LE0001-1AB4",
+   "truth": "SK71LA/4 BRE5",
    "matched_via": null,
    "located_by": null
+  },
+  {
+   "photo_id": "nord-sk71la-4-bre5_01.jpg",
+   "field": "voltage",
+   "outcome": "wrong",
+   "read_value": "230/400 V",
+   "truth": "230/400 V Δ/Y",
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "nord-sk71la-4-bre5_01.jpg",
+   "field": "rated_current",
+   "outcome": "correct",
+   "read_value": "2,84/1,64 A",
+   "truth": "2.84/1.64 A",
+   "matched_via": "rated_current",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "nord-sk71la-4-bre5_01.jpg",
+   "field": "power",
+   "outcome": "correct",
+   "read_value": "0,55 kW",
+   "truth": "0.55 kW",
+   "matched_via": "power",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "nord-sk71la-4-bre5_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "nord-sk71la-4-bre5_01.jpg",
+   "field": "manufacturer",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "NORD Drivesystems",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "pedrollo-jswm-2ax_01.webp",
+   "field": "model_number",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "JSWm 2AX",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "pedrollo-jswm-2ax_01.webp",
+   "field": "voltage",
+   "outcome": "correct",
+   "read_value": "220-230 V",
+   "truth": "220–230 V",
+   "matched_via": "voltage",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "pedrollo-jswm-2ax_01.webp",
+   "field": "rated_current",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "6.0 A",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "pedrollo-jswm-2ax_01.webp",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "1.1 kW",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "pedrollo-jswm-2ax_01.webp",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "pedrollo-jswm-2ax_01.webp",
+   "field": "manufacturer",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "Pedrollo",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "saro-sr25-generator_01.jpg",
+   "field": "model_number",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "SR25",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "saro-sr25-generator_01.jpg",
+   "field": "voltage",
+   "outcome": "correct",
+   "read_value": "230/400",
+   "truth": "230/400 V",
+   "matched_via": "voltage",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "saro-sr25-generator_01.jpg",
+   "field": "rated_current",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "32 A",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "saro-sr25-generator_01.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "22 kVA rated",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "saro-sr25-generator_01.jpg",
+   "field": "frequency",
+   "outcome": "extra",
+   "read_value": "50 Hz",
+   "truth": null,
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "saro-sr25-generator_01.jpg",
+   "field": "manufacturer",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "SARO",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg",
+   "field": "model_number",
+   "outcome": "correct",
+   "read_value": "1LE0001-1AB4",
+   "truth": "1LE0001-1AB4",
+   "matched_via": "model_number",
+   "located_by": "rapidocr"
   },
   {
    "photo_id": "siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg",
@@ -2199,6 +5935,222 @@
    "outcome": "correct",
    "read_value": "SIEMENS",
    "truth": "Siemens",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "siemens-1le1001db322fa4_01.jpg",
+   "field": "model_number",
+   "outcome": "correct",
+   "read_value": "1LE10010DB322FA4",
+   "truth": "1LE10010DB322FA4",
+   "matched_via": "model_number",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "siemens-1le1001db322fa4_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "230Δ/400Y V",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "siemens-1le1001db322fa4_01.jpg",
+   "field": "rated_current",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "3.10/1.79 A",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "siemens-1le1001db322fa4_01.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "0.75 kW",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "siemens-1le1001db322fa4_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "siemens-1le1001db322fa4_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "SIEMENS",
+   "truth": "Siemens",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "sullair-4509v-ac_01.jpg",
+   "field": "model_number",
+   "outcome": "correct",
+   "read_value": "4509V AC",
+   "truth": "4509V AC",
+   "matched_via": "model_number",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "sullair-4509v-ac_01.jpg",
+   "field": "voltage",
+   "outcome": "correct",
+   "read_value": "460 VOLTS",
+   "truth": "460 V",
+   "matched_via": "voltage",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "sullair-4509v-ac_01.jpg",
+   "field": "rated_current",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "sullair-4509v-ac_01.jpg",
+   "field": "power",
+   "outcome": "correct",
+   "read_value": "54.9 KW",
+   "truth": "54.9 kW",
+   "matched_via": "power",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "sullair-4509v-ac_01.jpg",
+   "field": "frequency",
+   "outcome": "extra",
+   "read_value": "60 Hz",
+   "truth": null,
+   "matched_via": null,
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "sullair-4509v-ac_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "SULLAIR",
+   "truth": "Sullair",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "toshiba-ras-107sav-e3_01.jpg",
+   "field": "model_number",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "RAS-107SAV-E3",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "toshiba-ras-107sav-e3_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "220–240 V",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "toshiba-ras-107sav-e3_01.jpg",
+   "field": "rated_current",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "4.97 A",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "toshiba-ras-107sav-e3_01.jpg",
+   "field": "power",
+   "outcome": "correct",
+   "read_value": "1.20 kW",
+   "truth": "1.20 kW",
+   "matched_via": "power",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "toshiba-ras-107sav-e3_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "toshiba-ras-107sav-e3_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "TOSHIBA",
+   "truth": "Toshiba",
+   "matched_via": "manufacturer",
+   "located_by": "rapidocr"
+  },
+  {
+   "photo_id": "trane-rtac-3504_01.jpg",
+   "field": "model_number",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "RTAC 3504",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "trane-rtac-3504_01.jpg",
+   "field": "voltage",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "460 V",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "trane-rtac-3504_01.jpg",
+   "field": "rated_current",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "3.0 A per fan motor",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "trane-rtac-3504_01.jpg",
+   "field": "power",
+   "outcome": "missed",
+   "read_value": null,
+   "truth": "1.25 HP per fan motor",
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "trane-rtac-3504_01.jpg",
+   "field": "frequency",
+   "outcome": "abstained_ok",
+   "read_value": null,
+   "truth": null,
+   "matched_via": null,
+   "located_by": null
+  },
+  {
+   "photo_id": "trane-rtac-3504_01.jpg",
+   "field": "manufacturer",
+   "outcome": "correct",
+   "read_value": "TRANE",
+   "truth": "Trane",
    "matched_via": "manufacturer",
    "located_by": "rapidocr"
   }

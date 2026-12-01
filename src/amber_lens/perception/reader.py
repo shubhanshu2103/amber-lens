@@ -137,7 +137,8 @@ def ocr_path(pass_id: str) -> str:
 
 def field_stop(name: str, status: ReadStatus, reason: Reason, rule: str, located_by: str | None = None,
           **fields) -> FieldDecision:
-    return FieldDecision(ReadField(name=name, value=None, status=status, **fields), reason, rule, located_by)
+    field = ReadField(name=name, value=None, status=status, reason=reason.value, **fields)
+    return FieldDecision(field, reason, rule, located_by)
 
 
 def _check_located(

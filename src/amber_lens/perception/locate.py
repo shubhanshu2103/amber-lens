@@ -30,6 +30,7 @@ LABEL_LEFT_GAP_HEIGHTS = 8
 LABEL_ABOVE_GAP_HEIGHTS = 2
 
 _DASHES = dict.fromkeys(map(ord, "‐‑‒–—−"), "-")
+_DELTAS = dict.fromkeys(map(ord, "△∆"), "Δ")
 _CONFUSABLE = str.maketrans({"o": "0", "i": "1", "l": "1", "|": "1", "s": "5", "b": "8", "z": "2"})
 _UNIT_WORDS: dict[str, re.Pattern[str]] = {
     "voltage": re.compile(r"(?<![a-z])(?:volts?|vac|v)(?![a-z])"),
@@ -65,7 +66,8 @@ def match_key(text: str, fold: bool = True) -> str:
 
 
 def _strip_units(field: str, text: str) -> str:
-    text = unicodedata.normalize("NFKC", text).casefold()
+    # Plates print delta as Greek Δ, the triangle △ (U+25B3) or the increment sign ∆ (U+2206): one symbol for all.
+    text = unicodedata.normalize("NFKC", text).translate(_DELTAS).casefold()
     text = re.sub(r"\([^()\d]*\)", " ", text)
     return _UNIT_WORDS[field].sub(" ", text) if field in _UNIT_WORDS else text
 
@@ -97,7 +99,10 @@ def min_box_height(lines: tuple[OcrLine, ...] | list[OcrLine]) -> float:
 
 def _word_key(field: str, text: str, fold: bool) -> str:
     # A slash glued to the end ("ALPHA-0412/") is not part of the value; is_fragment decides what it joins.
-    return match_key(_strip_units(field, text), fold).strip(_EDGE_PUNCT).rstrip("/")
+    core = _strip_units(field, text).lstrip()
+    if text[:1].isalpha() and core.startswith("-"):  # "VOLT-115/230V": the hyphen only separated the label
+        core = core[1:]
+    return match_key(core, fold).strip(_EDGE_PUNCT).rstrip("/")
 
 
 def _span_matches(span_key: str, target: str, raw_span: str, single_word: bool) -> bool:
@@ -225,14 +230,22 @@ def has_label_anchor(field: str, hit: LocateHit, lines: tuple[OcrLine, ...] | li
     return any(_left_on_row(box, hit.bbox) or _directly_above(box, hit.bbox) for box in label_boxes(lines, labels))
 
 
+def _multilingual_label(text: str, labels: frozenset[str] | set[str]) -> bool:
+    parts = re.split(r"[-/]", text.strip(" .:"))
+    words_only = len(parts) >= 2 and all(re.fullmatch(r"[^\W\d_]{2,}\.?", p.strip()) for p in parts)
+    return words_only and any(label_key(p) in labels for p in parts)
+
+
 def label_boxes(lines: tuple[OcrLine, ...] | list[OcrLine], labels: frozenset[str] | set[str]) -> list[BBox]:
-    """Boxes of every run of 1-3 OCR words on a line that spells one of the labels."""
+    """Boxes of every run of 1-3 OCR words on a line that spells one of the labels. A multilingual label joined by
+    '-' or '/' ("Type-Modèle-Typ") counts when it has 2+ parts, all words of letters, and one of them is the label."""
     boxes = []
     for line in lines:
         words = line.words
         for i in range(len(words)):
             for j in range(i, min(i + 3, len(words))):
-                if label_key(" ".join(w.text for w in words[i : j + 1])) in labels:
+                text = " ".join(w.text for w in words[i : j + 1])
+                if label_key(text) in labels or _multilingual_label(text, labels):
                     boxes.append(union_bbox([w.bbox for w in words[i : j + 1]]))
     return boxes
 
