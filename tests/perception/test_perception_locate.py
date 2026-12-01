@@ -1,4 +1,6 @@
-from amber_lens.perception.locate import locate, match_key, strict_key, value_parts
+import pytest
+
+from amber_lens.perception.locate import has_label_anchor, locate, match_key, strict_key, value_parts
 from amber_lens.perception.ocr import OcrLine, OcrWord, union_bbox
 from amber_lens.schemas import BBox
 
@@ -60,6 +62,41 @@ def test_locates_value_glued_to_its_label() -> None:
     hit = locate("rated_current", "7.8/3.9 A", LINES)
     assert hit.bbox == BBox(x=130, y=20, w=50, h=15)
     assert hit.exact is True
+
+
+@pytest.mark.parametrize("field,value,printed", [
+    ("voltage", "115/230V", "VOLT-115/230V"),  # #60: motor-fm-140156, label joined by a hyphen
+    ("rated_current", "13.6/6.8A", "FLA-13.6/6.8A"),
+])
+def test_locates_a_rating_whose_label_is_joined_by_a_hyphen(field, value, printed) -> None:
+    hit = locate(field, value, [_line(0, printed)])
+    assert hit is not None and hit.exact is True
+
+
+@pytest.mark.parametrize("field,value,printed", [
+    ("model_number", "123", "ABC-123"),  # an identifier fragment never matches through a hyphen
+    ("voltage", "460", "-460"),
+])
+def test_a_hyphen_joins_a_value_only_after_a_label_word(field, value, printed) -> None:
+    hit = locate(field, value, [_line(0, "VOLTS" if field == "voltage" else "MODEL", printed)])
+    assert hit is None or hit.fragment
+
+
+@pytest.mark.parametrize("delta", ["Δ", "△", "∆"])  # Greek delta, triangle, increment sign
+def test_every_printed_delta_compares_the_same(delta) -> None:
+    assert value_parts("voltage", f"220V{delta}/380VY") == value_parts("voltage", "220VΔ/380VY")
+
+
+@pytest.mark.parametrize("label", ["Type-Modèle-Typ", "3~Mot.", "Code", "TYPE"])
+def test_model_labels_printed_on_real_plates_anchor_the_model(label) -> None:
+    lines = [_line(0, label, "E18PH-02")]
+    hit = locate("model_number", "E18PH-02", lines)
+    assert has_label_anchor("model_number", hit, lines)
+
+
+def test_a_serial_label_does_not_anchor_a_model() -> None:
+    lines = [_line(0, "Serial-No.", "H2Y386M09896")]
+    assert not has_label_anchor("model_number", locate("model_number", "H2Y386M09896", lines), lines)
 
 
 def test_locates_each_part_and_unions_boxes() -> None:

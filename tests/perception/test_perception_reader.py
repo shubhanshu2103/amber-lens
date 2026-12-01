@@ -101,6 +101,20 @@ def test_glyph_difference_is_readers_disagree() -> None:
     assert decision.reason is Reason.READERS_DISAGREE and decision.rule == "glyph_mismatch"
 
 
+@pytest.mark.parametrize("name,reading,reason", [
+    ("voltage", FieldReading(None, None), "model_missing"),
+    ("power", FieldReading("2", "VOLTS"), "format_fail"),
+    ("model_number", FieldReading("INVENTED-9", "MODEL"), "not_located"),
+    ("catalog_number", FieldReading("CO-77", "CAT. NO."), "readers_disagree"),
+])
+def test_every_unread_field_carries_its_reason_on_the_result(name, reading, reason) -> None:
+    assert decide_field(name, reading, _evidence(), "p.jpg").field.reason == reason
+
+
+def test_a_read_field_has_no_reason() -> None:
+    assert decide_field("voltage", FieldReading("230/460 V", "VOLTS"), _evidence(), "p.jpg").field.reason is None
+
+
 def test_ocr_reading_of_the_label_can_contradict() -> None:
     lines = (_line(0, "AMPS", "4.2/2.1"), _line(1, "AMPS", "9.9"))
     decision = decide_field("rated_current", FieldReading("4.2/2.1 A", "AMPS"), _evidence(*lines), "p.jpg")
