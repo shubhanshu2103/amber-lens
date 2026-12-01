@@ -7,16 +7,19 @@ Labels are marked `human_checked` (#67), so "correct" is agreement with a person
 
 | | before #60 | after #60 |
 | --- | --- | --- |
-| Key values (model, voltage, current) READ and correct | 24 of 83 | **28 of 83** |
+| Key values (model, voltage, current) READ and correct | 24 of 83 | **27 of 83** |
 | Key values located on the photo | 38 of 83 (46%) | 43 of 83 (52%) |
-| Wrong READs, all fields (key) | 13 (5) | 13 (5), the same ones |
-| Seconds per check | 6.9 mean | 6.3 mean, 12.7 max |
+| Wrong READs, all fields (key) | 13 (5) | 14 (6): the same 13, plus one label gap |
+| Seconds per check | 6.9 mean | 6.3 mean, 12.7 max (an unloaded run) |
 | Cost per check | $0.0024 at list price | $0.0024 |
 
 **What #60 changed.** Where both readers read the same model number, R5 (label anchor) was refusing labels the plates
-really print: `3~Mot.` (the IEC motor type line, both Siemens plates), `Code` (Lowara), and multilingual labels joined by
-`-` or `/` (`Type-Modèle-Typ`). And a rating whose label is glued with a hyphen (`VOLT-115/230V`,
-`FLA-13.6/6.8A`) was never matched. These now pass: +4 correct key values, 0 new wrong READs. `△` and `∆` now
+really print: `3~Mot.` (the IEC motor type line, both Siemens plates) and multilingual labels joined by `-` or `/`
+(`Type-Modèle-Typ`, only when every part is a word). `Code` anchors a catalog number only: on the Lowara plate it labels
+the article code `53A08RL00`, which is now READ, and the model's own `Type` line is not read by OCR, so its model stays
+DISPUTED. The labels have no catalog column, so that READ counts as one wrong READ, a label gap like hf_04's
+MODEL vs CAT. NO.; the verdict is CANT_MATCH either way. And a rating whose label is glued with a hyphen (`VOLT-115/230V`,
+`FLA-13.6/6.8A`) was never matched. These now pass: +3 correct key values (both Siemens model numbers, the FM current). `△` and `∆` now
 compare as delta (#61). Plates that print no label next to the model (Nord, Toshiba, DP112) stay DISPUTED, and so does
 Linde: its `Type-Modèle-Typ` label is now recognised, but OCR's box for it overlaps the value. Every unread field now carries its `reason` (#62).
 
@@ -24,7 +27,7 @@ Linde: its `Type-Modèle-Typ` label is now recognised, but OCR's box for it over
 correct values and 1 more wrong READ (a plate read with all four rating sets where the label keeps the first), so it is
 not in; plates with two rating sets need the row-aware reading planned in T2 (#61).
 
-The 13 wrong READs: 6 frequencies the labels don't carry, 3 model numbers read from another printed identifier
+The 14 wrong READs: the Lowara catalog code above, 6 frequencies the labels don't carry, 3 model numbers read from another printed identifier
 (`bosch-was32742-01`, `carrier-19xrv8p82e53mdb52`, `nissha-nes400em`), `nissha-nes400em` current, `cat-3508` power
 (label blank), `greeny-power` manufacturer (`GRECNSKY POWER`), and `nord-sk71la-4-bre5` voltage `230/400 V` where the
 label adds `Δ/Y`.

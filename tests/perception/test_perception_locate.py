@@ -1,7 +1,8 @@
 import pytest
 
-from amber_lens.perception.locate import has_label_anchor, locate, match_key, strict_key, value_parts
+from amber_lens.perception.locate import has_label_anchor, label_boxes, locate, match_key, strict_key, value_parts
 from amber_lens.perception.ocr import OcrLine, OcrWord, union_bbox
+from amber_lens.perception.rules import PRINTED_LABELS
 from amber_lens.schemas import BBox
 
 
@@ -87,11 +88,20 @@ def test_every_printed_delta_compares_the_same(delta) -> None:
     assert value_parts("voltage", f"220V{delta}/380VY") == value_parts("voltage", "220VΔ/380VY")
 
 
-@pytest.mark.parametrize("label", ["Type-Modèle-Typ", "3~Mot.", "Code", "TYPE"])
-def test_model_labels_printed_on_real_plates_anchor_the_model(label) -> None:
+@pytest.mark.parametrize("field,label,anchors", [
+    ("model_number", "Type-Modèle-Typ", True), ("model_number", "3~Mot.", True), ("model_number", "TYPE", True),
+    ("model_number", "Code", False),  # an article or order code, never the model (#68 review)
+    ("catalog_number", "Code", True),
+])
+def test_labels_printed_on_real_plates(field, label, anchors) -> None:
     lines = [_line(0, label, "E18PH-02")]
-    hit = locate("model_number", "E18PH-02", lines)
-    assert has_label_anchor("model_number", hit, lines)
+    assert has_label_anchor(field, locate(field, "E18PH-02", lines), lines) is anchors
+
+
+@pytest.mark.parametrize("printed", ["xx/V", "kW-V", "230/V"])
+def test_a_split_label_needs_word_parts_on_both_sides(printed) -> None:
+    lines = [_line(0, printed, "460")]
+    assert not label_boxes(lines, PRINTED_LABELS["voltage"])
 
 
 def test_a_serial_label_does_not_anchor_a_model() -> None:

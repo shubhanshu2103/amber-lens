@@ -116,7 +116,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 12669,
+    "latency_ms": 14211,
     "cost_usd": 0.0025976000000000003
    },
    "reasons": {
@@ -270,7 +270,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 5580,
+    "latency_ms": 6084,
     "cost_usd": 0.0018504
    },
    "reasons": {
@@ -414,7 +414,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6020,
+    "latency_ms": 7500,
     "cost_usd": 0.0028416000000000005
    },
    "reasons": {
@@ -558,7 +558,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6368,
+    "latency_ms": 9678,
     "cost_usd": 0.002152
    },
    "reasons": {
@@ -682,7 +682,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 3374,
+    "latency_ms": 7983,
     "cost_usd": 0.001984
    },
    "reasons": {
@@ -856,7 +856,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 5418,
+    "latency_ms": 13893,
     "cost_usd": 0.0017944
    },
    "reasons": {
@@ -1000,7 +1000,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 7832,
+    "latency_ms": 22617,
     "cost_usd": 0.0026216000000000004
    },
    "reasons": {
@@ -1154,7 +1154,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6968,
+    "latency_ms": 17229,
     "cost_usd": 0.0024496000000000006
    },
    "reasons": {
@@ -1298,7 +1298,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 5124,
+    "latency_ms": 13548,
     "cost_usd": 0.0027976000000000003
    },
    "reasons": {
@@ -1472,7 +1472,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 4704,
+    "latency_ms": 12660,
     "cost_usd": 0.0026656
    },
    "reasons": {
@@ -1606,7 +1606,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 7420,
+    "latency_ms": 20608,
     "cost_usd": 0.0025296000000000003
    },
    "reasons": {
@@ -1770,7 +1770,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6113,
+    "latency_ms": 16900,
     "cost_usd": 0.0022
    },
    "reasons": {
@@ -1924,7 +1924,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 5541,
+    "latency_ms": 14926,
     "cost_usd": 0.0018464
    },
    "reasons": {
@@ -2048,7 +2048,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 2509,
+    "latency_ms": 6492,
     "cost_usd": 0.0015744
    },
    "reasons": {
@@ -2202,7 +2202,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 9480,
+    "latency_ms": 27492,
     "cost_usd": 0.002288
    },
    "reasons": {
@@ -2336,7 +2336,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 5124,
+    "latency_ms": 13839,
     "cost_usd": 0.0025136000000000004
    },
    "reasons": {
@@ -2382,24 +2382,14 @@
     "fields": [
      {
       "name": "model_number",
-      "value": "PLM112RB14S6/340 E3",
+      "value": null,
       "vision_value": "PLM112RB14S6/340 E3",
       "ocr_value": "PLM112RB14S6/340 E3",
       "format_rule_passed": true,
-      "status": "read",
-      "source": {
-       "kind": "photo_crop",
-       "ref_id": "lowara-plm112rb14s6-340_01.jpg",
-       "detail": "field=model_number; label=none; located_by=rapidocr; pass=rapidocr",
-       "bbox": {
-        "x": 249,
-        "y": 166,
-        "w": 181,
-        "h": 35
-       }
-      },
+      "status": "disputed",
+      "source": null,
       "injection_flag": false,
-      "reason": null
+      "reason": "not_located"
      },
      {
       "name": "catalog_number",
@@ -2490,11 +2480,11 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 7259,
+    "latency_ms": 20587,
     "cost_usd": 0.002372
    },
    "reasons": {
-    "model_number": null,
+    "model_number": "not_located",
     "catalog_number": null,
     "voltage": "format_fail",
     "rated_current": "not_located",
@@ -2503,7 +2493,7 @@
     "manufacturer": "not_located"
    },
    "rules": {
-    "model_number": null,
+    "model_number": "label_anchor_missing",
     "catalog_number": null,
     "voltage": "format_rule",
     "rated_current": "not_found",
@@ -2512,7 +2502,7 @@
     "manufacturer": "not_found"
    },
    "located_by": {
-    "model_number": "rapidocr",
+    "model_number": null,
     "catalog_number": "rapidocr",
     "voltage": null,
     "rated_current": null,
@@ -2664,7 +2654,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6284,
+    "latency_ms": 16469,
     "cost_usd": 0.0026136
    },
    "reasons": {
@@ -2788,7 +2778,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 3652,
+    "latency_ms": 7296,
     "cost_usd": 0.0023936000000000005
    },
    "reasons": {
@@ -2932,7 +2922,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6167,
+    "latency_ms": 14938,
     "cost_usd": 0.0017424
    },
    "reasons": {
@@ -3106,7 +3096,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6783,
+    "latency_ms": 18735,
     "cost_usd": 0.002152
    },
    "reasons": {
@@ -3260,7 +3250,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6395,
+    "latency_ms": 16785,
     "cost_usd": 0.0027696000000000005
    },
    "reasons": {
@@ -3424,7 +3414,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6470,
+    "latency_ms": 17383,
     "cost_usd": 0.00222
    },
    "reasons": {
@@ -3578,7 +3568,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 6155,
+    "latency_ms": 15521,
     "cost_usd": 0.002132
    },
    "reasons": {
@@ -3722,7 +3712,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 4933,
+    "latency_ms": 13132,
     "cost_usd": 0.0025736000000000005
    },
    "reasons": {
@@ -3876,7 +3866,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 5464,
+    "latency_ms": 13989,
     "cost_usd": 0.0026216000000000004
    },
    "reasons": {
@@ -4020,7 +4010,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 5900,
+    "latency_ms": 16555,
     "cost_usd": 0.002304
    },
    "reasons": {
@@ -4194,7 +4184,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 9367,
+    "latency_ms": 24687,
     "cost_usd": 0.0025616000000000002
    },
    "reasons": {
@@ -4368,7 +4358,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 5247,
+    "latency_ms": 13816,
     "cost_usd": 0.0025856000000000004
    },
    "reasons": {
@@ -4502,7 +4492,7 @@
     ],
     "tag_read_ok": false,
     "model_name": "qwen/qwen3.8-27b",
-    "latency_ms": 9672,
+    "latency_ms": 27706,
     "cost_usd": 0.0026816000000000006
    },
    "reasons": {
@@ -5411,10 +5401,10 @@
   {
    "photo_id": "lowara-plm112rb14s6-340_01.jpg",
    "field": "model_number",
-   "outcome": "correct",
-   "read_value": "PLM112RB14S6/340 E3",
+   "outcome": "wrong",
+   "read_value": "53A08RL00",
    "truth": "PLM112RB14S6/340 E3",
-   "matched_via": "model_number",
+   "matched_via": null,
    "located_by": "rapidocr"
   },
   {

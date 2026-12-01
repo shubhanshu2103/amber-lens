@@ -230,16 +230,22 @@ def has_label_anchor(field: str, hit: LocateHit, lines: tuple[OcrLine, ...] | li
     return any(_left_on_row(box, hit.bbox) or _directly_above(box, hit.bbox) for box in label_boxes(lines, labels))
 
 
+def _multilingual_label(text: str, labels: frozenset[str] | set[str]) -> bool:
+    parts = re.split(r"[-/]", text.strip(" .:"))
+    words_only = len(parts) >= 2 and all(re.fullmatch(r"[^\W\d_]{2,}\.?", p.strip()) for p in parts)
+    return words_only and any(label_key(p) in labels for p in parts)
+
+
 def label_boxes(lines: tuple[OcrLine, ...] | list[OcrLine], labels: frozenset[str] | set[str]) -> list[BBox]:
     """Boxes of every run of 1-3 OCR words on a line that spells one of the labels. A multilingual label joined by
-    '-' or '/' ("Type-Modèle-Typ") counts when one of its parts is the label."""
+    '-' or '/' ("Type-Modèle-Typ") counts when it has 2+ parts, all words of letters, and one of them is the label."""
     boxes = []
     for line in lines:
         words = line.words
         for i in range(len(words)):
             for j in range(i, min(i + 3, len(words))):
                 text = " ".join(w.text for w in words[i : j + 1])
-                if label_key(text) in labels or any(label_key(part) in labels for part in re.split(r"[-/]", text)):
+                if label_key(text) in labels or _multilingual_label(text, labels):
                     boxes.append(union_bbox([w.bbox for w in words[i : j + 1]]))
     return boxes
 

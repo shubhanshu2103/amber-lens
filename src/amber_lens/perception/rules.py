@@ -119,9 +119,9 @@ FORMAT_RULES: dict[str, Callable[[str], bool]] = {
 # Printed labels accepted per field, compared without case, spaces, dots, colons or '#'.
 # Anything else the model reports as a label is dropped, so free text never reaches a source detail.
 PRINTED_LABELS: dict[str, frozenset[str]] = {
-    # "3~MOT" is the IEC motor plate's type line ("3~Mot. 1LE0001-1AB4"); "CODE" labels pump and drive codes.
-    "model_number": frozenset({"MODEL", "MODELNO", "MODELNUMBER", "MOD", "MODNO", "TYPE", "TYP", "TYPENO", "3~MOT",
-                               "CODE"}),
+    # "3~MOT" is the IEC motor plate's type line ("3~Mot. 1LE0001-1AB4"). "CODE" is an article or order code, so it
+    # anchors only a catalog number.
+    "model_number": frozenset({"MODEL", "MODELNO", "MODELNUMBER", "MOD", "MODNO", "TYPE", "TYP", "TYPENO", "3~MOT"}),
     "catalog_number": frozenset(
         {"CODE", "CAT", "CATNO", "CATNUMBER", "CATALOG", "CATALOGNO", "CATALOGNUMBER", "CATALOGUENO", "ORDNO", "ORDNR",
          "ORDERNO", "ORDERNUMBER"}
