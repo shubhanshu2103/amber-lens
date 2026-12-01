@@ -8,6 +8,8 @@
 | `records/` | Project Alpha tables as CSV: `po_lines.csv`, `submittals.csv`, `schedule.csv`, `rooms.csv`, `deliveries.csv` | B |
 | `labels.csv` | Per-photo source, ratings, readability, split, and verdict metadata; see the CSV header and [`SOURCES.md`](SOURCES.md) | D |
 
+Labels were human-checked by Vikas against each photo on Nov 30.
+
 ## Photo rules
 - Nameplates, crate labels, delivery tickets only. **No people in frame**; discard and retake if anyone appears.
 - Name files `<model-slug>_<nn>_<condition>.jpg`, e.g. `daikin-ftkf50_03_glare.jpg`.
