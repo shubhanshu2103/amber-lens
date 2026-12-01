@@ -56,6 +56,9 @@ def model_number_ok(value: str) -> bool:
         return False
     if not any(c.isdigit() for c in text) or text.count(" ") > 3:
         return False
+    # A value that ends in a joiner was cut off mid-identifier ("19XR-72704V2DJS66-"): a fragment, never READ.
+    if text[-1] in "-/":
+        return False
     # A rating that landed in the model field, e.g. "460 V" or "1760 RPM".
     return re.fullmatch(r"[\d.,/\- ]+(?:v|a|hz|hp|kw|kva|rpm)", text.casefold()) is None
 
