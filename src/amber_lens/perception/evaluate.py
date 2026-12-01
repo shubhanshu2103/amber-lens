@@ -178,6 +178,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--photos", choices=("all", "spike"), default="all", help="spike = the 10 photos of #8")
     parser.add_argument("--json-out", type=Path, default=None)
     args = parser.parse_args(argv)
+    # Plates print Δ, △ and Ω; a Windows console in cp1252 would crash on them after every photo has been read.
+    sys.stdout.reconfigure(errors="replace")
     settings = load_settings()
     labels = load_tuning_labels(settings.data_dir)
     if not labels:

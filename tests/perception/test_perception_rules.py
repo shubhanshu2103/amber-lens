@@ -10,9 +10,29 @@ def test_model_number_passes(value: str) -> None:
     assert check_format("model_number", value) is True
 
 
-@pytest.mark.parametrize("value", ["AB", "MOTOR", "460 V", "1760 RPM", "FX_100A!", "A B C D E 1", "X" * 33])
+@pytest.mark.parametrize("value", ["AB", "MOTOR", "460 V", "1760 RPM", "FX_100A!", "A B C D E 1", "X" * 33,
+                                   "19XR-72704V2DJS66-", "1105015854-", "PLM112/"])  # cut off at a joiner
 def test_model_number_fails(value: str) -> None:
     assert check_format("model_number", value) is False
+
+
+def test_a_catalog_number_cut_off_at_a_joiner_fails() -> None:
+    assert check_format("catalog_number", "1105015854-") is False
+
+
+def test_the_eval_prints_plate_symbols_on_any_console(tmp_path, monkeypatch) -> None:
+    import io
+    import sys
+
+    from amber_lens.perception import evaluate
+
+    narrow = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", narrow)
+    monkeypatch.setenv("AMBER_DATA_DIR", str(tmp_path))
+    (tmp_path / "labels.csv").write_text("photo_id,split,readable,model_number,voltage,amps,hp_or_kw,manufacturer\n",
+                                         encoding="utf-8")
+    assert evaluate.main([]) == 2  # no tuning rows; what matters is that the console was made safe first
+    print("400 Δ / 690 Y △")  # would raise UnicodeEncodeError on cp1252 without errors="replace"
 
 
 @pytest.mark.parametrize(
