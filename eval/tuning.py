@@ -359,13 +359,16 @@ TITLES = {"ours": "our pipeline", "baseline": "baseline (one multimodal model, n
 
 # Notes a person wrote after reading the misses. They are not regenerated: re-check them after any rerun.
 NOTES = [
-    "- **#60** readers agree but the field is marked DISPUTED. On the 30-photo run this is the largest cause: the model",
-    "  number is DISPUTED with vision and OCR reading exactly the same text on Linde, Lowara, Nord, Pedrollo, both",
-    "  Siemens and Toshiba, and only spacing apart on DP112 and Saro.",
-    "- **#61** plates with two rating sets (50/60 Hz, delta/wye) don't read voltage. Behind most substitution misses.",
-    "- **#62** `ReadField.reason` is never set, so the output can't say why a field wasn't read.",
+    "- **#60 (fixed in #68)** readers agreed but the model was DISPUTED because the label anchor didn't know labels real",
+    "  plates print (`3~Mot.`, multilingual `Type-Modèle-Typ`). Clean pre-install GO went from 10 to 12 of 26 with no new",
+    "  wrong GO. Still DISPUTED on purpose: plates that print no label next to the model (Nord, Toshiba, DP112), Linde",
+    "  (OCR's label box overlaps the value) and Lowara (its `Code` line is the article code, not the model).",
+    "- **#61** plates with two rating sets (50/60 Hz, delta/wye) don't read voltage. This is behind most substitution",
+    "  misses (`rating_voltage: no data` above) and needs row-aware reading. Accepting wye or range voltages was",
+    "  measured in #68 and added a wrong READ, so it is not in.",
     "- Three plates (Bosch, Carrier, Nissha) read another number off the plate as the identifier. None is in the records,",
-    "  so each came out CANT_MATCH, not GO. The four models not in the records are scored as must-not-GO, and none went.",
+    "  so each came out CANT_MATCH, not GO. A model cut off at a joiner is no longer READ (#69). The four models not in",
+    "  the records are scored as must-not-GO, and none went.",
 ]
 
 

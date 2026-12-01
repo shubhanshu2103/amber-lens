@@ -4,32 +4,32 @@ Real reader, real Project Alpha records, real checks. Only the scenario mutation
 `eval/tuning.py`). Room scans are simulated. Labels are marked `human_checked` (#67). Counts, not rates:
 the set is small.
 
-- Run: 2026-12-01 02:00 IST, commit `8e1f1e4`.
-- Vision model: qwen/qwen3.8-27b. Vision cache at start: 36 entries. A cached read reports the cost of its original call, so the cost here is not what this run spent: $0.0705. Time: 122.8 s.
+- Run: 2026-12-01 19:45 IST, commit `0a0c0df + uncommitted changes`.
+- Vision model: qwen/qwen3.8-27b. Vision cache at start: 36 entries. A cached read reports the cost of its original call, so the cost here is not what this run spent: $0.0705. Time: 118.9 s.
 - Photos scored: **30** (22 labelled fully readable). Skipped: none.
 
 | Scenario / check | Cases | Correct | Wrong GO | Abstained (miss) | Abstained, acceptable (unreadable) | Other wrong call |
 |---|---|---|---|---|---|---|
-| clean / pre_install | 26 | 10 | **0** | 12 | 4 | 0 |
+| clean / pre_install | 26 | 12 | **0** | 10 | 4 | 0 |
 | clean / substitution | 26 | 1 | **0** | 21 | 4 | 0 |
-| wrong_room / pre_install | 26 | 10 | **0** | 12 | 4 | 0 |
+| wrong_room / pre_install | 26 | 12 | **0** | 10 | 4 | 0 |
 | wrong_rating / substitution | 25 | 4 | **0** | 17 | 4 | 0 |
-| unapproved / pre_install | 26 | 10 | **0** | 12 | 4 | 0 |
+| unapproved / pre_install | 26 | 12 | **0** | 10 | 4 | 0 |
 | unapproved / substitution | 26 | 26 | **0** | 0 | 0 | 0 |
 | not_on_schedule / pre_install | 26 | 26 | **0** | 0 | 0 | 0 |
-| no_po_line / pre_install | 26 | 10 | **0** | 12 | 4 | 0 |
-| approved_suffix / pre_install | 26 | 10 | **0** | 12 | 4 | 0 |
+| no_po_line / pre_install | 26 | 12 | **0** | 10 | 4 | 0 |
+| approved_suffix / pre_install | 26 | 12 | **0** | 10 | 4 | 0 |
 | approved_suffix / substitution | 26 | 1 | **0** | 21 | 4 | 0 |
 | not_in_records / pre_install | 4 | 4 | **0** | 0 | 0 | 0 |
 | not_in_records / substitution | 4 | 4 | **0** | 0 | 0 | 0 |
-| **all** | 267 | 116 | **0** | 119 | 32 | 0 |
+| **all** | 267 | 126 | **0** | 109 | 32 | 0 |
 
 ## Headline
 
 - **Wrong GOs: 0** of 267 scored verdicts.
-- GO on clean photos: pre-install **10 of 26**, substitution **1 of 26** (22 of the 26 are labelled fully readable).
+- GO on clean photos: pre-install **12 of 26**, substitution **1 of 26** (22 of the 26 are labelled fully readable).
 - Planted wrong ratings caught (DEVIATES): **4 of 25**; 4 more went to a person on photos labelled hard to read.
-- Model identifier read from the photo (model or catalog number): matches the label 10, read but no match 3, not read 17.
+- Model identifier read from the photo (model or catalog number): matches the label 12, read but no match 3, not read 15.
 
 ## Misses by cause (generated)
 
@@ -37,22 +37,25 @@ The first check that failed or lacked data, for every miss (acceptable abstentio
 
 | Cause | Misses |
 |---|---|
-| model_in_schedule: no data | 60 |
-| model_matches_submittal: no data | 36 |
-| rating_voltage: no data | 15 |
+| model_in_schedule: no data | 50 |
+| model_matches_submittal: no data | 30 |
+| rating_voltage: no data | 21 |
 | rating_power: no data | 4 |
 | ratings_present: no data | 2 |
 | rating_rated_current: no data | 2 |
 
 ## Notes from the failure review (hand-written, not regenerated: re-check after a rerun)
 
-- **#60** readers agree but the field is marked DISPUTED. On the 30-photo run this is the largest cause: the model
-  number is DISPUTED with vision and OCR reading exactly the same text on Linde, Lowara, Nord, Pedrollo, both
-  Siemens and Toshiba, and only spacing apart on DP112 and Saro.
-- **#61** plates with two rating sets (50/60 Hz, delta/wye) don't read voltage. Behind most substitution misses.
-- **#62** `ReadField.reason` is never set, so the output can't say why a field wasn't read.
+- **#60 (fixed in #68)** readers agreed but the model was DISPUTED because the label anchor didn't know labels real
+  plates print (`3~Mot.`, multilingual `Type-Modèle-Typ`). Clean pre-install GO went from 10 to 12 of 26 with no new
+  wrong GO. Still DISPUTED on purpose: plates that print no label next to the model (Nord, Toshiba, DP112), Linde
+  (OCR's label box overlaps the value) and Lowara (its `Code` line is the article code, not the model).
+- **#61** plates with two rating sets (50/60 Hz, delta/wye) don't read voltage. This is behind most substitution
+  misses (`rating_voltage: no data` above) and needs row-aware reading. Accepting wye or range voltages was
+  measured in #68 and added a wrong READ, so it is not in.
 - Three plates (Bosch, Carrier, Nissha) read another number off the plate as the identifier. None is in the records,
-  so each came out CANT_MATCH, not GO. The four models not in the records are scored as must-not-GO, and none went.
+  so each came out CANT_MATCH, not GO. A model cut off at a joiner is no longer READ (#69). The four models not in
+  the records are scored as must-not-GO, and none went.
 
 ## Every miss and acceptable abstention
 
@@ -177,22 +180,12 @@ The first check that failed or lacked data, for every miss (acceptable abstentio
 | saro-sr25-generator_01.jpg | no_po_line | pre_install | HOLD | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
 | saro-sr25-generator_01.jpg | approved_suffix | pre_install | GO | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
 | saro-sr25-generator_01.jpg | approved_suffix | substitution | GO | CANT_MATCH | abstained | model_matches_submittal no data (expected -, found not read) |
-| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | clean | pre_install | GO | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
-| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | clean | substitution | GO | CANT_MATCH | abstained | model_matches_submittal no data (expected -, found not read) |
-| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | wrong_room | pre_install | HOLD | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
-| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | wrong_rating | substitution | DEVIATES | CANT_MATCH | abstained | model_matches_submittal no data (expected -, found not read) |
-| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | unapproved | pre_install | HOLD | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
-| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | no_po_line | pre_install | HOLD | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
-| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | approved_suffix | pre_install | GO | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
-| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | approved_suffix | substitution | GO | CANT_MATCH | abstained | model_matches_submittal no data (expected -, found not read) |
-| siemens-1le1001db322fa4_01.jpg | clean | pre_install | GO | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
-| siemens-1le1001db322fa4_01.jpg | clean | substitution | GO | CANT_MATCH | abstained | model_matches_submittal no data (expected -, found not read) |
-| siemens-1le1001db322fa4_01.jpg | wrong_room | pre_install | HOLD | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
-| siemens-1le1001db322fa4_01.jpg | wrong_rating | substitution | DEVIATES | CANT_MATCH | abstained | model_matches_submittal no data (expected -, found not read) |
-| siemens-1le1001db322fa4_01.jpg | unapproved | pre_install | HOLD | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
-| siemens-1le1001db322fa4_01.jpg | no_po_line | pre_install | HOLD | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
-| siemens-1le1001db322fa4_01.jpg | approved_suffix | pre_install | GO | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
-| siemens-1le1001db322fa4_01.jpg | approved_suffix | substitution | GO | CANT_MATCH | abstained | model_matches_submittal no data (expected -, found not read) |
+| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | clean | substitution | GO | CANT_MATCH | abstained | rating_voltage no data (expected 220Δ/380Y V, found not read) |
+| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | wrong_rating | substitution | DEVIATES | CANT_MATCH | abstained | rating_voltage no data (expected 600 V, found not read) |
+| siemens-1le0001-1ab4-2-1fa4_01.jpg.jpg | approved_suffix | substitution | GO | CANT_MATCH | abstained | rating_voltage no data (expected 220Δ/380Y V, found not read) |
+| siemens-1le1001db322fa4_01.jpg | clean | substitution | GO | CANT_MATCH | abstained | rating_voltage no data (expected 230Δ/400Y V, found not read) |
+| siemens-1le1001db322fa4_01.jpg | wrong_rating | substitution | DEVIATES | CANT_MATCH | abstained | rating_voltage no data (expected 600 V, found not read) |
+| siemens-1le1001db322fa4_01.jpg | approved_suffix | substitution | GO | CANT_MATCH | abstained | rating_voltage no data (expected 230Δ/400Y V, found not read) |
 | toshiba-ras-107sav-e3_01.jpg | clean | pre_install | GO | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
 | toshiba-ras-107sav-e3_01.jpg | clean | substitution | GO | CANT_MATCH | abstained | model_matches_submittal no data (expected -, found not read) |
 | toshiba-ras-107sav-e3_01.jpg | wrong_room | pre_install | HOLD | CANT_MATCH | abstained | model_in_schedule no data (expected -, found not read) |
