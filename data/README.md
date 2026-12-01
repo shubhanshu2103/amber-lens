@@ -13,6 +13,7 @@
 - Name files `<model-slug>_<nn>_<condition>.jpg`, e.g. `daikin-ftkf50_03_glare.jpg`.
 - Vary angle, distance, glare and wear on purpose.
 - Split tuning / held-out **by model**, not by photo, so the held-out set has models the system never saw while tuning.
+- Set `human_checked=yes` in `labels.csv` only after visually verifying the label values against the photo.
 
 ## Planted problems (record edits, not equipment edits)
 Wrong room · changed rating vs datasheet · approved equivalent suffix (must pass) · unapproved submittal · short / over delivery · "missing" item that has a sighting · unreadable plate · no PO line · label with an injection line.

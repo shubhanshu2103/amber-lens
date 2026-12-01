@@ -1,0 +1,9 @@
+.git
+.venv
+.cache
+.amber_state
+captures
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache

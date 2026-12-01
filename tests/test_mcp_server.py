@@ -25,7 +25,7 @@ class Both:
 @pytest.fixture
 def ctx(tmp_path):
     svc = SitePRService(Ledger(tmp_path / "l.db"), MockRecordStore(tmp_path / "r.db"))
-    return server.Context(Both(good_records(), gate_records()), svc)
+    return server.Context(Both(gate_records(), good_records()), svc)  # gate fake answers po_line first
 
 
 def call(ctx, tool, **args):

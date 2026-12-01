@@ -93,16 +93,81 @@ Every response is JSON with `sources` and `confidence`. Amber would apply approv
 
 ## Quickstart
 
+You need Python 3.11+ and Tesseract (the second OCR reader).
+
 ```bash
 git clone https://github.com/shubhanshu2103/amber-lens.git
 cd amber-lens
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-cp .env.example .env        # add your model API key
-pytest                      # schemas + contract tests
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -e ".[dev,mcp,ocr,capture]"
+cp .env.example .env        # then put your GROQ_API_KEY in .env (never commit it)
+pytest                      # all tests should pass
 ```
 
-Run commands for the API, MCP server and UI are added as each module lands (see `docs/RUNBOOK.md` once it exists). Target for submission: `docker compose up` brings everything up.
+Install Tesseract: `sudo apt install tesseract-ocr` (Linux), `brew install tesseract` (Mac), or
+`winget install --id UB-Mannheim.TesseractOCR -e` (Windows). Use the editable install (`-e`) and run every command below
+from the repo root: the code finds `.env`, `data/`, `.cache/` and `captures/` from the source folder.
+
+## Run
+
+| Part | Command | Where |
+| --- | --- | --- |
+| Checks behind the dashboard (run once, needs `GROQ_API_KEY`) | `python -m amber_lens.ui.runner` | saves verdicts and Site PRs to `.cache/review/` |
+| Review API + dashboard | `python -m amber_lens.ui.serve` | dashboard http://127.0.0.1:8000/ui, API docs http://127.0.0.1:8000/docs |
+| Phone capture page (photo + room QR) | `uvicorn amber_lens.perception.capture:app --host 0.0.0.0 --port 8002` | http://<laptop-ip>:8002 on a phone on the same wifi |
+| MCP server (6 tools, stdio) | `python -m amber_lens.mcp_server.server` | started by the MCP client, see below |
+
+The runner checks the tuning photos against `data/records/`, never touches the held-out photos, and plants a few
+labelled problems (one wrong room, two over-delivered tickets). Rerun it to reset the queue.
+The dashboard approves and rejects Site PRs through the API's endpoints.
+
+The MCP server keeps its own ledger in `.amber_state`. To see its Site PRs in the dashboard, start both with
+`AMBER_STATE_DIR=.cache/review` set (the dashboard reads `.cache/review`).
+
+**MCP client setup** (Claude Desktop: Settings > Developer > Edit Config). Use the full path to the venv's Python:
+
+```json
+{
+  "mcpServers": {
+    "amber-lens": {
+      "command": "/full/path/to/amber-lens/.venv/bin/python",
+      "args": ["-m", "amber_lens.mcp_server.server"],
+      "cwd": "/full/path/to/amber-lens"
+    }
+  }
+}
+```
+
+On Windows the command is `C:\\path\\to\\amber-lens\\.venv\\Scripts\\python.exe`. You can also try it with
+`npx @modelcontextprotocol/inspector python -m amber_lens.mcp_server.server`.
+
+**Docker:** `docker compose up` builds one image and starts the dashboard and API (port 8000) and the capture page
+(port 8002). Run the checks first: `docker compose run --rm review python -m amber_lens.ui.runner`.
+The MCP server is stdio, so run it with the command above.
+
+## Settings
+
+All optional, set in `.env` or the shell.
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `AMBER_RECORDS_DIR` | `data/records` | Folder with the Project Alpha CSVs (MCP server) |
+| `AMBER_STATE_DIR` | `.amber_state` | Ledger and mock record store of the MCP server |
+| `AMBER_MCP_ALLOW_APPROVE` | unset | Set to `1` to let the MCP `approve_site_pr` tool approve or reject. Off by default: a person approves in the dashboard |
+| `AMBER_DATA_DIR` | `./data` | Dataset root (`labels.csv`, photos) |
+| `AMBER_CACHE_DIR` | `.cache/perception` | On-disk cache of model responses |
+| `VISION_PROVIDER` | `groq` | `groq` or `ollama` (offline, needs a GPU) |
+| `GROQ_API_KEY`, `GROQ_MODEL` | none, `qwen/qwen3.8-27b` | Groq key and model |
+| `VISION_FALLBACK` | `none` | If the provider fails: `none` or `ollama` |
+
+## Models, cost and speed
+
+A vision model on Groq (`qwen/qwen3.8-27b`) reads each field, and a field only counts as read when RapidOCR and Tesseract
+find the same characters on the photo. The YuNet face detector (best-effort) runs on the laptop serving the capture page, before any photo is saved or
+sent to the vision model.
+A check takes about 5.3 s and costs about $0.0025 at Groq's list price (the free tier charges nothing), from the
+perception tuning eval. Details in `src/amber_lens/perception/README.md` and `docs/EVAL_TUNING.md` once #63 is merged.
+
 
 ## Data and honesty
 
