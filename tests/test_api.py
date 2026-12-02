@@ -62,3 +62,21 @@ def test_only_a_reviewer_role_may_approve(client):
 def test_a_bad_transition_is_409(client):
     client.post("/site-prs/sitepr-1/approve", json={"reviewer_role": "project manager"})
     assert client.post("/site-prs/sitepr-1/approve", json={"reviewer_role": "project manager"}).status_code == 409
+
+
+def test_write_verifies_an_approved_site_pr(client):
+    client.post("/site-prs/sitepr-1/approve", json={"reviewer_role": "project manager"})
+    r = client.post("/site-prs/sitepr-1/write")
+    assert r.status_code == 200 and r.json()["status"] == "verified"
+
+
+def test_write_before_approval_is_409(client):
+    assert client.post("/site-prs/sitepr-1/write").status_code == 409
+
+
+def test_write_unknown_is_404(client):
+    assert client.post("/site-prs/nope/write").status_code == 404
+
+
+def test_the_dashboard_is_mounted(client):
+    assert client.get("/ui").status_code == 200
