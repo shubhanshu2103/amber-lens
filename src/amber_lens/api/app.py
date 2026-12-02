@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from amber_lens.schemas import SitePR, SitePRStatus
 from amber_lens.sitepr import SitePRService, TransitionError
 from amber_lens.sitepr.service import REVIEWER_ROLES
+from amber_lens.ui.router import create_ui_router
 
 
 class Review(BaseModel):
@@ -53,4 +54,14 @@ def create_app(service: SitePRService) -> FastAPI:
         except TransitionError as e:
             raise HTTPException(status_code=409, detail=str(e)) from e
 
+    @app.post("/site-prs/{site_pr_id}/write", response_model=SitePR)
+    def write_site_pr(site_pr_id: str):
+        _known(site_pr_id)
+        try:
+            service.write(site_pr_id)
+            return service.verify(site_pr_id)
+        except TransitionError as e:
+            raise HTTPException(status_code=409, detail=str(e)) from e
+
+    app.include_router(create_ui_router(service))
     return app
