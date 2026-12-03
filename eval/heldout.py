@@ -29,8 +29,11 @@ from eval.tuning import DATA, ROOT, Case, Report, SCENARIOS, expected, load_tabl
 
 HELDOUT = "heldout"
 OUT = ROOT / "docs" / "EVAL_HELDOUT.md"
+# This script was run from a separate worktree without its own .env, hence the absolute path to the main
+# checkout's. A key already at its daily cap is dropped automatically by RotatingGroq, so the full list below
+# is safe to keep even on a day when some of them have no headroom left.
 ENV_PATH = Path(r"D:\kayaAI\amber-lens\.env")
-KEY_NAMES = ["GROQ_API_KEY_rk", "GROQ_API_KEY_vk", "GROQ_API_KEY_mota", "GROQ_API_KEY_mota2"]
+KEY_NAMES = ["GROQ_API_KEY_rk", "GROQ_API_KEY_vk", "GROQ_API_KEY_mota", "GROQ_API_KEY_mota2", "GROQ_API_KEY_dish"]
 MODEL = "qwen/qwen3.8-27b"
 
 
@@ -50,7 +53,10 @@ class RotatingGroq:
     model = MODEL
 
     def __init__(self, keys: list[str], cache_root: Path) -> None:
-        self._visions = [GroqVision(k, MODEL, ResponseCache(cache_root / f"key{i}")) for i, k in enumerate(keys)]
+        # One shared cache for every key: an answer depends only on the image/prompt, never on which account
+        # fetched it, so sharding per key index broke lookups the moment the key list changed shape or order.
+        shared_cache = ResponseCache(cache_root / "shared")
+        self._visions = [GroqVision(k, MODEL, shared_cache) for k in keys]
         self._alive = list(range(len(self._visions)))
         self._pos = 0
 
@@ -183,7 +189,7 @@ def _heldout_markdown(report: Report) -> str:
 
 def main() -> None:
     keys = _load_env_keys(ENV_PATH, KEY_NAMES)
-    cache_root = ROOT.parent / ".cache" / "perception" / "heldout"
+    cache_root = ROOT / ".cache" / "perception" / "heldout"
     tables = load_tables(DATA / "records")
     for pipeline_name in ("ours", "baseline"):
         rotating = RotatingGroq(keys, cache_root / pipeline_name)
