@@ -67,6 +67,10 @@ function base64(file) {
     reader.readAsDataURL(file);
   });
 }
+function cleanTag(tag) {
+  // Same rule as the server: drop spaces around "." and "-" ("ELEC-2. 04" -> "ELEC-2.04").
+  return tag.replace(/\s*([.\-])\s*/g, "$1").trim().toUpperCase();
+}
 function show(text, isError) {
   var box = document.getElementById("result");
   box.className = isError ? "error" : "";
@@ -84,7 +88,7 @@ document.getElementById("send").addEventListener("click", async function () {
     no_people_confirmed: true,
     photo_b64: await base64(photo),
     tag_photo_b64: await base64(document.getElementById("tag-photo").files[0]),
-    room_tag_typed: document.getElementById("tag").value || null
+    room_tag_typed: cleanTag(document.getElementById("tag").value) || null
   };
   var response;
   try {
@@ -101,7 +105,7 @@ document.getElementById("send").addEventListener("click", async function () {
     return;
   }
   var o = data.observation;
-  show("Saved " + o.observation_id + "\nRoom tag: " + (o.room_tag || "none") + (data.room_tag_source ? " (" + data.room_tag_source + ")" : "") + "\n\n" + JSON.stringify(o, null, 2), false);
+  show("Saved ✓ · " + (o.room_tag ? "Room " + o.room_tag : "No room tag") + " · " + o.observation_id, false);
 });
 </script>
 </body>
