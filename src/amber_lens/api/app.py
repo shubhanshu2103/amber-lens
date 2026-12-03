@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -9,6 +11,7 @@ from amber_lens.schemas import SitePR, SitePRStatus
 from amber_lens.sitepr import SitePRService, TransitionError
 from amber_lens.sitepr.service import REVIEWER_ROLES
 from amber_lens.ui.router import create_ui_router
+from amber_lens.ui.runner import OUT
 
 
 class Review(BaseModel):
@@ -16,7 +19,7 @@ class Review(BaseModel):
     note: str = ""
 
 
-def create_app(service: SitePRService) -> FastAPI:
+def create_app(service: SitePRService, verdicts_path: Path | None = None) -> FastAPI:
     app = FastAPI(title="Amber Lens review API")
 
     def _known(site_pr_id: str) -> None:
@@ -58,10 +61,16 @@ def create_app(service: SitePRService) -> FastAPI:
     def write_site_pr(site_pr_id: str):
         _known(site_pr_id)
         try:
-            service.write(site_pr_id)
-            return service.verify(site_pr_id)
+            if service.get(site_pr_id).status != SitePRStatus.WRITTEN:  # written but never verified: only verify
+                service.write(site_pr_id)
+            pr = service.verify(site_pr_id)
         except TransitionError as e:
             raise HTTPException(status_code=409, detail=str(e)) from e
+        if pr.status != SitePRStatus.VERIFIED:  # the read-back did not match, so this is not a success
+            raise HTTPException(
+                status_code=409, detail=f"{site_pr_id}: the read-back did not match; the Site PR is {pr.status.value}"
+            )
+        return pr
 
-    app.include_router(create_ui_router(service))
+    app.include_router(create_ui_router(service, verdicts_path or OUT / "verdicts.json"))
     return app

@@ -12,7 +12,7 @@ from amber_lens.ui.runner import OUT
 def build_app(out=OUT):
     out.mkdir(parents=True, exist_ok=True)  # the dashboard starts empty before the runner has ever run
     service = SitePRService(Ledger(out / "ledger.db"), MockRecordStore(out / "store.db"))
-    return create_app(service)
+    return create_app(service, out / "verdicts.json")
 
 
 if __name__ == "__main__":

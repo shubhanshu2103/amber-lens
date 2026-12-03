@@ -29,7 +29,7 @@ def client(tmp_path):
     for pid in ("sitepr-1", "sitepr-2"):
         svc.draft(make_pr(pid))
         svc.submit(pid)
-    return TestClient(create_app(svc))
+    return TestClient(create_app(svc, tmp_path / "verdicts.json"))
 
 
 def test_list_and_view(client):
@@ -80,3 +80,36 @@ def test_write_unknown_is_404(client):
 
 def test_the_dashboard_is_mounted(client):
     assert client.get("/ui").status_code == 200
+
+
+def _service(tmp_path, store):
+    svc = SitePRService(Ledger(tmp_path / "ledger.db"), store)
+    svc.draft(make_pr("sitepr-1"))
+    svc.submit("sitepr-1")
+    svc.approve("sitepr-1", "project manager")
+    return svc, TestClient(create_app(svc, tmp_path / "verdicts.json"))
+
+
+def test_a_second_write_is_409_and_applies_nothing_twice(tmp_path):
+    svc, c = _service(tmp_path, MockRecordStore(tmp_path / "store.db"))
+    assert c.post("/site-prs/sitepr-1/write").status_code == 200
+    assert c.post("/site-prs/sitepr-1/write").status_code == 409
+    assert [e.type for e in svc.ledger.events("sitepr-1")].count("written") == 1
+
+
+def test_a_read_back_mismatch_is_409_and_reopens(tmp_path):
+    class LosesTheWrite(MockRecordStore):
+        def read(self, record_kind, record_id, field):
+            return "stale"
+
+    svc, c = _service(tmp_path, LosesTheWrite(tmp_path / "store.db"))
+    r = c.post("/site-prs/sitepr-1/write")
+    assert r.status_code == 409 and "read-back did not match" in r.json()["detail"]
+    assert svc.get("sitepr-1").status.value == "reopened"
+
+
+def test_a_site_pr_left_written_is_verified_not_refused(tmp_path):
+    svc, c = _service(tmp_path, MockRecordStore(tmp_path / "store.db"))
+    svc.write("sitepr-1")  # the process died here, before verify
+    r = c.post("/site-prs/sitepr-1/write")
+    assert r.status_code == 200 and r.json()["status"] == "verified"
