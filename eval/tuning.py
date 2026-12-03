@@ -1,6 +1,7 @@
 """Tuning-set eval of our pipeline (#31): the real reader, the real records and the real checks, scored against labels.
 
-    python -m eval.tuning              # writes docs/EVAL_TUNING.md and prints the table
+    python -m eval.tuning                       # ours: writes docs/EVAL_TUNING.md
+    python -m eval.tuning --pipeline baseline   # the baseline (#30): writes docs/EVAL_TUNING_BASELINE.md
 
 Every labelled tuning photo that is on disk is read once (answers come from the on-disk vision cache when present),
 then checked in several scenarios. "clean" is the photo as it is, against the Project Alpha records. The others are
@@ -11,6 +12,12 @@ assuming there are none:
     wrong_rating     the approved submittal's voltage is changed to a value not on the plate -> substitution must DEVIATE
     unapproved       the submittal is still pending                                      -> pre-install must HOLD
     not_on_schedule  the model is missing from the schedule                              -> pre-install must not GO
+    no_po_line       the model has no PO line                                            -> pre-install must HOLD
+    approved_suffix  the records list the model without its last two characters, and the submittal approves those
+                     two as an allowed suffix: an approved variant                       -> both must GO
+
+Each scenario edits a copy of the record tables and loads it into a fresh store, so the baseline (eval/baseline.py)
+sees exactly the records our checks see.
 
 A photo on disk whose model is not in the records at all is scored once, as "not_in_records": neither check may GO.
 
@@ -22,6 +29,9 @@ opened: a row that points into them raises.
 
 from __future__ import annotations
 
+import copy
+import csv
+import json
 import subprocess
 import time
 from collections import Counter, defaultdict
@@ -29,6 +39,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from amber_lens.perception.dataset import ensure_not_heldout, load_tuning_labels
+from amber_lens.records.store import RecordStore
 from amber_lens.schemas import Observation, PerceptionResult, Verdict, VerdictCode
 from amber_lens.verdict.preinstall import check_pre_install
 from amber_lens.verdict.substitution import check_substitution
@@ -39,7 +50,7 @@ OUT = ROOT / "docs" / "EVAL_TUNING.md"
 
 GO, HOLD, DEV, CANT = VerdictCode.GO, VerdictCode.HOLD, VerdictCode.DEVIATES, VerdictCode.CANT_MATCH
 NOT_GO = frozenset(VerdictCode) - {GO}
-SCENARIOS = ("clean", "wrong_room", "wrong_rating", "unapproved", "not_on_schedule")
+SCENARIOS = ("clean", "wrong_room", "wrong_rating", "unapproved", "not_on_schedule", "no_po_line", "approved_suffix")
 # scenario -> check -> verdicts that count as right. A check missing here is not scored in that scenario.
 EXPECTED: dict[str, dict[str, frozenset[VerdictCode]]] = {
     "clean": {"pre_install": frozenset({GO}), "substitution": frozenset({GO})},
@@ -47,9 +58,10 @@ EXPECTED: dict[str, dict[str, frozenset[VerdictCode]]] = {
     "wrong_rating": {"substitution": frozenset({DEV})},
     "unapproved": {"pre_install": frozenset({HOLD}), "substitution": NOT_GO},
     "not_on_schedule": {"pre_install": NOT_GO},
+    "no_po_line": {"pre_install": frozenset({HOLD})},
+    "approved_suffix": {"pre_install": frozenset({GO}), "substitution": frozenset({GO})},
     "not_in_records": {"pre_install": NOT_GO, "substitution": NOT_GO},
 }
-PLANTED = ("wrong_room", "wrong_rating", "unapproved", "not_on_schedule")
 PLANTED_VOLTAGE = "600 V"
 
 
@@ -85,7 +97,9 @@ class Case:
 
     @property
     def why(self) -> str:
-        """The first check that failed or lacked data, in plain words."""
+        """The first check that failed or lacked data, in plain words (for the baseline: its own explanation)."""
+        if "baseline" in self.verdict.flags:
+            return self.verdict.explanation.replace("|", "/").replace("\n", " ")[:160]
         bad = [c for c in self.verdict.checks if c.passed is not True]
         if not bad:
             return "every check passed"
@@ -96,6 +110,7 @@ class Case:
 
 @dataclass
 class Report:
+    pipeline: str = "ours"
     cases: list[Case] = field(default_factory=list)
     photos: int = 0
     skipped: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))  # reason -> photo ids
@@ -118,42 +133,108 @@ class Report:
 
 # --------------------------------------------------------------------------- records with one thing planted
 
-
-class Planted:
-    """The real records with one synthetic change, made in memory. Everything else is passed through."""
-
-    def __init__(self, records, model: str, scenario: str):
-        self.records, self.model, self.scenario = records, model, scenario
-
-    def __getattr__(self, name):
-        return getattr(self.records, name)
-
-    def _mine(self, record_model: str) -> bool:
-        """Decided on the record the lookup found, not on the text read off the plate, so a reformatted read
-        (`M-3538`) that finds this model's record still gets the planted change."""
-        return _norm(record_model) == _norm(self.model)
-
-    def schedule_rows(self, model_number):
-        rows = self.records.schedule_rows(model_number)
-        if self.scenario == "not_on_schedule":
-            return [m for m in rows if not self._mine(m.item.model_number)]
-        return rows
-
-    def submittal_for_model(self, model_number):
-        m = self.records.submittal_for_model(model_number)
-        if m is None or not self._mine(m.item.model_number):
-            return m
-        if self.scenario == "unapproved":
-            return type(m)(m.item.model_copy(update={"status": "pending"}), m.match_type)
-        if self.scenario == "wrong_rating":
-            ratings = {**m.item.ratings, "voltage": PLANTED_VOLTAGE}
-            return type(m)(m.item.model_copy(update={"ratings": ratings}), m.match_type)
-        return m
+TABLES = ("po_lines", "submittals", "schedule", "rooms", "deliveries")
+Tables = dict[str, list[dict[str, str]]]
 
 
-def other_room(records, room: str) -> str:
-    rooms = sorted(r for r in records.room_tags() if r != room)
+def load_tables(folder: Path) -> Tables:
+    """The Project Alpha CSVs as rows of text, the form both the record store and the baseline prompt are built from."""
+    out: Tables = {}
+    for name in TABLES:
+        path = folder / f"{name}.csv"
+        if path.is_file():
+            with path.open(encoding="utf-8-sig", newline="") as f:
+                out[name] = list(csv.DictReader(f))
+    return out
+
+
+def store_from(tables: Tables) -> RecordStore:
+    """A fresh in-memory record store holding exactly these rows."""
+    store = RecordStore()
+    for name, rows in tables.items():
+        for row in rows:
+            cols = list(row)
+            store.db.execute(f"INSERT INTO {name} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
+                             [row[c] if row[c] not in (None, "") else None for c in cols])
+    store.db.commit()
+    return store
+
+
+def _split_tail(model: str, n: int = 2) -> tuple[str, str] | None:
+    """'GS 632-2 B34' -> ('GS 632-2 B', '34'): the model minus its last n letters or digits, and those characters."""
+    taken, i = "", len(model)
+    while i > 0 and len(taken) < n:
+        i -= 1
+        if model[i].isalnum():
+            taken = model[i] + taken
+    base = model[:i].rstrip(" -_/.")
+    return (base, taken) if len(taken) == n and len(_norm(base)) >= 2 else None
+
+
+def plant(tables: Tables, model: str, scenario: str) -> Tables | None:
+    """A copy of the tables with one synthetic change for `model` (matched on its normalised form), or None when the
+    records give nothing to plant (for example no voltage on the submittal)."""
+    t = copy.deepcopy(tables)
+    key = _norm(model)
+
+    def mine(row: dict) -> bool:
+        return _norm(row.get("model_number")) == key
+
+    subs = [r for r in t.get("submittals", []) if mine(r)]
+    if scenario in ("clean", "wrong_room"):
+        return t
+    if scenario == "wrong_rating":
+        ratings = [json.loads(r["ratings"] or "{}") for r in subs]
+        if not subs or not all("voltage" in x for x in ratings):
+            return None
+        for r, x in zip(subs, ratings, strict=True):
+            r["ratings"] = json.dumps({**x, "voltage": PLANTED_VOLTAGE})
+        return t
+    if scenario == "unapproved":
+        if not subs:
+            return None
+        for r in subs:
+            r["status"] = "pending"
+        return t
+    if scenario in ("not_on_schedule", "no_po_line"):
+        table = "schedule" if scenario == "not_on_schedule" else "po_lines"
+        t[table] = [r for r in t.get(table, []) if not mine(r)]
+        return t
+    if scenario == "approved_suffix":
+        split = _split_tail(model)
+        if split is None or not subs:
+            return None
+        base, tail = split
+        others = {_norm(r["model_number"]) for name in ("schedule", "po_lines", "submittals") for r in t.get(name, [])
+                  if not mine(r)}
+        if _norm(base) in others:
+            return None  # the shortened model would collide with another product
+        for name in ("schedule", "po_lines", "submittals"):
+            for r in t.get(name, []):
+                if mine(r):
+                    r["model_number"] = base
+        for r in subs:
+            r["allowed_suffixes"] = "|".join(x for x in (r.get("allowed_suffixes") or "").split("|") + [tail] if x)
+        return t
+    raise ValueError(f"unknown scenario {scenario!r}")
+
+
+def other_room(store, room: str) -> str:
+    rooms = sorted(r for r in store.room_tags() if r != room)
     return rooms[0] if rooms else f"NOT-{room}"
+
+
+# --------------------------------------------------------------------------- the pipelines
+
+
+class Ours:
+    """The real checks, on what our reader read."""
+
+    name = "ours"
+
+    def decide(self, photo: Path, perception: PerceptionResult, obs: Observation, store, tables: Tables) -> dict:
+        return {"pre_install": check_pre_install(obs, perception, store),
+                "substitution": check_substitution(obs, perception, store)}
 
 
 # --------------------------------------------------------------------------- the run
@@ -168,15 +249,17 @@ def _norm(s: str | None) -> str:
     return "".join(ch for ch in (s or "").upper() if ch.isalnum())
 
 
-def run(records, read=None, data: Path = DATA) -> Report:
-    """`read(photo_path, observation_id) -> PerceptionResult`; defaults to the real nameplate reader."""
+def run(tables: Tables, read=None, data: Path = DATA, pipeline=None) -> Report:
+    """`read(photo_path, observation_id) -> PerceptionResult`; defaults to the real nameplate reader.
+    `pipeline` defaults to ours; the baseline (eval/baseline.py) is scored on exactly the same cases."""
+    pipeline = pipeline or Ours()
     if read is None:
         from amber_lens.perception.reader import read_nameplate
 
         def read(path, oid):
             return read_nameplate(path, oid, tag_read_ok=True)
 
-    report = Report()
+    report = Report(pipeline=pipeline.name)
     started = time.perf_counter()
     cache = data.parent / ".cache" / "perception" / "vision"
     report.cache_entries = sum(1 for f in cache.rglob("*") if f.is_file()) if cache.is_dir() else None
@@ -185,6 +268,7 @@ def run(records, read=None, data: Path = DATA) -> Report:
     if verdicts:
         raise ValueError(f"true_verdict is set for {sorted(verdicts)}; the eval does not score it yet, so it refuses "
                          "rather than silently expecting GO")
+    base = store_from(tables)
     for photo_id, row in sorted(labels.items()):
         photo = data / "photos" / "tuning" / row.file_name
         ensure_not_heldout(photo)  # raises: a row pointing into the held-out set stops the run
@@ -202,28 +286,22 @@ def run(records, read=None, data: Path = DATA) -> Report:
         got = {_norm(v) for v in _identifiers(perception)}
         report.reads["not_read" if not got else "read_right" if _norm(model) in got else "read_wrong"] += 1
 
-        scheduled = records.schedule_rows(model)
+        scheduled = base.schedule_rows(model)
         if not scheduled:  # on disk, but the model is not in the records: nothing may GO
-            obs = _obs(photo_id, "not_in_records", None, photo, data)
-            for check, fn in (("pre_install", check_pre_install), ("substitution", check_substitution)):
-                report.cases.append(Case(photo_id, "not_in_records", check, expected("not_in_records", check),
-                                         fn(obs, perception, records), row.readable))
-            continue
-
-        room = scheduled[0].item.room_tag
-        record_model = scheduled[0].item.model_number
-        for scenario in SCENARIOS:
-            recs = records if scenario == "clean" else Planted(records, record_model, scenario)
-            if scenario == "wrong_rating":
-                sub = records.submittal_for_model(record_model)
-                if sub is None or "voltage" not in sub.item.ratings:
-                    continue  # nothing to plant
-            scan = other_room(records, room) if scenario == "wrong_room" else room
+            plan = [("not_in_records", tables, None)]
+        else:
+            room, record_model = scheduled[0].item.room_tag, scheduled[0].item.model_number
+            plan = [(s, plant(tables, record_model, s), other_room(base, room) if s == "wrong_room" else room)
+                    for s in SCENARIOS]
+        for scenario, planted, scan in plan:
+            if planted is None:
+                continue  # nothing to plant for this model
+            store = base if planted is tables else store_from(planted)
             obs = _obs(photo_id, scenario, scan, photo, data)
-            for check, fn in (("pre_install", check_pre_install), ("substitution", check_substitution)):
-                want = expected(scenario, check)
-                if want is not None:
-                    report.cases.append(Case(photo_id, scenario, check, want, fn(obs, perception, recs), row.readable))
+            wanted = {k: w for k in ("pre_install", "substitution") if (w := expected(scenario, k)) is not None}
+            got_verdicts = pipeline.decide(photo, perception, obs, store, planted)
+            for check, want in wanted.items():
+                report.cases.append(Case(photo_id, scenario, check, want, got_verdicts[check], row.readable))
     report.seconds = time.perf_counter() - started
     return report
 
@@ -235,8 +313,6 @@ def _obs(photo_id: str, scenario: str, room: str | None, photo: Path, data: Path
 
 def _true_verdicts(data: Path, labels) -> set[str]:
     """Tuning rows whose labels.csv `true_verdict` is filled in. Held-out rows are not read."""
-    import csv
-
     with open(data / "labels.csv", newline="", encoding="utf-8") as f:
         return {r["photo_id"].strip() for r in csv.DictReader(f)
                 if r["photo_id"].strip() in labels and (r.get("true_verdict") or "").strip()}
@@ -262,21 +338,37 @@ def _commit() -> str:
 
 
 def _cause(c: Case) -> str:
+    if "baseline" in c.verdict.flags:
+        return f"answered {c.verdict.verdict.value}"
     bad = next((k for k in c.verdict.checks if k.passed is not True), None)
     if bad is None:
         return "every check passed"
     return f"{bad.name}: {'failed' if bad.passed is False else 'no data'}"
 
 
+INTROS = {
+    "ours": ["Real reader, real Project Alpha records, real checks. Only the scenario mutations are synthetic (see",
+             "`eval/tuning.py`). Room scans are simulated. Labels are marked `human_checked` (#67). Counts, not rates:",
+             "the set is small."],
+    "baseline": ["One call per photo and scenario to the same vision model, given the photo, the scanned room and the",
+                 "full record tables (with the scenario's planted change), and asked for both verdicts. No format rules,",
+                 "no deterministic checks, no flag-not-guess (see `eval/baseline.py`). Scored on exactly the same cases",
+                 "as ours in `docs/EVAL_TUNING.md`. Room scans are simulated. Counts, not rates: the set is small."],
+}
+TITLES = {"ours": "our pipeline", "baseline": "baseline (one multimodal model, no rules)"}
+
 # Notes a person wrote after reading the misses. They are not regenerated: re-check them after any rerun.
 NOTES = [
-    "- **#60** readers agree but the field is marked DISPUTED. On the 30-photo run this is the largest cause: the model",
-    "  number is DISPUTED with vision and OCR reading exactly the same text on Linde, Lowara, Nord, Pedrollo, both",
-    "  Siemens and Toshiba, and only spacing apart on DP112 and Saro.",
-    "- **#61** plates with two rating sets (50/60 Hz, delta/wye) don't read voltage. Behind most substitution misses.",
-    "- **#62** `ReadField.reason` is never set, so the output can't say why a field wasn't read.",
+    "- **#60 (fixed in #68)** readers agreed but the model was DISPUTED because the label anchor didn't know labels real",
+    "  plates print (`3~Mot.`, multilingual `Type-Modèle-Typ`). Clean pre-install GO went from 10 to 12 of 26 with no new",
+    "  wrong GO. Still DISPUTED on purpose: plates that print no label next to the model (Nord, Toshiba, DP112), Linde",
+    "  (OCR's label box overlaps the value) and Lowara (its `Code` line is the article code, not the model).",
+    "- **#61** plates with two rating sets (50/60 Hz, delta/wye) don't read voltage. This is behind most substitution",
+    "  misses (`rating_voltage: no data` above) and needs row-aware reading. Accepting wye or range voltages was",
+    "  measured in #68 and added a wrong READ, so it is not in.",
     "- Three plates (Bosch, Carrier, Nissha) read another number off the plate as the identifier. None is in the records,",
-    "  so each came out CANT_MATCH, not GO. The four models not in the records are scored as must-not-GO, and none went.",
+    "  so each came out CANT_MATCH, not GO. A model cut off at a joiner is no longer READ (#69). The four models not in",
+    "  the records are scored as must-not-GO, and none went.",
 ]
 
 
@@ -295,11 +387,9 @@ def to_markdown(r: Report, when: str | None = None, commit: str | None = None) -
     causes = Counter(_cause(c) for c in r.cases if c.outcome not in ("correct", "abstained_ok"))
     skipped = "; ".join(f"{why}: {len(ids)}" for why, ids in sorted(r.skipped.items())) or "none"
     lines = [
-        "# Tuning-set eval: our pipeline",
+        f"# Tuning-set eval: {TITLES.get(r.pipeline, r.pipeline)}",
         "",
-        "Real reader, real Project Alpha records, real checks. Only the scenario mutations are synthetic (see",
-        "`eval/tuning.py`). Room scans are simulated. Labels are marked `human_checked` (#67). Counts, not rates: the",
-        "set is small.",
+        *INTROS.get(r.pipeline, INTROS["ours"]),
         "",
         f"- Run: {when or time.strftime('%Y-%m-%d %H:%M %Z')}, commit `{commit or _commit()}`.",
         (f"- Vision model: {', '.join(sorted(r.models)) or '-'}. Vision cache at start: "
@@ -329,10 +419,8 @@ def to_markdown(r: Report, when: str | None = None, commit: str | None = None) -
         "|---|---|",
         *[f"| {cause} | {n} |" for cause, n in causes.most_common()],
         "",
-        "## Notes from the failure review (hand-written, not regenerated: re-check after a rerun)",
-        "",
-        *NOTES,
-        "",
+        *((["## Notes from the failure review (hand-written, not regenerated: re-check after a rerun)", "", *NOTES, ""])
+          if r.pipeline == "ours" else []),
         "## Every miss and acceptable abstention",
         "",
         "| Photo | Scenario | Check | Expected | Got | Outcome | Why |",
@@ -346,12 +434,20 @@ def to_markdown(r: Report, when: str | None = None, commit: str | None = None) -
     return "\n".join(lines) + "\n"
 
 
-def main() -> None:
-    from amber_lens.records.store import RecordStore
+def main(argv: list[str] | None = None) -> None:
+    import argparse
 
-    report = run(RecordStore.from_csv_dir(DATA / "records"))
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--pipeline", choices=("ours", "baseline"), default="ours")
+    args = parser.parse_args(argv)
+    pipeline, out = Ours(), OUT
+    if args.pipeline == "baseline":
+        from eval.baseline import Baseline
+
+        pipeline, out = Baseline.from_settings(), OUT.with_name("EVAL_TUNING_BASELINE.md")
+    report = run(load_tables(DATA / "records"), pipeline=pipeline)
     text = to_markdown(report)
-    OUT.write_text(text, encoding="utf-8")
+    out.write_text(text, encoding="utf-8")
     print(text)
 
 
