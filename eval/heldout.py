@@ -17,15 +17,25 @@ import time
 from pathlib import Path
 
 from amber_lens.perception.cache import ResponseCache
-from amber_lens.perception.config import load_settings
 from amber_lens.perception.dataset import parse_label_rows
 from amber_lens.perception.groq import GroqVision
 from amber_lens.perception.reader import read_nameplate
 from amber_lens.perception.vision import VisionCall, VisionError, VisionPrompt
 from amber_lens.schemas import PerceptionResult
 from eval.baseline import Baseline
-from eval.tuning import DATA, ROOT, Case, Report, SCENARIOS, expected, load_tables, other_room, plant, store_from, \
-    to_markdown
+from eval.tuning import (
+    DATA,
+    ROOT,
+    SCENARIOS,
+    Case,
+    Report,
+    expected,
+    load_tables,
+    other_room,
+    plant,
+    store_from,
+    to_markdown,
+)
 
 HELDOUT = "heldout"
 OUT = ROOT / "docs" / "EVAL_HELDOUT.md"
