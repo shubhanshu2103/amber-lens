@@ -8,10 +8,12 @@ results, per the issue. Full per-pipeline detail (every miss, misses by cause) i
 
 - Run: 2026-12-03, commit `f35d483` (tag `rules-final`).
 - Photos scored: **15** of 15 held-out photos (11 labelled fully readable).
-- `rules-final` was tagged on this PR's branch, not yet on `main`, since the held-out run couldn't wait
-  for review; the squash-merge commit on `main` carries the same tree (verdict, records and reader logic
-  unchanged from `main` at merge time — only this PR's escape hatch and #73's unrelated capture-page fix
-  differ), confirmed in review.
+- `rules-final` points at commit `f35d483`, which was made on the branch of #74 (it adds the `allow_heldout`
+  switch the run needed) and is not an ancestor of `main`, because #74 was squash-merged. The verdict, records and
+  reader logic on `main` are the same as at that tag: the only differences are the `allow_heldout` lines and #73's
+  capture-page change (`git diff rules-final origin/main -- src/amber_lens/verdict src/amber_lens/records` is empty).
+- To rerun, `eval/heldout.py` reads its Groq keys from a path on the machine that ran it (`ENV_PATH`). Set that to your
+  own `.env` first. Do not rerun after seeing these results: they are the single frozen-rules run.
 
 ## Headline: ours vs. baseline
 

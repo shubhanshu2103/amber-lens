@@ -10,8 +10,10 @@ Project Alpha records in `data/records/`. Planted problems are synthetic, and ea
 2. `python -m amber_lens.ui.serve`, then open `http://127.0.0.1:8000/ui` in a 1440 px wide window, zoom 100%.
 3. A phone on the same wifi with the capture page (`uvicorn amber_lens.perception.capture:app --host 0.0.0.0`).
 4. Record a clean full take first and keep it as the backup (#34). Then retake scenes one by one if needed.
-5. Scene 2 ends in "Verified by read-back" only once `POST /site-prs/{id}/write` is in the API (#28). Until then,
-   stop at "Approved, waiting to be written" and say the write runs once and is read back.
+5. Scene 2 ends in "Verified by read-back": "Approve and write" calls `POST /site-prs/{id}/write` (#28, #77). Check the
+   badge reads Verified before you say it.
+6. Optional live shot: open https://amber-lens.onrender.com/live on the phone, enter the access code, and scan a
+   nameplate. Warm the free host first (open `/ui` a minute before). A typed room tag cannot return GO; only a QR counts.
 
 ## Script
 
@@ -34,6 +36,6 @@ an instruction, never reads a value from it, and the verdict is sent to a person
 
 ## Do not say
 
-- Accuracy percentages from the tuning set. Until labels are human-checked (#4), they are agreement counts.
-- "Verified" in scene 2 unless the write endpoint is in and the badge actually reads verified.
-- Any held-out number before #32 has run.
+- Accuracy percentages. Say counts: labels are human-checked, but the sets are small (30 tuning, 15 held-out).
+- "Verified" in scene 2 unless the badge actually reads verified.
+- Any held-out number other than the ones in `docs/RESULTS.md`, and never re-run the held-out set to improve them.
