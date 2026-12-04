@@ -105,6 +105,17 @@ def nameplate_bundles(store: RecordStore) -> list[dict]:
     return bundles
 
 
+def draft_site_pr(verdict: Verdict, store: RecordStore, service: SitePRService) -> None:
+    """A SHORT / OVER gate verdict drafts a Site PR, self-checked before it goes to review."""
+    if pr := draft_gate_site_pr(verdict, f"sitepr-{len(service.list()) + 1:04d}"):
+        pr = pr.model_copy(update={"impact": verdict.impact})
+        model = next(c.expected for c in verdict.checks if c.name == "model_matches_po")
+        service.draft(pr)
+        checked = self_check_claim(service, pr.site_pr_id, ItemRef(model_number=model), store)
+        if checked.status.value == "draft":
+            service.submit(pr.site_pr_id)
+
+
 def ticket_bundles(store: RecordStore, service: SitePRService) -> list[dict]:
     """Gate checks on the planted tickets; every SHORT / OVER drafts a Site PR, self-checked before review."""
     scans = [*TICKETS, RESCANNED]
@@ -116,13 +127,7 @@ def ticket_bundles(store: RecordStore, service: SitePRService) -> list[dict]:
         for verdict in check_gate(obs, perception, store):
             verdict = with_impact(verdict, store)
             bundles.append(_bundle(obs, perception, verdict, "synthetic: planted delivery ticket"))
-            if pr := draft_gate_site_pr(verdict, f"sitepr-{len(service.list()) + 1:04d}"):
-                pr = pr.model_copy(update={"impact": verdict.impact})
-                model = next(c.expected for c in verdict.checks if c.name == "model_matches_po")
-                service.draft(pr)
-                checked = self_check_claim(service, pr.site_pr_id, ItemRef(model_number=model), store)
-                if checked.status.value == "draft":
-                    service.submit(pr.site_pr_id)
+            draft_site_pr(verdict, store, service)
     return bundles
 
 

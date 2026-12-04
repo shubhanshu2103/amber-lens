@@ -1,0 +1,24 @@
+# Render blueprint for the public demo (New + > Blueprint, pick this repo). See deploy/README.md.
+services:
+  - type: web
+    name: amber-lens
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # no `sh -c "..."` wrapper: Render took the quoted string as one program name ("not found", exit 127).
+    # 10000 is the port Render expects by default.
+    dockerCommand: /usr/local/bin/python -m uvicorn --factory amber_lens.ui.demo:build_app --host 0.0.0.0 --port 10000
+    plan: free # the OCR models want about 512 MB; if a scan runs out of memory, switch to starter
+    healthCheckPath: /ui
+    envVars:
+      - key: VISION_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: VISION_FALLBACK
+        value: none
+      - key: GROQ_API_KEY # a secret: paste it in the Render dashboard, never here
+        sync: false
+      - key: AMBER_ACCESS_CODE # Render makes one; read it in the dashboard and share it only with people who should scan
+        generateValue: true
+      - key: AMBER_SCAN_LIMIT
+        value: "20"

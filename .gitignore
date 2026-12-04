@@ -9,3 +9,6 @@ __pycache__/
 # Raw captures stay out of git; only curated, people-free photos go in data/photos/
 captures/
 .cache/
+
+# the hosted demo starts from these two (deploy/make_snapshot.py)
+!demo/snapshot/*.db

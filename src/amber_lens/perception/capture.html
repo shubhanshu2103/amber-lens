@@ -92,7 +92,8 @@ document.getElementById("send").addEventListener("click", async function () {
   };
   var response;
   try {
-    response = await fetch("/api/observations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    response = await fetch(window.CAPTURE_URL || "/api/observations", { method: "POST", body: JSON.stringify(body),
+      headers: Object.assign({ "Content-Type": "application/json" }, window.extraHeaders ? window.extraHeaders() : {}) });
   } catch (e) {
     show("Could not reach the laptop. Check that you are on the site wifi.", true);
     return;
@@ -105,7 +106,7 @@ document.getElementById("send").addEventListener("click", async function () {
     return;
   }
   var o = data.observation;
-  show("Saved ✓ · " + (o.room_tag ? "Room " + o.room_tag : "No room tag") + " · " + o.observation_id, false);
+  show("Saved ✓ · " + (o.room_tag ? "Room " + o.room_tag : "No room tag") + " · " + o.observation_id + (window.afterSave ? window.afterSave(data) : ""), false);
 });
 </script>
 </body>
