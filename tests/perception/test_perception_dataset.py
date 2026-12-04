@@ -59,6 +59,13 @@ def test_heldout_paths_are_refused() -> None:
     ensure_not_heldout(Path("data/photos/tuning/x.jpg"))
 
 
+def test_heldout_paths_are_refused_unless_allowed() -> None:
+    """The one escape hatch (#32's single frozen-rules run) is opt-in; the default stays a refusal."""
+    with pytest.raises(DatasetError, match="held-out"):
+        ensure_not_heldout(Path("data/photos/heldout/x.jpg"), allow=False)
+    ensure_not_heldout(Path("data/photos/heldout/x.jpg"), allow=True)
+
+
 def test_tuning_photo_path(tmp_path: Path) -> None:
     data_dir = _data_dir(tmp_path)
     row = load_tuning_labels(data_dir)["fx_01"]
