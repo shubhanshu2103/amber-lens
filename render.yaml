@@ -4,7 +4,8 @@ services:
     name: amber-lens
     runtime: docker
     dockerfilePath: ./Dockerfile
-    dockerCommand: sh -c "uvicorn --factory amber_lens.ui.demo:build_app --host 0.0.0.0 --port ${PORT:-8000}"
+    # absolute path: Render starts the container with a PATH that lacks /usr/local/bin ("uvicorn: not found", exit 127)
+    dockerCommand: sh -c "/usr/local/bin/python -m uvicorn --factory amber_lens.ui.demo:build_app --host 0.0.0.0 --port ${PORT:-8000}"
     plan: free # the OCR models want about 512 MB; if a scan runs out of memory, switch to starter
     healthCheckPath: /ui
     envVars:
