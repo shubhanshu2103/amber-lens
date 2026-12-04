@@ -3,7 +3,7 @@ export const URLS = {
   sitePrs: () => "/site-prs",
   approve: (id) => `/site-prs/${id}/approve`,
   reject: (id) => `/site-prs/${id}/reject`,
-  write: null, // POST /site-prs/{id}/write is not in the API yet; an approval then waits to be written
+  write: (id) => `/site-prs/${id}/write`, // writes once, then reads back; a mismatch comes back as 409
   verdicts: () => "/ui/data/verdicts",
   events: () => "/ui/data/events",
   records: (table) => `/ui/data/records/${table}`,

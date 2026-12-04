@@ -145,10 +145,15 @@ def test_a_refusal_reaches_the_page_with_its_reason(client):
     assert "data.detail" in api_js  # the page shows the API's reason, not just the status
 
 
-def test_no_write_is_faked_until_the_api_has_one():
-    static = Path(ui_router.__file__).parent / "static"
-    assert "write: null" in (static / "api.js").read_text("utf-8")
-    assert "Approved, waiting to be written." in (static / "app.js").read_text("utf-8")
+def test_approve_and_write_uses_the_api_write_endpoint_and_ends_verified(client):
+    api_js = (Path(ui_router.__file__).parent / "static" / "api.js").read_text("utf-8")
+    assert "write: (id) => `/site-prs/${id}/write`" in api_js
+    # what "Approve and write" does: approve as the project manager, then the write URL above
+    assert client.post("/site-prs/sitepr-0001/approve", json={"reviewer_role": "project manager"}).status_code == 200
+    r = client.post("/site-prs/sitepr-0001/write", json={})
+    assert r.status_code == 200 and r.json()["status"] == "verified"
+    types = [e["type"] for e in client.get("/ui/data/site-prs/sitepr-0001/events").json()]
+    assert types[-3:] == ["approved", "written", "verified"]
 
 
 def test_history_comes_from_the_ledger_the_api_writes(client):
