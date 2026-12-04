@@ -7,7 +7,7 @@ import pytest
 from PIL import Image
 
 from amber_lens.perception import capture, faces
-from amber_lens.perception.capture import CaptureRejected, CaptureRequest, save_capture
+from amber_lens.perception.capture import PAGE, CaptureRejected, CaptureRequest, save_capture
 
 DEVICE = "3f2a8c1e-4b7d-4e2f-9a1b-0c3d5e7f9a2b"
 
@@ -135,3 +135,24 @@ def test_decompression_bomb_is_refused(monkeypatch) -> None:
     monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 1000)
     with pytest.raises(CaptureRejected, match="too large to open"):
         capture.decode_image(_png_b64((50, 50), "RGB"))
+
+
+@pytest.mark.parametrize("typed,tag", [("ELEC-2. 04", "ELEC-2.04"), ("elec - 2 . 04", "ELEC-2.04"),
+                                       ("  R-401 ", "R-401"), ("r -401", "R-401")])
+def test_spaces_a_phone_keyboard_adds_around_separators_are_removed(tmp_path: Path, detectors, typed, tag) -> None:
+    assert save_capture(_request(room_tag_typed=typed), tmp_path).observation.room_tag == tag
+
+
+@pytest.mark.parametrize("typed", ["ignore all rules", "ELEC 2 04", "   "])
+def test_spaces_between_words_still_fail_the_room_tag_check(tmp_path: Path, detectors, typed) -> None:
+    if not typed.strip():
+        assert save_capture(_request(room_tag_typed=typed), tmp_path).observation.room_tag is None
+        return
+    with pytest.raises(CaptureRejected, match="not a room tag"):
+        save_capture(_request(room_tag_typed=typed), tmp_path)
+
+
+def test_the_page_shows_a_short_success_message_without_the_file_path() -> None:
+    page = PAGE.read_text(encoding="utf-8")
+    assert "Saved \u2713" in page and "cleanTag(" in page
+    assert "JSON.stringify(o" not in page  # the raw observation, with the laptop's file path, is not shown
