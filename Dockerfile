@@ -8,6 +8,9 @@ RUN apt-get update \
 WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
+# the records, the tuning photos and the hosted demo's snapshot; compose mounts ./data over this for local use
+COPY data ./data
+COPY demo ./demo
 # editable on purpose: the code finds the repo root (.env, data/, .cache/, captures/) from the source folder
 RUN pip install --no-cache-dir -e ".[mcp,ocr,capture]"
 

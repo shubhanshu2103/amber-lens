@@ -7,3 +7,7 @@ __pycache__
 *.pyc
 .pytest_cache
 .ruff_cache
+
+# the held-out photos are never needed to run the app, and stay out of the image
+data/photos/heldout
+.env
