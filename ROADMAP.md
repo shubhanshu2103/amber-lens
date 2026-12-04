@@ -1,5 +1,7 @@
 # Roadmap
 
+**Status on Dec 4:** everything below is done except the demo video (#34), the slides, the two-rating-set reader gap (#61) and the Devpost submission (#36). #2 (mentor hours) and #5 (team photos and datasheets) were dropped. See [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md).
+
 One straight run from Nov 21 to Dec 4. Each phase ends with something that actually runs, not a status update. If a phase slips we cut scope (bottom of this file), we don't move the submission date.
 
 Issues are grouped under GitHub milestones with the same names.

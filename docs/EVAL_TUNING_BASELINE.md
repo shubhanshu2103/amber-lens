@@ -33,5 +33,6 @@ labelled hard to read.
 - On clean photos the baseline decides far more often (37 of 50 correct vs our 13 of 50), but it also makes **5 wrong
   calls** (a HOLD or DEVIATES on a correct item), where ours makes **0**: ours sends what it can't confirm to a person.
 - Neither system says GO for a model that isn't in the records.
-- Whether the baseline says GO on planted problems (wrong room, wrong rating, unapproved, off the schedule) is the
-  question this partial run cannot answer yet.
+- Whether the baseline says GO on planted problems (wrong room, wrong rating, unapproved, off the schedule) is not
+  answered by this partial run. The held-out run answers it: the baseline gave 18 wrong GOs of 142 against our 0
+  (`docs/RESULTS.md`).

@@ -8,7 +8,8 @@ number with no source does not go on a slide.
 ## 1. Title
 
 - Amber Lens: phone-camera checks that end in a reviewable Site PR, not a guess.
-- Kaya AI Grand Challenge Ed. 2, Track 02 (Contextual Intelligence), Students division. Team names.
+- Kaya AI Grand Challenge Ed. 2, Track 02 (Contextual Intelligence), Students division. Shubhanshu Dubey, Vrushali Nanavati,
+  Koushik Mishra, Vikas.
 
 ## 2. The problem
 
@@ -53,11 +54,12 @@ number with no source does not go on a slide.
 ## 7. Results vs the baseline
 
 - Lead with wrong GOs, then GO coverage, ours vs the baseline (#30), held-out set, counts not rates.
-- Source: `docs/RESULTS.md` after the single held-out run (#32). Copy the table unchanged. Until then this slide stays
-  empty; do not fill it from the tuning set.
-- Reader on the tuning photos, for the notes only (`docs/perception_eval_tuning.md`): 11 photos, 13 of 33 key values
-  READ and correct, 0 key wrong READs, 4.5 s and $0.0022 per check at list price. These are agreement with the labels
-  until they are human-checked (#4).
+- Source: `docs/RESULTS.md`, the single held-out run (#32). Copy the table unchanged: wrong GOs **0 of 142 (ours) vs 18
+  of 142 (baseline)**; clean GO pre-install 3 of 14 vs 11 of 14; substitution 0 of 14 vs 10 of 14; wrong ratings
+  caught 0 of 14 vs 4 of 14. Say the 7-case prompt caveat on the slide notes (11 vs 0 without them).
+- Tuning set, ours (`docs/EVAL_TUNING.md`): 0 wrong GOs of 267, clean GO pre-install 12 of 26.
+- Reader on the tuning photos, for the notes only (`docs/perception_eval_tuning.md`): 30 human-checked photos, 27 of 83
+  key values READ and correct, 6.3 s and $0.0024 per check at list price.
 
 ## 8. Demo stills
 
@@ -68,5 +70,5 @@ number with no source does not go on a slide.
 
 - Next: read plates that print two rating sets (#61); real room QR scans on site; write approved Site PRs through
   Amber's own records API.
-- Limits: the records are synthetic (Project Alpha), room scans in the demo are simulated, labels are being
-  human-checked, and a GO means "this model, in this room, approved", not "this serial-numbered unit".
+- Limits: the records are synthetic (Project Alpha), room scans in the demo are simulated, labels are
+  human-checked by one person, and a GO means "this model, in this room, approved", not "this serial-numbered unit".

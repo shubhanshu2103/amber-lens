@@ -1,47 +1,56 @@
 # Dataset sources
 
-`labels.csv` is the row-level source of truth. Its `source_url` and `image_url`
-columns identify the original page and, when available, a direct image URL.
-Unlicensed source images are not included in this repository.
+`labels.csv` is the row-level source of truth. Its `source_url` and `image_url` columns identify the original page and,
+when available, a direct image URL.
 
-The CSV contains 42 rows: 37 source-plate photos (35 `yes`, 2 `partial`) and
-5 unreadable blur test rows. The committed image set contains only the 8
-Hugging Face photos marked MIT and their 3 MIT blur augmentations. No team
-phone-photo rows were identified in the supplied CSV.
+## What is in the repository
 
-Every row has a `license` value. `unknown` means redistribution rights were
-not established; those rows are URL/metadata references only, and their source
-photos are not included in this repository.
+- **45 rows**, one per photo: 30 `tuning` and 15 `heldout`, split by model. All 45 are
+  `human_checked=yes`: Vikas checked each label against its photo (#67, #70). Readability: 38 `yes`, 2 `partial`, 5 `no`
+  (the blurred test photos).
+- **All 45 photos are committed** under `photos/tuning/` and `photos/heldout/`, so the evaluation can be rerun.
+- **Licences are uneven.** 11 rows are MIT-licensed (a Hugging Face dataset and blur augmentations of it). The other
+  34 have **no redistribution licence recorded**: they are public listing and forum photos kept for evaluation
+  only, with the original page in `source_url`. We do not claim rights to them. The repository licence (MIT) covers the
+  code, not these photos. If a rights holder asks, remove the row's photo and keep its metadata.
+- **No photos of people.** Nameplates, labels and tickets only.
+- The `true_verdict` and `planted_problem` columns are intentionally empty: planted problems are applied to in-memory
+  copies of the records by `eval/tuning.py`, never written here, and the harness refuses a filled `true_verdict`.
 
-| Source in `labels.csv` | Rows | Split | Use and image rights |
-| --- | ---: | --- | --- |
-| Hugging Face: `sergiudanstan/motor-nameplate` | 8 | tuning | MIT as recorded in the supplied CSV; photos included under `photos/tuning/`. |
-| Hugging Face synthetic blur augmentation | 3 | tuning | MIT as recorded in the supplied CSV; blurred photos included under `photos/tuning/`. |
-| Team synthetic blur augmentation | 2 | heldout | Derived from unlicensed HOS BV and iBid photos; not included in the repository. |
-| 100Outlets listing | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| ABF Store listing | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| Axxa CNC listing | 1 | heldout | No redistribution licence recorded; URL/metadata only. |
-| BidSpotter / Aaron Equipment | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| BidSpotter / New Mill Capital | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| BidSpotter listing | 1 | heldout | No redistribution licence recorded; URL/metadata only. |
-| Bolha listing | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| Byggahus forum | 1 | heldout | No redistribution licence recorded; URL/metadata only. |
-| CAE Online listing | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| CSDG equipment listing | 2 | tuning, heldout | No redistribution licence recorded; URL/metadata only. |
-| Dawid Gwóźdź machinery listing | 1 | heldout | No redistribution licence recorded; URL/metadata only. |
-| F-Uchiyama equipment listing | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| HOS BV listing | 3 | tuning, heldout | No redistribution licence recorded; URL/metadata only. |
-| HOS BV product sheet (PDF page 2) | 1 | heldout | No redistribution licence recorded; URL/metadata only. |
-| iBid Machinery listing | 1 | heldout | No redistribution licence recorded; URL/metadata only. |
-| MT24 equipment listing | 2 | tuning, heldout | No redistribution licence recorded; URL/metadata only. |
-| OLX seller listing | 2 | tuning | No redistribution licence recorded; URL/metadata only. |
-| Platinum International | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| Ricardo listing | 1 | heldout | No redistribution licence recorded; URL/metadata only. |
-| SB Industrial Supply | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| Shop.app / Bullseye Industrial Sales | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| W Power Products listing | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
-| Yahoo! Auctions Japan | 1 | heldout | No redistribution licence recorded; URL/metadata only. |
-| Yahoo! Shopping Japan | 1 | tuning | No redistribution licence recorded; URL/metadata only. |
+Direct image URLs are filled in where they were verified. Some rows have only a page URL; their `image_url` stays blank
+rather than holding an unverified link.
 
-Direct image URLs are populated where they were verified. Some rows have only a
-page URL; their `image_url` remains blank rather than using an unverified link.
+## Sources
+
+| Source in `labels.csv` | Rows | Split | Licence in `labels.csv` | Notes |
+| --- | ---: | --- | --- | --- |
+| Hugging Face: sergiudanstan/motor-nameplate | 8 | tuning | MIT | MIT, as recorded in `labels.csv`. |
+| HOS BV listing | 3 | heldout | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Hugging Face: sergiudanstan/motor-nameplate (synthetic blur augmentation) | 3 | tuning | MIT | MIT, as recorded in `labels.csv`. |
+| CSDG equipment listing | 2 | heldout, tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| MT24 equipment listing | 2 | heldout, tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| OLX seller listing | 2 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Team synthetic blur augmentation | 2 | heldout | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| 100Outlets listing | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| ABF Store listing | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Axxa CNC listing | 1 | heldout | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| BidSpotter / Aaron Equipment | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| BidSpotter / New Mill Capital | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| BidSpotter listing | 1 | heldout | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Bolha listing | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Byggahus forum | 1 | heldout | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| CAE Online listing | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Dawid Gwóźdź machinery listing | 1 | heldout | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Ersatzteilshop | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| F-Uchiyama equipment listing | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| HOS BV product sheet (PDF page 2) | 1 | heldout | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Hong Kong EMSD M&V report | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Platinum International | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Ricardo listing | 1 | heldout | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| SB Industrial Supply | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Shop.app / Bullseye Industrial Sales | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| TruckScout24 listing | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| W Power Products listing | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Yahoo! Auctions Japan | 1 | heldout | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| Yahoo! Shopping Japan | 1 | tuning | none recorded | No redistribution licence recorded; see the row's `source_url`. |
+| iBid Machinery listing | 1 | heldout | none recorded | No redistribution licence recorded; see the row's `source_url`. |
