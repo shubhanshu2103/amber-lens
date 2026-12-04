@@ -216,11 +216,12 @@ def _decide_nameplate(raw_text: str, evidence: OcrEvidence, photo_ref: str):
 def read_document(
     photo_path: Path, prompt: VisionPrompt, decide: Decider, observation_id: str | None = None,
     tag_read_ok: bool = False, *, vision: VisionReader | None = None, ocr: OcrRunner = run_rapidocr_and_tesseract,
-    settings: Settings | None = None, fallback: VisionReader | None = None,
+    settings: Settings | None = None, fallback: VisionReader | None = None, allow_heldout: bool = False,
 ) -> NameplateRun:
-    """Shared core: photo checks, one vision call, OCR evidence, the kind's field decisions, flagged lines."""
+    """Shared core: photo checks, one vision call, OCR evidence, the kind's field decisions, flagged lines.
+    `allow_heldout` is only for #32's single frozen-rules held-out run; every other caller leaves it False."""
     photo_path = Path(photo_path)
-    ensure_not_heldout(photo_path)
+    ensure_not_heldout(photo_path, allow=allow_heldout)
     if not photo_path.is_file():
         raise PerceptionError(f"photo not found: {photo_path}")
     from amber_lens.perception.providers import default_vision, fallback_vision, read_with_fallback

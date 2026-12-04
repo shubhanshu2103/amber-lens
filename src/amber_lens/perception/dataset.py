@@ -82,9 +82,10 @@ def load_tuning_labels(data_dir: Path) -> dict[str, LabelRow]:
     return {row.photo_id: row for row in rows if row.split == TUNING}
 
 
-def ensure_not_heldout(path: Path) -> None:
-    """Raise before any held-out path can be opened."""
-    if any(part.casefold() == "heldout" for part in path.parts):
+def ensure_not_heldout(path: Path, allow: bool = False) -> None:
+    """Raise before any held-out path can be opened, unless `allow` is explicitly set (#32's single frozen-rules
+    held-out run is the only intended caller; every other caller must leave this at its default)."""
+    if not allow and any(part.casefold() == "heldout" for part in path.parts):
         raise DatasetError(f"refusing to touch a held-out path: {path}")
 
 
