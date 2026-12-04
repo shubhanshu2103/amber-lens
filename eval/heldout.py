@@ -12,11 +12,12 @@ Several Groq keys are rotated across calls (each account has its own daily token
 
 from __future__ import annotations
 
-import re
+import os
 import time
 from pathlib import Path
 
 from amber_lens.perception.cache import ResponseCache
+from amber_lens.perception.config import load_settings
 from amber_lens.perception.dataset import parse_label_rows
 from amber_lens.perception.groq import GroqVision
 from amber_lens.perception.reader import read_nameplate
@@ -39,21 +40,17 @@ from eval.tuning import (
 
 HELDOUT = "heldout"
 OUT = ROOT / "docs" / "EVAL_HELDOUT.md"
-# This script was run from a separate worktree without its own .env, hence the absolute path to the main
-# checkout's. A key already at its daily cap is dropped automatically by RotatingGroq, so the full list below
-# is safe to keep even on a day when some of them have no headroom left.
-ENV_PATH = Path(r"D:\kayaAI\amber-lens\.env")
-KEY_NAMES = ["GROQ_API_KEY_rk", "GROQ_API_KEY_vk", "GROQ_API_KEY_mota", "GROQ_API_KEY_mota2", "GROQ_API_KEY_dish"]
 MODEL = "qwen/qwen3.8-27b"
 
 
-def _load_env_keys(path: Path, names: list[str]) -> list[str]:
-    text = path.read_text(encoding="utf-8")
-    env = dict(m.groups() for m in re.finditer(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$", text, re.MULTILINE))
-    missing = [n for n in names if not env.get(n)]
-    if missing:
-        raise RuntimeError(f"missing keys in {path}: {missing}")
-    return [env[n] for n in names]
+def _load_keys() -> list[str]:
+    """GROQ_API_KEYS (comma-separated, for rotating several accounts' free-tier daily budgets) from the process
+    environment, falling back to the repo's own single GROQ_API_KEY (.env or environment, via load_settings).
+    A key already at its daily cap is dropped automatically by RotatingGroq, so listing several here is always
+    safe, even on a day when some of them have no headroom left."""
+    raw = os.environ.get("GROQ_API_KEYS", "")
+    keys = [k.strip() for k in raw.split(",") if k.strip()]
+    return keys or [load_settings().groq_api_key]
 
 
 class RotatingGroq:
@@ -198,7 +195,7 @@ def _heldout_markdown(report: Report) -> str:
 
 
 def main() -> None:
-    keys = _load_env_keys(ENV_PATH, KEY_NAMES)
+    keys = _load_keys()
     cache_root = ROOT / ".cache" / "perception" / "heldout"
     tables = load_tables(DATA / "records")
     for pipeline_name in ("ours", "baseline"):

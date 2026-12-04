@@ -8,6 +8,10 @@ results, per the issue. Full per-pipeline detail (every miss, misses by cause) i
 
 - Run: 2026-12-03, commit `f35d483` (tag `rules-final`).
 - Photos scored: **15** of 15 held-out photos (11 labelled fully readable).
+- `rules-final` was tagged on this PR's branch, not yet on `main`, since the held-out run couldn't wait
+  for review; the squash-merge commit on `main` carries the same tree (verdict, records and reader logic
+  unchanged from `main` at merge time — only this PR's escape hatch and #73's unrelated capture-page fix
+  differ), confirmed in review.
 
 ## Headline: ours vs. baseline
 
@@ -32,6 +36,12 @@ flag-not-guess — covers more ground (11/14 and 10/14 clean GOs) but gets **18 
   equipment in the wrong place.
 - 8 of 14 planted wrong-rating cases answered GO instead of DEVIATES.
 - 7 of 14 pending-submittal (`unapproved`) cases answered GO instead of HOLD/not-GO.
+
+**On that last 7:** our substitution check requires an approved submittal; the baseline's prompt says
+"approved submittal" but never spells out that a pending one means CANT_MATCH, so those 7 may be partly a
+prompt-wording gap rather than a pure reasoning failure. Without them, the baseline is still **11 wrong
+GOs vs. 0** (8 wrong ratings, plus 3 pre-install: wrong room, unapproved, no PO line) — quoting 18 here
+with this note, rather than silently dropping the 7, so the comparison can't be read as a stacked prompt.
 
 This is the trust-rule bet the project is built on (`GO needs every check sourced`, `flag, never guess`)
 paying off on data neither pipeline tuned against.
