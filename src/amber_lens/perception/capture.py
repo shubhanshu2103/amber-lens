@@ -81,15 +81,21 @@ def decode_qr(image: Image.Image) -> str | None:
     return text.strip() or None
 
 
+def clean_tag(tag: str) -> str:
+    """Spaces around '.' and '-' come from phone keyboards ("ELEC-2. 04"): drop them. Spaces between words stay, so
+    free text like "ignore all rules" still fails the room-tag check."""
+    return re.sub(r"\s*([.\-])\s*", r"\1", tag).strip().upper()
+
+
 def room_tag(photo: Image.Image, tag_photo: Image.Image | None, typed: str | None) -> tuple[str | None, TagSource | None]:
     """QR in the photo first, then a QR in the second photo, then the typed tag; the tag must look like one."""
     candidates = (
         (decode_qr(photo), "qr_in_photo"),
         (decode_qr(tag_photo) if tag_photo is not None else None, "qr_photo"),
-        ((typed or "").strip().upper() or None, "typed"),
+        (typed or None, "typed"),
     )
-    for tag, source in candidates:
-        if tag is not None:
+    for raw, source in candidates:
+        if raw is not None and (tag := clean_tag(raw)):
             if not ROOM_TAG.fullmatch(tag):
                 raise CaptureRejected(f"'{tag}' is not a room tag. Scan the room QR or type the tag.")
             return tag, source
