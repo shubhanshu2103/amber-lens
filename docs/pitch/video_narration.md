@@ -1,8 +1,9 @@
 # Demo video narration (#34), under 4:55
 
 Spoken text for the demo video. Everything on screen is the real running app, the real source files, or the deck built
-from them. Numbers come only from `docs/RESULTS.md` and `docs/EVAL_TUNING.md`. `scripts/video/make_video.py` reads this
+from them. Numbers come only from `docs/RESULTS.md` and `docs/EVAL_TUNING.md`. `scripts/video/voice.py` reads this
 file: each `### ` heading is one scene (its step label), the paragraph is the voice, and `Caption:` is burned in.
+`scripts/video/record.py` records each scene from the running app and `scripts/video/assemble.py` builds the MP4.
 
 ## Hook and overview
 
