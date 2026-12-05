@@ -92,7 +92,7 @@ model off the schedule, no PO line, approved suffix). The nameplates are real; t
 | **Wrong GOs** | **0** of 142 | **18** of 142 |
 | Clean GO, pre-install | 3 of 14 | 11 of 14 |
 | Clean GO, substitution | 0 of 14 | 10 of 14 |
-| Planted wrong ratings caught (DEVIATES) | 0 of 14 (3 to a person) | 4 of 14 |
+| Planted wrong ratings caught (DEVIATES) | 0 of 14 (3 to a person) | 4 of 14 (2 to a person) |
 
 7 of the baseline's 18 are pending-submittal cases that its prompt may have worded too loosely; without them it is still
 11 wrong GOs against our 0. The baseline's wrong GOs include a wrong-room item and 8 of 14 wrong ratings answered GO.

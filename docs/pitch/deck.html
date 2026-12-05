@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Amber Lens: pitch deck</title>
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+:root { --ink: #1F2A2C; --soft: #46565A; --paper: #EEF2F0; --card: #FBFCFB; --side: #1E3B3F; --mist: #C9DEDB; --amber: #F2A900;
+  --go: #0E7A4F; --hold: #B93C0B; --dev: #6D28D9; --qty: #9A5B00; --cant: #4B5563;
+  --text: "Inter", "Segoe UI", system-ui, sans-serif; --head: "Space Grotesk", "Segoe UI Semibold", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 28px/1.4 var(--text); color: var(--ink); }
+h1, h2, h3, p, ul { margin: 0; }
+section { width: 1920px; height: 1080px; padding: 110px 128px 120px; background: var(--paper); position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 40px; break-after: page; }
+section:last-child { break-after: auto; }
+section.dark { background: var(--side); color: #F4F7F6; }
+.eyebrow { font: 600 24px var(--text); letter-spacing: 2px; text-transform: uppercase; color: var(--side); }
+.dark .eyebrow { color: var(--amber); }
+h1 { font: 700 112px/1.05 var(--head); }
+h2 { font: 700 64px/1.1 var(--head); max-width: 1600px; }
+.lead { font-size: 34px; color: var(--soft); max-width: 1550px; }
+.dark .lead { color: var(--mist); }
+.row { display: flex; gap: 32px; align-items: stretch; }
+.card { flex: 1; background: var(--card); border-radius: 24px; padding: 36px; box-shadow: 0 2px 12px rgba(30, 59, 63, .08); }
+.dark .card { background: #264A4F; }
+.card h3 { font: 600 34px var(--head); margin-bottom: 12px; }
+.card p { font-size: 27px; color: var(--soft); }
+.dark .card p { color: var(--mist); }
+.chip { display: inline-block; font: 700 26px var(--text); color: #FBFCFB; padding: 6px 22px; border-radius: 999px; }
+.go { background: var(--go); } .hold { background: var(--hold); } .dev { background: var(--dev); } .qty { background: var(--qty); } .cant { background: var(--cant); }
+.mono { font-family: var(--mono); }
+.shot { border-radius: 16px; box-shadow: 0 4px 24px rgba(30, 59, 63, .18); object-fit: contain; background: #FBFCFB; }
+table { border-collapse: collapse; font-size: 30px; }
+th { text-align: left; font-weight: 600; color: var(--soft); padding: 14px 28px; border-bottom: 2px solid #C8D3CF; }
+td { padding: 16px 28px; border-bottom: 1px solid #D6DFDB; }
+.card .big { font: 700 96px/1 var(--head); color: var(--side); margin-bottom: 14px; }
+.source { position: absolute; left: 128px; bottom: 52px; font-size: 22px; color: var(--soft); }
+.dark .source { color: var(--mist); }
+.dot { width: 34px; height: 34px; border-radius: 50%; background: var(--amber); display: inline-block; vertical-align: middle; margin-right: 18px; }
+</style>
+</head>
+<body>
+
+<section class="dark" style="justify-content:center">
+  <p class="eyebrow"><span class="dot"></span>Kaya AI Grand Challenge · Edition 2 · Track 02 · Students</p>
+  <h1>Amber Lens</h1>
+  <p class="lead" style="font-size:44px">Phone-camera checks on a construction site that end in a reviewable Site PR, not a guess.</p>
+  <p class="lead">Shubhanshu Dubey · Vrushali Nanavati · Koushik Mishra · Vikas</p>
+</section>
+
+<section>
+  <p class="eyebrow">The problem</p>
+  <h2>Hundreds of small checks a day, made from memory and phone calls</h2>
+  <div class="row">
+    <div class="card"><h3>Is it the approved model?</h3><p>A motor of the right family but a different voltage looks fine by eye.</p></div>
+    <div class="card"><h3>Is it in the right room?</h3><p>The right unit, bolted into a room it was never scheduled for.</p></div>
+    <div class="card"><h3>Did all of it arrive?</h3><p>A ticket signed at the gate, short against the PO line.</p></div>
+  </div>
+  <p class="lead">The answer already sits in the records: POs, approved submittals, the equipment schedule. Nobody on site can reach it in the ten seconds they have.</p>
+</section>
+
+<section>
+  <p class="eyebrow">What it does</p>
+  <div class="row" style="gap:64px">
+    <div style="flex:1.4;display:flex;flex-direction:column;gap:34px">
+      <h2>A photo and a room tag in, a verdict with its evidence out</h2>
+      <div class="card"><h3>Three checks</h3><p><b>Substitution:</b> nameplate vs the approved submittal. <b>Gate:</b> ticket vs what the PO line still expects. <b>Pre-install:</b> nameplate and room vs the schedule.</p></div>
+      <div class="row" style="gap:14px;flex-wrap:wrap"><span class="chip go">GO</span><span class="chip hold">HOLD</span><span class="chip dev">DEVIATES</span><span class="chip qty">SHORT</span><span class="chip qty">OVER</span><span class="chip cant">CANT_MATCH</span></div>
+      <p class="lead">Amber calls it through an MCP server with six tools.</p>
+    </div>
+    <img class="shot" src="shots/capture_phone.png" alt="The capture page on a phone" style="width:420px;height:800px">
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">The Site PR</p>
+  <div class="row" style="gap:56px">
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px">
+      <h2>Every mismatch becomes a change a person approves</h2>
+      <p class="lead">Drafted with photo crops, the PO line and the schedule impact. Self-checked against duplicates and recent sightings. Approved only by the project manager. Written once under an idempotency key, then verified by reading it back. Reopened if the problem comes back.</p>
+    </div>
+    <img class="shot" src="shots/sitepr_verified.png" alt="A SHORT Site PR verified by read-back in the review dashboard" style="width:880px;height:495px;align-self:center">
+  </div>
+  <p class="source">Real dashboard: a SHORT delivery on a planted ticket against the Project Alpha PO line, verified by read-back.</p>
+</section>
+
+<section>
+  <p class="eyebrow">How a verdict is decided</p>
+  <h2>The model only reads. Rule code decides.</h2>
+  <div class="row">
+    <div class="card"><h3>1 · Read</h3><p>A field is READ only when local OCR finds the same characters on the photo, with a crop box. Otherwise DISPUTED or UNREADABLE, with no value.</p></div>
+    <div class="card"><h3>2 · Look up</h3><p>Records by model number: exact, normalised or approved alias. A fuzzy match never decides.</p></div>
+    <div class="card"><h3>3 · Decide</h3><p>Deterministic rules. A GO needs a source for every check.</p></div>
+    <div class="card"><h3>4 · Confidence</h3><p>From signals, never the model's own number. Below 0.80 a person decides.</p></div>
+  </div>
+</section>
+
+<section class="dark">
+  <p class="eyebrow">Trust rules, enforced in code</p>
+  <h2>Flag, never guess</h2>
+  <div class="row"><div class="card"><h3>Unreadable is unreadable</h3><p>What OCR cannot confirm has no value and goes to a person.</p></div>
+    <div class="card"><h3>Label text is data</h3><p>An instruction printed on a label is flagged, never obeyed or read as a value.</p></div></div>
+  <div class="row"><div class="card"><h3>A person approves</h3><p>No record changes without an approved event from the project manager.</p></div>
+    <div class="card"><h3>No tracking of people</h3><p>No GPS, device ID and role only, a face check before any photo is saved or sent.</p></div></div>
+</section>
+
+<section>
+  <p class="eyebrow">Results: held-out set, ours vs a plain baseline</p>
+  <h2>0 wrong GOs, against the baseline's 18</h2>
+  <table>
+    <tr><th>Metric (counts)</th><th>Ours</th><th>Baseline</th></tr>
+    <tr><td><b>Wrong GOs</b></td><td><b>0</b> of 142</td><td><b>18</b> of 142</td></tr>
+    <tr><td>Clean GO, pre-install</td><td>3 of 14</td><td>11 of 14</td></tr>
+    <tr><td>Clean GO, substitution</td><td>0 of 14</td><td>10 of 14</td></tr>
+    <tr><td>Planted wrong ratings caught (DEVIATES)</td><td>0 of 14 (3 to a person)</td><td>4 of 14 (2 to a person)</td></tr>
+  </table>
+  <p class="lead">The baseline decides more often and makes 18 wrong GOs; ours sends what it cannot confirm to a person.</p>
+  <p class="source">Source: docs/RESULTS.md, the single frozen-rules held-out run. Baseline: one multimodal model, photo plus full records, no rules.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Results: tuning set, 30 human-checked photos</p>
+  <div class="row" style="gap:48px">
+    <div class="card"><p class="big">0</p><h3>wrong GOs</h3><p>of 267 scored verdicts</p></div>
+    <div class="card"><p class="big">12 / 26</p><h3>clean pre-install GO</h3><p>substitution 1 of 26</p></div>
+    <div class="card"><p class="big">4 / 25</p><h3>planted wrong ratings caught</h3><p>4 more went to a person</p></div>
+  </div>
+  <p class="lead">Coverage is low by design: plates with two rating sets (50/60 Hz, delta/wye) are the main gap (#61).</p>
+  <p class="source">Source: docs/EVAL_TUNING.md. Counts, not rates. Nameplates are real photos; the Project Alpha records are synthetic.</p>
+</section>
+
+<section>
+  <p class="eyebrow">The project manager's view</p>
+  <div class="row" style="gap:40px">
+    <img class="shot" src="shots/overview.png" alt="Review dashboard overview" style="width:820px;height:461px">
+    <img class="shot" src="shots/checks.png" alt="Checks page with every verdict" style="width:820px;height:461px">
+  </div>
+  <p class="lead">Real screens on the real Project Alpha records. Planted problems carry a "synthetic" tag on screen.</p>
+</section>
+
+<section class="dark">
+  <p class="eyebrow">What's next, and honest limits</p>
+  <h2>Right thing. Right place. Nothing changes until a person approves.</h2>
+  <div class="row">
+    <div class="card"><h3>Next</h3><p>Row-aware reading for plates with two rating sets (#61). Real room QR scans on site. Write through Amber's own records.</p></div>
+    <div class="card"><h3>Limits</h3><p>Records are synthetic, room scans in the demo are simulated, and a GO means this model in this room, not this serial-numbered unit.</p></div>
+  </div>
+  <p class="lead">Shubhanshu: verdict engine, Site PR spine, eval · Vrushali: perception, review dashboard, demo · Koushik: records, API, MCP · Vikas: data, labels, held-out run</p>
+</section>
+
+</body>
+</html>
